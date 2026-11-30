@@ -1163,7 +1163,14 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 
 @media screen and (max-width: 768px) {
   .shopify-section[id$="__1795172609d466d809"] {
-    overflow: visible;
+    overflow-x: clip;
+  }
+
+  .shopify-section[id$="__1795172609d466d809"] .wheelify-wheelContainer,
+  .shopify-section[id$="__1795172609d466d809"] .spinny-wheel-container,
+  .shopify-section[id$="__1795172609d466d809"] .spinny-wheel-spin {
+    overflow: hidden !important;
+    max-width: 100%;
   }
 
   .shopify-section[id$="__1795172609d466d809"] .embed-wheelify-section#wheelify-spin_a_sale_cc_store_front_module.wheelify-wrapper-spinner.popupview {
