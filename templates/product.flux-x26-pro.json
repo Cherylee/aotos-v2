@@ -1012,7 +1012,7 @@
         "title": "Specs & Geometry",
         "bg_color": "#f5f5f5",
         "geometry_image": "shopify://shop_images/e68160140fed42559d7070c6299792f5.png",
-        "box_layout": "list",
+        "box_layout": "cards",
         "box_tab_1": "FLUX X26 Pro",
         "box_tab_2": "FLUX X26",
         "card_background": "#ffffff",
