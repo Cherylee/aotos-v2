@@ -20,7 +20,7 @@
     display: block;
     background: #ffffff;
     color: #000000;
-    padding-top: calc({{ section.settings.padding_top | default: 80, allow_false: true }} * var(--rem));
+    padding-top: calc({{ section.settings.padding_top | default: 0, allow_false: true }} * var(--rem));
     padding-bottom: calc({{ section.settings.padding_bottom | default: 80, allow_false: true }} * var(--rem));
   }
 
@@ -45,7 +45,7 @@
     align-items: center;
     gap: calc(14 * var(--rem));
     margin: 0 0 calc(8 * var(--rem));
-    padding: calc(12 * var(--rem)) calc(16 * var(--rem));
+    padding: calc(10 * var(--rem)) calc(16 * var(--rem));
     border: 1px solid #e6e6e6;
     border-radius: calc(8 * var(--rem));
     background: #ffffff;
@@ -211,11 +211,15 @@
     margin-top: 0;
   }
 
-  #cmp-{{ section.id }} .cmp-price__code {
+  #cmp-{{ section.id }} .cmp-price__code { display: none; }
+
+  #cmp-{{ section.id }} .cmp-price__was {
     font-family: var(--font-body-family);
     font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
     font-weight: 400;
-    color: #999999;
+    color: #000000;
+    text-decoration: line-through;
   }
 
   #cmp-{{ section.id }} .cmp-btn {
@@ -241,9 +245,9 @@
   }
 
   #cmp-{{ section.id }} .cmp-explore {
-    display: inline-block;
+    display: none;
     font-size: calc(14 * var(--rem));
-    line-height: calc(18 * var(--rem));
+    line-height: calc(28 * var(--rem));
     color: #999999;
   }
 
@@ -298,7 +302,6 @@
     z-index: 6;
     margin-top: 0;
     background: #ffffff;
-    border-bottom: 1px solid #eeeeee;
     transition: top 0.15s ease-out;
   }
 
@@ -306,8 +309,12 @@
   #cmp-{{ section.id }} .cmp-row {
     display: grid;
     grid-template-columns: minmax(calc(180 * var(--rem)), 0.9fr) repeat(2, minmax(0, 1fr));
-    gap: calc(16 * var(--rem));
     align-items: start;
+  }
+
+  #cmp-{{ section.id }} .cmp-sticky__grid {
+    gap: calc(16 * var(--rem));
+    padding: calc(16 * var(--rem)) 0;
   }
 
   #cmp-{{ section.id }} .cmp-sticky__prod:first-child {
@@ -322,12 +329,13 @@
   }
 
   #cmp-{{ section.id }} .cmp-tabs {
-    display: flex;
+    display: none;
     gap: calc(22 * var(--rem));
     overflow-x: auto;
     padding: calc(16* var(--rem)) 0 calc(16* var(--rem)) 0;
     scrollbar-width: none;
     justify-content: space-between;
+    border-bottom: 1px solid #eeeeee;
   }
 
   #cmp-{{ section.id }} .cmp-tabs::-webkit-scrollbar { display: none; }
@@ -347,11 +355,11 @@
   }
 
   #cmp-{{ section.id }} .cmp-cat {
-    padding-top: calc(48 * var(--rem));
+    /* padding-top: calc(18 * var(--rem)); */
     scroll-margin-top: calc(var(--cmp-sticky-top) + var(--cmp-sticky-h, 120px));
   }
 
-  #cmp-{{ section.id }} .cmp-cat__head { margin: 0 0 calc(18 * var(--rem)); }
+  #cmp-{{ section.id }} .cmp-cat__head { display: none; }
 
   #cmp-{{ section.id }} .cmp-cat__title {
     font-size: calc(14 * var(--rem));
@@ -368,39 +376,62 @@
   }
 
   #cmp-{{ section.id }} .cmp-row {
-    padding: calc(18 * var(--rem)) calc(16 * var(--rem));
+    row-gap: 0;
+    align-items: stretch;
+    padding: 0;
     border-bottom: 1px solid #eeeeee;
   }
 
-  #cmp-{{ section.id }} .cmp-row.is-highlight { background: #f6f6f6; border-bottom-color: #ececec; }
+  #cmp-{{ section.id }} .cmp-row.is-highlight { border-bottom-color: #ececec; }
 
+  #cmp-{{ section.id }} .cmp-row__label,
+  #cmp-{{ section.id }} .cmp-row__val {
+    display: flex;
+    align-items: center;
+    min-height: calc(62 * var(--rem));
+    padding: calc(12 * var(--rem)) calc(16 * var(--rem));
+    line-height: 0;
+    box-sizing: border-box;
+  }
+
+  #cmp-{{ section.id }} .cmp-row.is-highlight .cmp-row__val { background: #f6f6f6; }
 
   #cmp-{{ section.id }} .cmp-row__label {
-    font-size: calc(12 * var(--rem));
-    line-height: calc(18 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: 1;
     color: #999999;
   }
 
-  #cmp-{{ section.id }} .cmp-row__val { text-align: center; }
+  #cmp-{{ section.id }} .cmp-row__val { justify-content: center; }
+
+  #cmp-{{ section.id }} .cmp-row__stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
 
   #cmp-{{ section.id }} .cmp-spec-value {
-    display: block;
-    font-size: calc(12 * var(--rem));
-    line-height: calc(18 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: 1;
     font-weight: 500;
     color: #000000;
+    transform: translateY(0.12em);
   }
 
   #cmp-{{ section.id }} .cmp-row__val.is-accent .cmp-spec-value { color: #ff6501; }
 
   #cmp-{{ section.id }} .cmp-spec-note {
-    display: block;
     margin-top: calc(4 * var(--rem));
     font-size: calc(12 * var(--rem));
-    line-height: calc(16 * var(--rem));
+    line-height: 1;
     font-weight: 400;
     color: #999999;
   }
+
+  #cmp-{{ section.id }} .cmp-spec-note:empty,
+  #cmp-{{ section.id }} .cmp-spec-note[hidden] { display: none; margin-top: 0; }
 
   #cmp-{{ section.id }} .cmp-footnote {
     margin: calc(20 * var(--rem)) 0 0;
@@ -444,8 +475,6 @@
     #cmp-{{ section.id }} .cmp-stat__label,
     #cmp-{{ section.id }} .cmp-card__text,
     #cmp-{{ section.id }} .cmp-tabs a,
-    #cmp-{{ section.id }} .cmp-row__label,
-    #cmp-{{ section.id }} .cmp-spec-value,
     #cmp-{{ section.id }} .cmp-sticky__link {
       font-size: calc(22 * var(--rem));
       line-height: calc(36 * var(--rem));
@@ -458,6 +487,11 @@
     #cmp-{{ section.id }} .cmp-sticky__name {
       font-size: calc(22 * var(--rem));
       line-height: calc(32 * var(--rem));
+    }
+
+    #cmp-{{ section.id }} .cmp-price__was {
+      font-size: calc(20 * var(--rem));
+      line-height: calc(28 * var(--rem));
     }
     #cmp-{{ section.id }} .cmp-media {
       width: 48%;
@@ -478,12 +512,23 @@
     }
 
     #cmp-{{ section.id }} .cmp-sticky__prod:first-child { grid-column: auto; }
-    #cmp-{{ section.id }} .cmp-row__label { grid-column: 1 / -1;font-size: calc(20 * var(--rem)); }
+    #cmp-{{ section.id }} .cmp-row__label {
+      grid-column: 1 / -1;
+      font-size: calc(20 * var(--rem));
+    }
+
+    #cmp-{{ section.id }} .cmp-spec-value {
+      font-size: calc(22 * var(--rem));
+    }
     #cmp-{{ section.id }} .cmp-cat__title { font-size: calc(24 * var(--rem)); }
+
+    #cmp-{{ section.id }} .cmp-row__label,
+    #cmp-{{ section.id }} .cmp-row__val {
+      min-height: calc(92 * var(--rem));
+    }
 
     #cmp-{{ section.id }} .cmp-spec-note {
       font-size: calc(20 * var(--rem));
-      line-height: calc(28 * var(--rem));
     }
   }
 
@@ -497,6 +542,15 @@
   <h1 class="visually-hidden">{{ section.settings.heading | escape }}</h1>
   <div class="cmp-sticky" data-cmp-sticky>
     <div class="cmp-shell">
+      <nav class="cmp-tabs" aria-label="{{ section.settings.sticky_label | escape }}">
+        {%- assign cmp_tab_first = true -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'category' and block.settings.handle != blank -%}
+            <a href="#cmp-{{ section.id }}-{{ block.settings.handle | handleize }}" data-cmp-tab {% if cmp_tab_first %}class="is-active"{% endif %}>{{ block.settings.title }}</a>
+            {%- assign cmp_tab_first = false -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
       <div class="cmp-sticky__grid">
         {%- for col in (0..1) -%}
           {%- liquid
@@ -504,6 +558,7 @@
             assign col_url = ''
             assign col_image = blank
             assign col_price = ''
+            assign col_compare = ''
             assign col_btn = ''
             assign col_explore = ''
             if col == 0
@@ -520,6 +575,10 @@
               if col_price == blank and col_product != blank
                 assign col_price = col_product.price | money_without_trailing_zeros
               endif
+              assign col_compare = col_block.settings.compare_price_text
+              if col_compare == blank and col_product.compare_at_price > col_product.price
+                assign col_compare = col_product.compare_at_price | money_without_trailing_zeros
+              endif
               assign col_btn = col_block.settings.button_label
               if col_btn == blank
                 assign col_btn = 'Choose ' | append: col_title
@@ -531,7 +590,6 @@
             {%- if col_block != blank -%}
               <article class="cmp-col" data-cmp-col="{{ col }}" {{ col_block.shopify_attributes }}>
                 <div class="cmp-picker" data-cmp-select="{{ col }}" data-current="{{ col_block.id }}">
-                  <span class="cmp-picker__kicker">{{ section.settings.model_prefix }} {{ col | plus: 1 }}</span>
                   <button type="button" class="cmp-picker__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="{{ section.settings.model_prefix }} {{ col | plus: 1 }}">
                     <span class="cmp-picker__value">{{ col_title | escape }}</span>
                   </button>
@@ -566,9 +624,7 @@
                 <p class="cmp-desc" data-field="description">{{ col_block.settings.description }}</p>
                 <p class="cmp-price">
                   <span data-field="price">{{ col_price }}</span>
-                  {%- if section.settings.currency_code != blank -%}
-                    <span class="cmp-price__code" data-field="currency">{{ section.settings.currency_code }}</span>
-                  {%- endif -%}
+                  <s class="cmp-price__was" data-field="compare-price"{% if col_compare == blank %} hidden{% endif %}>{{ col_compare }}</s>
                 </p>
                 <a class="cmp-btn" data-field="button" href="{{ col_url }}">{{ col_btn }}</a>
                 <a class="cmp-explore" data-field="explore" href="{{ col_url }}">{{ col_explore }}</a>
@@ -605,15 +661,6 @@
           </div>
         {%- endfor -%}
       </div>
-      <nav class="cmp-tabs" aria-label="{{ section.settings.sticky_label | escape }}">
-        {%- assign cmp_tab_first = true -%}
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'category' and block.settings.handle != blank -%}
-            <a href="#cmp-{{ section.id }}-{{ block.settings.handle | handleize }}" data-cmp-tab {% if cmp_tab_first %}class="is-active"{% endif %}>{{ block.settings.title }}</a>
-            {%- assign cmp_tab_first = false -%}
-          {%- endif -%}
-        {%- endfor -%}
-      </nav>
     </div>
   </div>
 
@@ -632,7 +679,7 @@
             {%- for spec in section.blocks -%}
               {%- assign spec_cat = spec.settings.category | strip | handleize -%}
               {%- if spec.type == 'spec' and spec_cat == cat_handle -%}
-                <div class="cmp-row{% if spec.settings.highlight %} is-highlight{% endif %}" {{ spec.shopify_attributes }}>
+                <div class="cmp-row is-highlight" {{ spec.shopify_attributes }}>
                   <div class="cmp-row__label">{{ spec.settings.label }}</div>
                   {%- for col in (0..1) -%}
                     {%- liquid
@@ -666,8 +713,10 @@
                       endfor
                     -%}
                     <div class="cmp-row__val{% if cell_accent %} is-accent{% endif %}" data-cmp-spec="{{ spec_key | escape }}" data-cmp-col="{{ col }}">
-                      <span class="cmp-spec-value" data-spec-value>{{ cell_value }}</span>
-                      <span class="cmp-spec-note" data-spec-note {% if cell_note == blank %}hidden{% endif %}>{{ cell_note }}</span>
+                      <div class="cmp-row__stack">
+                        <span class="cmp-spec-value" data-spec-value>{{ cell_value }}</span>
+                        <span class="cmp-spec-note" data-spec-note {% if cell_note == blank %}hidden{% endif %}>{{ cell_note }}</span>
+                      </div>
                     </div>
                   {%- endfor -%}
                 </div>
@@ -697,6 +746,10 @@
             if j_price == blank and j_product != blank
               assign j_price = j_product.price | money_without_trailing_zeros
             endif
+            assign j_compare = block.settings.compare_price_text
+            if j_compare == blank and j_product.compare_at_price > j_product.price
+              assign j_compare = j_product.compare_at_price | money_without_trailing_zeros
+            endif
             assign j_btn = block.settings.button_label
             if j_btn == blank
               assign j_btn = 'Choose ' | append: j_title
@@ -711,6 +764,7 @@
             "eyebrow": {{ block.settings.eyebrow | json }},
             "description": {{ block.settings.description | json }},
             "price": {{ j_price | json }},
+            "comparePrice": {{ j_compare | json }},
             "button": {{ j_btn | json }},
             "explore": {{ j_explore | json }},
             "image": {% if j_image != blank %}{
@@ -784,6 +838,11 @@
           text(hero, 'title', product.title);
           text(hero, 'description', product.description);
           text(hero, 'price', product.price);
+          var was = hero.querySelector('[data-field="compare-price"]');
+          if (was) {
+            was.textContent = product.comparePrice || '';
+            was.hidden = !product.comparePrice;
+          }
           var button = hero.querySelector('[data-field="button"]');
           var explore = hero.querySelector('[data-field="explore"]');
           if (button) {
@@ -980,7 +1039,7 @@
     { "type": "text", "id": "sticky_label", "label": "吸顶左侧文案", "default": "Compare your ride" },
     { "type": "text", "id": "choose_label", "label": "吸顶链接文案", "default": "Choose model ↗" },
     { "type": "text", "id": "footnote", "label": "表底注释", "default": "*Range, peak output and listed top speed depend on mode, rider, terrain and conditions." },
-    { "type": "range", "id": "padding_top", "label": "PC 上边距", "min": 0, "max": 160, "step": 4, "default": 80 },
+    { "type": "range", "id": "padding_top", "label": "PC 上边距", "min": 0, "max": 160, "step": 4, "default": 0 },
     { "type": "range", "id": "padding_bottom", "label": "PC 下边距", "min": 0, "max": 160, "step": 4, "default": 80 },
     { "type": "range", "id": "padding_top_mobile", "label": "手机上边距", "min": 0, "max": 160, "step": 4, "default": 88 },
     { "type": "range", "id": "padding_bottom_mobile", "label": "手机下边距", "min": 0, "max": 160, "step": 4, "default": 88 }
@@ -997,6 +1056,7 @@
         { "type": "text", "id": "eyebrow", "label": "眉题" },
         { "type": "textarea", "id": "description", "label": "简介" },
         { "type": "text", "id": "price_text", "label": "价格", "info": "留空则用产品现价" },
+        { "type": "text", "id": "compare_price_text", "label": "划线价", "info": "留空则用产品 compare at 价格（需高于现价）" },
         { "type": "text", "id": "button_label", "label": "按钮文案" },
         { "type": "url", "id": "button_link", "label": "按钮 / 探索链接", "info": "留空则用产品链接" },
         { "type": "text", "id": "explore_label", "label": "探索链接文案", "info": "留空用区块统一文案" },
