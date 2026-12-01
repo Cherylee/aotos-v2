@@ -332,62 +332,6 @@
     }
   }
 
-  /* 750鈥?68锛氭墜鏈哄竷灞€锛屽昂瀵告寜 1440 --rem 閲嶄及锛屼笉鎶?749 鐨?N */
-  @media screen and (min-width: 769px) and (max-width: 768px) {
-    #whats-in-the-box-{{ witb_id }} {
-      --witb-gap: calc(24 * var(--rem));
-      padding-top: calc(90 * var(--rem));
-      padding-bottom: calc(90 * var(--rem));
-    }
-
-    #whats-in-the-box-{{ witb_id }} .witb-shell {
-      width: 100%;
-      max-width: none;
-      margin: 0;
-      padding: 0 calc(34 * var(--rem));
-    }
-
-    #whats-in-the-box-{{ witb_id }} .witb-title {
-      font-size: var(--aotos-section-title-size);
-      margin-bottom: calc(38 * var(--rem));
-    }
-
-    #whats-in-the-box-{{ witb_id }} .witb-layout,
-    #whats-in-the-box-{{ witb_id }} .witb-layout--cols-3 {
-      grid-template-columns: 1fr;
-    }
-
-    #whats-in-the-box-{{ witb_id }} .witb-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    #whats-in-the-box-{{ witb_id }} .witb-card {
-      min-height: calc(420 * var(--rem));
-    }
-
-    #whats-in-the-box-{{ witb_id }} .witb-card--featured {
-      min-height: calc(680 * var(--rem));
-      height: auto;
-    }
-
-    #whats-in-the-box-{{ witb_id }} .witb-card__title {
-      font-size: calc(30 * var(--rem));
-    }
-
-    #whats-in-the-box-{{ witb_id }} .witb-card--featured .witb-card__title {
-      font-size: calc(38 * var(--rem));
-    }
-
-    #whats-in-the-box-{{ witb_id }} .witb-card__content {
-      padding: calc(30 * var(--rem)) calc(30 * var(--rem)) 0;
-    }
-
-    #whats-in-the-box-{{ witb_id }} .witb-card__media img,
-    #whats-in-the-box-{{ witb_id }} .witb-card__media svg {
-      padding: calc(76 * var(--rem)) calc(30 * var(--rem)) calc(30 * var(--rem));
-    }
-  }
-
   #whats-in-the-box-{{ witb_id }}.witb--embed {
     padding: 0;
     background: transparent;
@@ -404,29 +348,7 @@
     display: none;
   }
 
-  #whats-in-the-box-{{ witb_id }}.witb--embed .witb-tabs {
-    border-bottom-color: #e6e6e6;
-  }
-
-  #whats-in-the-box-{{ witb_id }}.witb--embed .witb-tabs__btn {
-    color: #000000;
-  }
-
-  #whats-in-the-box-{{ witb_id }}.witb--embed .witb-tabs__btn.is-active {
-    color: #ff6501;
-  }
-
   @media screen and (max-width: 768px) {
-    #whats-in-the-box-{{ witb_id }}.witb--embed {
-      padding: 0;
-    }
-
-    #whats-in-the-box-{{ witb_id }}.witb--embed .witb-shell {
-      padding: 0;
-    }
-  }
-
-  @media screen and (min-width: 769px) and (max-width: 768px) {
     #whats-in-the-box-{{ witb_id }}.witb--embed {
       padding: 0;
     }
