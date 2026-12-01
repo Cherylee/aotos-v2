@@ -365,7 +365,9 @@
       <h2 class="witb-title aotos-section-title">{{ section.settings.title | escape }}</h2>
     {%- endif -%}
 
-    {%- if has_box_cards -%}
+    {%- if has_box_cards and section.settings.show_box_tabs != true -%}
+      {% render 'whats-in-the-box-pane', section: section, pane_tab: 'tab1' %}
+    {%- elsif has_box_cards -%}
       <div class="witb-tabs" role="tablist">
         <button type="button" class="witb-tabs__btn is-active" data-witb-tab="tab1">{{ witb_tab_1 | escape }}</button>
         <button type="button" class="witb-tabs__btn" data-witb-tab="tab2">{{ witb_tab_2 | escape }}</button>
