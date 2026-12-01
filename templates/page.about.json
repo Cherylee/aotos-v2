@@ -13,6 +13,8 @@
       "type": "main-page",
       "disabled": true,
       "settings": {
+        "show_title": true,
+        "form_title_section": false,
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -27,6 +29,7 @@
         "image_alt": "Ride The Future",
         "content_align": "center",
         "content_valign": "center",
+        "mobile_center": false,
         "title": "RIDE THE FUTURE",
         "title_size": 52,
         "title_size_mobile": 68,
@@ -56,7 +59,9 @@
           }
         }
       },
-      "block_order": ["mission"],
+      "block_order": [
+        "mission"
+      ],
       "settings": {
         "heading": "",
         "accent_color": "#ff6501",
@@ -78,6 +83,7 @@
         "image_alt": "From a Small Team to a Global Brand",
         "content_align": "right",
         "content_valign": "center",
+        "mobile_center": false,
         "title": "FROM A SMALL TEAM TO A GLOBAL BRAND",
         "title_size": 32,
         "title_size_mobile": 56,
@@ -99,15 +105,17 @@
             "image": "shopify://shop_images/about-pc-04.webp",
             "placeholder_label": "",
             "eyebrow": "",
-            "title": "INNOVATION DRIVEN BY SMART TECHNOLOGY",
-            "description": "<p>Our Company established in 2016, is a high-tech company specializing in the design, production, and sales of smart mobility solutions. Our mission is to transform the way you travel with innovative, high-performance mobility solutions. We elevate every journey with cutting-edge technology and sustainable design.</p>",
+            "title": "SMARTER TECH PURER RIDE",
+            "description": "<h5>Technology should simplify the ride, never complicate it. Our integrated ecosystem—combining intuitive app control, smart anti-theft protection, and fine-tuned motor performance—turns everyday commuting into something faster, safer, and unmistakably fun.</h5>",
             "button_label": "",
             "button_link": "",
             "button_style": "solid"
           }
         }
       },
-      "block_order": ["innovation"],
+      "block_order": [
+        "innovation"
+      ],
       "settings": {
         "heading": "",
         "accent_color": "#ff6501",
@@ -129,6 +137,7 @@
         "image_alt": "Our Commitment to Sustainability",
         "content_align": "left",
         "content_valign": "center",
+        "mobile_center": false,
         "title": "OUR COMMITMENT TO SUSTAINABILITY",
         "title_size": 32,
         "title_size_mobile": 56,
@@ -170,12 +179,24 @@
           }
         }
       },
-      "block_order": ["mission", "vision", "values"],
+      "block_order": [
+        "mission",
+        "vision",
+        "values"
+      ],
       "settings": {
         "heading": "",
         "intro": "",
         "layout": "cards",
         "eyebrow": "",
+        "eyebrow_font_size_pc": 12,
+        "eyebrow_font_size_mob": 22,
+        "title_font_size_pc": 18,
+        "title_font_size_mob": 28,
+        "title_color": "#111111",
+        "text_font_size_pc": 13,
+        "text_font_size_mob": 22,
+        "text_line_height": "1.5",
         "text_color": "#000000",
         "padding_top": 80,
         "padding_bottom": 40,
@@ -193,7 +214,9 @@
             "image_alt": "Available at Costco, Best Buy, and Amazon",
             "title": "Available at Costco, Best Buy, and Amazon",
             "text": "Trusted by leading global retailers, AOTOS products are available across major platforms—bringing smart mobility to more riders worldwide.",
-            "button_label": ""
+            "button_label": "",
+            "button_aria_label": "",
+            "button_link": ""
           }
         },
         "reddot": {
@@ -203,11 +226,16 @@
             "image_alt": "Red Dot Design Award Winner",
             "title": "Red Dot Design Award Winner",
             "text": "Recognized for outstanding design and innovation, AOTOS products reflect a perfect balance of performance, aesthetics, and user experience.",
-            "button_label": ""
+            "button_label": "",
+            "button_aria_label": "",
+            "button_link": ""
           }
         }
       },
-      "block_order": ["retailers", "reddot"],
+      "block_order": [
+        "retailers",
+        "reddot"
+      ],
       "settings": {
         "heading": "Global Presence and Design Recognition",
         "subtitle": "",
@@ -227,6 +255,7 @@
         "image_alt": "AOTOS team",
         "content_align": "center",
         "content_valign": "top",
+        "mobile_center": false,
         "title": "",
         "title_size": 32,
         "title_size_mobile": 48,
@@ -244,6 +273,15 @@
         "intro": "<p>We’re here to help with product questions, order support, and general inquiries.</p><p><strong>Email:</strong> support@aotos.com</p><p><strong>Hours:</strong> Mon–Fri, 9:00 AM–6:00 PM ET</p><p><strong>Address:</strong> ROOM 21 BLK B 17/F GALAXY FACTORY BUILDING 25-27 LUK HOP ST SAN PO KONG KL</p>",
         "layout": "row",
         "eyebrow": "",
+        "eyebrow_font_size_pc": 12,
+        "eyebrow_font_size_mob": 22,
+        "title_font_size_pc": 18,
+        "title_font_size_mob": 28,
+        "title_color": "#111111",
+        "text_font_size_pc": 13,
+        "text_font_size_mob": 22,
+        "text_line_height": "1.5",
+        "text_color": "#8a8a8a",
         "padding_top": 80,
         "padding_bottom": 24,
         "padding_top_mobile": 88,
@@ -256,6 +294,7 @@
         "west": {
           "type": "feature",
           "settings": {
+            "fallback_icon_asset": "",
             "title": "West Coast Warehouse",
             "text": "505 South 7th Ave, City Of Industry,\nCA91746 (Dock#1-15)"
           }
@@ -263,6 +302,7 @@
         "central": {
           "type": "feature",
           "settings": {
+            "fallback_icon_asset": "",
             "title": "Central Warehouse",
             "text": "2425 Broad Street Houston,\nTX 77087 (Dock#5-10)"
           }
@@ -270,17 +310,30 @@
         "east": {
           "type": "feature",
           "settings": {
+            "fallback_icon_asset": "",
             "title": "East Coast Warehouse",
             "text": "5000 Richmond Street, Building 2,\nPA19137 (Dock#10-14)"
           }
         }
       },
-      "block_order": ["west", "central", "east"],
+      "block_order": [
+        "west",
+        "central",
+        "east"
+      ],
       "settings": {
         "heading": "US LOCAL WAREHOUSES",
         "intro": "<p>To better support faster fulfillment and after-sales service, AOTOS currently operates multiple US local warehouses.</p>",
         "layout": "cards",
         "eyebrow": "",
+        "eyebrow_font_size_pc": 12,
+        "eyebrow_font_size_mob": 22,
+        "title_font_size_pc": 18,
+        "title_font_size_mob": 28,
+        "title_color": "#111111",
+        "text_font_size_pc": 13,
+        "text_font_size_mob": 22,
+        "text_line_height": "1.5",
         "text_color": "#999999",
         "padding_top": 24,
         "padding_bottom": 80,
