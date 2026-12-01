@@ -1,0 +1,830 @@
+{%- liquid
+  assign trl_tab_count = 0
+  for block in section.blocks
+    if block.type == 'tab'
+      assign trl_tab_count = trl_tab_count | plus: 1
+    endif
+  endfor
+  assign trl_months = section.settings.financing_months | default: 0, allow_false: true
+-%}
+
+{% style %}
+  #trl-{{ section.id }} {
+    position: relative;
+    display: block;
+    background: #ffffff;
+    color: #000000;
+    padding-top: calc({{ section.settings.padding_top | default: 80, allow_false: true }} * var(--rem));
+    padding-bottom: calc({{ section.settings.padding_bottom | default: 80, allow_false: true }} * var(--rem));
+  }
+
+  #trl-{{ section.id }} * { box-sizing: border-box; }
+
+  #trl-{{ section.id }} .trl-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  #trl-{{ section.id }} .trl-shell {
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  #trl-{{ section.id }} .trl-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: calc(24 * var(--rem));
+    margin: 0 0 calc(20 * var(--rem));
+  }
+
+  #trl-{{ section.id }} .trl-eyebrow {
+    margin: 0 0 calc(8 * var(--rem));
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aotos-theme-color, #ff6501);
+  }
+
+  #trl-{{ section.id }} .trl-heading {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #000000;
+  }
+
+  #trl-{{ section.id }} .trl-view-all {
+    flex-shrink: 0;
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 600;
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  #trl-{{ section.id }} .trl-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(8 * var(--rem));
+    margin: 0 0 calc(24 * var(--rem));
+  }
+
+  #trl-{{ section.id }} .trl-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(32 * var(--rem));
+    margin: 0;
+    padding: 0 calc(16 * var(--rem));
+    border: 1px solid #e0e0e0;
+    border-radius: 999px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: calc(12 * var(--rem));
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  #trl-{{ section.id }} .trl-tab[aria-selected='true'] {
+    border-color: #000000;
+    background: #000000;
+    color: #ffffff;
+  }
+
+  #trl-{{ section.id }} .trl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(20 * var(--rem));
+    align-items: stretch;
+  }
+
+  #trl-{{ section.id }} .trl-panel[hidden] { display: none; }
+
+  #trl-{{ section.id }} .trl-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #e6e6e6;
+    border-radius: calc(12 * var(--rem));
+    background: #ffffff;
+    color: #000000;
+    text-decoration: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  #trl-{{ section.id }} .trl-card__media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    padding: calc(20 * var(--rem));
+    overflow: hidden;
+    background: #f2f2f2;
+  }
+
+  #trl-{{ section.id }} .trl-card__media img,
+  #trl-{{ section.id }} .trl-card__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+  }
+
+  #trl-{{ section.id }} .trl-card__badge {
+    position: absolute;
+    z-index: 1;
+    top: calc(10 * var(--rem));
+    left: calc(10 * var(--rem));
+    padding: calc(4 * var(--rem)) calc(10 * var(--rem));
+    border-radius: 999px;
+    font-size: calc(10 * var(--rem));
+    line-height: calc(14 * var(--rem));
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  #trl-{{ section.id }} .trl-card__badge--theme { background: var(--aotos-theme-color, #ff6501); }
+  #trl-{{ section.id }} .trl-card__badge--dark { background: #000000; }
+
+  #trl-{{ section.id }} .trl-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: calc(16 * var(--rem));
+  }
+
+  #trl-{{ section.id }} .trl-card__top {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #trl-{{ section.id }} .trl-card__foot {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  #trl-{{ section.id }} .trl-card__title {
+    margin: 0 0 calc(6 * var(--rem));
+    font-family: var(--font-heading-family);
+    font-size: calc(18 * var(--rem));
+    line-height: calc(22 * var(--rem));
+    font-weight: 700;
+    color: #000000;
+  }
+
+  #trl-{{ section.id }} .trl-card__subtitle,
+  #trl-{{ section.id }} .trl-card__financing {
+    margin: 0;
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    font-weight: 400;
+    color: #999999;
+  }
+
+  #trl-{{ section.id }} .trl-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: calc(6 * var(--rem));
+    margin: 0 0 calc(4 * var(--rem));
+    font-family: var(--font-heading-family);
+    font-size: calc(18 * var(--rem));
+    line-height: calc(22 * var(--rem));
+    font-weight: 700;
+    color: #000000;
+  }
+
+  #trl-{{ section.id }} .trl-card__price s {
+    font-family: var(--font-body-family);
+    font-size: calc(12 * var(--rem));
+    font-weight: 400;
+    color: #999999;
+  }
+
+  #trl-{{ section.id }} .trl-card__link {
+    margin-top: calc(10 * var(--rem));
+    padding-top: calc(10 * var(--rem));
+    border-top: 1px solid #eeeeee;
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    font-weight: 600;
+    color: #000000;
+    transition: color 0.2s ease;
+  }
+
+  #trl-{{ section.id }} .trl-empty {
+    margin: 0;
+    font-size: calc(14 * var(--rem));
+    color: #999999;
+  }
+
+  @media (hover: hover) {
+    #trl-{{ section.id }} .trl-tab:not([aria-selected='true']):hover { border-color: #000000; }
+    #trl-{{ section.id }} .trl-view-all:hover { color: var(--aotos-theme-color, #ff6501); }
+
+    #trl-{{ section.id }} .trl-card:hover {
+      transform: translateY(calc(-6 * var(--rem)));
+      border-color: var(--aotos-theme-color, #ff6501);
+      box-shadow: 0 calc(12 * var(--rem)) calc(32 * var(--rem)) rgba(0, 0, 0, 0.12);
+    }
+
+    #trl-{{ section.id }} .trl-card:hover .trl-card__media img,
+    #trl-{{ section.id }} .trl-card:hover .trl-card__placeholder {
+      transform: scale(1.06);
+    }
+
+    #trl-{{ section.id }} .trl-card:hover .trl-card__link { color: var(--aotos-theme-color, #ff6501); }
+  }
+
+  #trl-{{ section.id }} .trl-compare {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(24 * var(--rem));
+    margin-top: calc(24 * var(--rem));
+    padding: calc(20 * var(--rem)) calc(24 * var(--rem));
+    border-radius: calc(12 * var(--rem));
+    background: #f4f4f4;
+  }
+
+  #trl-{{ section.id }} .trl-compare__title {
+    margin: 0 0 calc(4 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 600;
+    color: #000000;
+  }
+
+  #trl-{{ section.id }} .trl-compare__text {
+    margin: 0;
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    font-weight: 400;
+    color: #999999;
+  }
+
+  #trl-{{ section.id }} .trl-compare__btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(var(--aotos-button-height, 40) * var(--rem));
+    padding: 0 calc(24 * var(--rem));
+    border-radius: var(--buttons-radius, calc(40 * var(--rem)));
+    background: var(--aotos-theme-color, #ff6501);
+    font-size: calc(var(--aotos-button-font-size, 14) * var(--rem));
+    font-weight: var(--aotos-button-font-weight, 600);
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    #trl-{{ section.id }} .trl-compare__btn:hover { opacity: 0.9; }
+  }
+
+  @media screen and (max-width: 768px) {
+    #trl-{{ section.id }} {
+      padding-top: calc({{ section.settings.padding_top_mobile | default: 88, allow_false: true }} * var(--rem));
+      padding-bottom: calc({{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }} * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-shell {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0 calc(40 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(16 * var(--rem));
+      margin-bottom: calc(32 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-eyebrow {
+      margin-bottom: calc(12 * var(--rem));
+      font-size: calc(20 * var(--rem));
+      line-height: calc(28 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-view-all,
+    #trl-{{ section.id }} .trl-compare__title {
+      font-size: calc(22 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-tabs {
+      flex-wrap: nowrap;
+      gap: calc(14 * var(--rem));
+      margin: 0 calc(-40 * var(--rem)) calc(32 * var(--rem));
+      padding: 0 calc(40 * var(--rem));
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    #trl-{{ section.id }} .trl-tabs::-webkit-scrollbar { display: none; }
+
+    #trl-{{ section.id }} .trl-tab {
+      flex-shrink: 0;
+      min-height: calc(64 * var(--rem));
+      padding: 0 calc(28 * var(--rem));
+      font-size: calc(20 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(20 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-card { border-radius: calc(20 * var(--rem)); }
+
+    #trl-{{ section.id }} .trl-card__media { padding: calc(28 * var(--rem)); }
+
+    #trl-{{ section.id }} .trl-card__badge {
+      top: calc(16 * var(--rem));
+      left: calc(16 * var(--rem));
+      padding: calc(6 * var(--rem)) calc(16 * var(--rem));
+      font-size: calc(18 * var(--rem));
+      line-height: calc(24 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-card__body { padding: calc(24 * var(--rem)); }
+
+    #trl-{{ section.id }} .trl-card__title {
+      margin-bottom: calc(8 * var(--rem));
+      font-size: calc(26 * var(--rem));
+      line-height: calc(34 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-card__subtitle,
+    #trl-{{ section.id }} .trl-card__financing,
+    #trl-{{ section.id }} .trl-card__link,
+    #trl-{{ section.id }} .trl-card__price s,
+    #trl-{{ section.id }} .trl-compare__text,
+    #trl-{{ section.id }} .trl-empty {
+      font-size: calc(20 * var(--rem));
+      line-height: calc(28 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-card__subtitle {
+      min-height: calc(56 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-card__price {
+      margin: 0 0 calc(8 * var(--rem));
+      font-size: calc(28 * var(--rem));
+      line-height: calc(36 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-card__link {
+      margin-top: calc(16 * var(--rem));
+      padding-top: calc(16 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-compare {
+      flex-direction: column;
+      align-items: stretch;
+      gap: calc(24 * var(--rem));
+      margin-top: calc(32 * var(--rem));
+      padding: calc(32 * var(--rem));
+      border-radius: calc(20 * var(--rem));
+    }
+
+    #trl-{{ section.id }} .trl-compare__btn {
+      min-height: calc(var(--aotos-button-height-mobile, 80) * var(--rem));
+      font-size: calc(var(--aotos-button-font-size-mobile, 22) * var(--rem));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #trl-{{ section.id }} .trl-card,
+    #trl-{{ section.id }} .trl-card__media img,
+    #trl-{{ section.id }} .trl-card__placeholder { transition: none; }
+  }
+{% endstyle %}
+
+<section id="trl-{{ section.id }}" class="aotos-test-ride-lineup">
+  {%- if section.settings.anchor_id != blank -%}
+    <span id="{{ section.settings.anchor_id | handleize }}" class="trl-anchor" aria-hidden="true"></span>
+  {%- endif -%}
+  <div class="trl-shell">
+    <div class="trl-head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="trl-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="trl-heading aotos-section-title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.view_all_label != blank -%}
+        <a class="trl-view-all" href="{{ section.settings.view_all_link | default: routes.all_products_collection_url }}">
+          {{- section.settings.view_all_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if trl_tab_count > 1 -%}
+      <div class="trl-tabs" role="tablist">
+        {%- assign trl_i = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tab' -%}
+            <button
+              type="button"
+              class="trl-tab"
+              role="tab"
+              id="trl-{{ section.id }}-tab-{{ trl_i }}"
+              aria-controls="trl-{{ section.id }}-panel-{{ trl_i }}"
+              aria-selected="{% if trl_i == 0 %}true{% else %}false{% endif %}"
+              data-index="{{ trl_i }}"
+              {{ block.shopify_attributes }}
+            >
+              {{- block.settings.label | escape -}}
+            </button>
+            {%- assign trl_i = trl_i | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if trl_tab_count == 0 -%}
+      <div class="trl-panel trl-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'product' -%}
+            {%- render 'aotos-test-ride-card',
+              product: block.settings.product,
+              card_block: block,
+              lazy: true,
+              button_label: section.settings.card_button_label,
+              financing_text: section.settings.financing_text,
+              financing_months: trl_months
+            -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      {%- assign trl_i = 0 -%}
+      {%- for tab in section.blocks -%}
+        {%- if tab.type == 'tab' -%}
+          <div
+            class="trl-panel trl-grid"
+            id="trl-{{ section.id }}-panel-{{ trl_i }}"
+            {% if trl_tab_count > 1 %}
+              role="tabpanel" aria-labelledby="trl-{{ section.id }}-tab-{{ trl_i }}"
+            {% endif %}
+            {% if trl_i > 0 %}
+              hidden
+            {% endif %}
+          >
+            {%- if tab.settings.products != blank -%}
+              {%- for p in tab.settings.products -%}
+                {%- assign trl_card_block = nil -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'product' and block.settings.product.id == p.id -%}
+                    {%- assign trl_card_block = block -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- render 'aotos-test-ride-card',
+                  product: p,
+                  card_block: trl_card_block,
+                  lazy: true,
+                  button_label: section.settings.card_button_label,
+                  financing_text: section.settings.financing_text,
+                  financing_months: trl_months
+                -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'product' -%}
+                  {%- render 'aotos-test-ride-card',
+                    product: block.settings.product,
+                    card_block: block,
+                    lazy: true,
+                    button_label: section.settings.card_button_label,
+                    financing_text: section.settings.financing_text,
+                    financing_months: trl_months
+                  -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+          {%- assign trl_i = trl_i | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- if section.settings.compare_title != blank -%}
+      <div class="trl-compare">
+        <div>
+          <p class="trl-compare__title">{{ section.settings.compare_title | escape }}</p>
+          {%- if section.settings.compare_text != blank -%}
+            <p class="trl-compare__text">{{ section.settings.compare_text | escape }}</p>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.compare_button_label != blank -%}
+          <a class="trl-compare__btn" href="{{ section.settings.compare_button_link | default: '#' }}">
+            {{- section.settings.compare_button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if trl_tab_count > 1 -%}
+  <script>
+    (function () {
+      var root = document.getElementById('trl-{{ section.id }}');
+      if (!root) return;
+      var tabs = root.querySelectorAll('.trl-tab');
+      var panels = root.querySelectorAll('.trl-panel');
+
+      function select(index) {
+        tabs.forEach(function (tab, i) {
+          tab.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        });
+        panels.forEach(function (panel, i) {
+          panel.hidden = i !== index;
+        });
+      }
+
+      root.querySelector('.trl-tabs').addEventListener('click', function (e) {
+        var tab = e.target.closest('.trl-tab');
+        if (tab) select(parseInt(tab.getAttribute('data-index'), 10));
+      });
+
+      document.addEventListener('shopify:block:select', function (e) {
+        var tab = e.target.closest && e.target.closest('#trl-{{ section.id }} .trl-tab');
+        if (tab) select(parseInt(tab.getAttribute('data-index'), 10));
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Test Ride Lineup",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "Hero buttons can link to #test-ride-lineup.",
+      "default": "test-ride-lineup"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FLUX E-Bike Lineup"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore Bikes"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View All E-Bikes →"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link"
+    },
+    {
+      "type": "header",
+      "content": "Product card"
+    },
+    {
+      "type": "paragraph",
+      "content": "Pick products in each Category block. Add a Product block for the same product to edit its badge, subtitle, image, price or link. Empty fields use the product data."
+    },
+    {
+      "type": "text",
+      "id": "card_button_label",
+      "label": "Card link label",
+      "default": "View Bike →"
+    },
+    {
+      "type": "text",
+      "id": "financing_text",
+      "label": "Financing line",
+      "info": "[amount] = product price ÷ months, rounded. Leave empty to hide.",
+      "default": "From [amount]/mo with Affirm"
+    },
+    {
+      "type": "range",
+      "id": "financing_months",
+      "label": "Financing months",
+      "min": 0,
+      "max": 36,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Compare banner"
+    },
+    {
+      "type": "text",
+      "id": "compare_title",
+      "label": "Title",
+      "default": "Not sure between T26 and X26 Pro?"
+    },
+    {
+      "type": "text",
+      "id": "compare_text",
+      "label": "Text",
+      "default": "Compare range, motor power, weight, and rider height fit side by side."
+    },
+    {
+      "type": "text",
+      "id": "compare_button_label",
+      "label": "Button label",
+      "default": "Compare Models →"
+    },
+    {
+      "type": "url",
+      "id": "compare_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Category",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "All FLUX"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products",
+          "limit": 12,
+          "info": "Leave empty to show all Product blocks."
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 24,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge"
+        },
+        {
+          "type": "select",
+          "id": "badge_style",
+          "label": "Badge color",
+          "options": [
+            {
+              "value": "theme",
+              "label": "Theme color"
+            },
+            {
+              "value": "dark",
+              "label": "Black"
+            }
+          ],
+          "default": "theme"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Leave empty to use the product title."
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Leave empty to use the product featured image."
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Price",
+          "info": "Leave empty to use the product price."
+        },
+        {
+          "type": "text",
+          "id": "compare_price_text",
+          "label": "Compare-at price",
+          "info": "Leave empty to use the product compare-at price."
+        },
+        {
+          "type": "text",
+          "id": "financing_text",
+          "label": "Financing line",
+          "info": "Leave empty to calculate from the product price."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Link label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Leave empty to use the product page."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test Ride Lineup",
+      "blocks": [
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
