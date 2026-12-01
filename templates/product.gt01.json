@@ -32,7 +32,7 @@
         "product_discount_code_8RzeFJ": {
           "type": "product_discount_code",
           "settings": {
-            "code": "GT500OFF",
+            "code": "SCOT20",
             "default_checked": true,
             "checkbox_color": "#ff6501"
           }
