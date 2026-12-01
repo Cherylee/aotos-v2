@@ -350,7 +350,7 @@
         "heading": "Compare your ride",
         "model_prefix": "MODEL",
         "currency_code": "USD",
-        "explore_label": "Explore this model ↗",
+        "explore_label": "Learn more",
         "sticky_label": "Compare your ride",
         "choose_label": "Choose model ↗",
         "footnote": "*Range, peak output and listed top speed depend on mode, rider, terrain and conditions.",

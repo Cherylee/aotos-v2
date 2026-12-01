@@ -16,7 +16,7 @@
 
 {% style %}
   #cmp-{{ section.id }} {
-    --cmp-sticky-top: calc(var(--header-height, 0px) + var(--aotos-anchor-nav-height, 0px));
+    --cmp-sticky-top: var(--aotos-anchor-nav-height, 0px);
     display: block;
     background: #ffffff;
     color: #000000;
@@ -34,9 +34,7 @@
 
   #cmp-{{ section.id }} .cmp-hero,
   #cmp-{{ section.id }} .cmp-insights {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: calc(40 * var(--rem));
+    display: contents;
   }
 
   #cmp-{{ section.id }} .cmp-col { min-width: 0; text-align: center; }
@@ -142,18 +140,28 @@
     #cmp-{{ section.id }} .cmp-picker__option:hover { background: #f6f6f6; }
   }
 
+  #cmp-{{ section.id }} .cmp-col > .cmp-eyebrow,
+  #cmp-{{ section.id }} .cmp-name,
+  #cmp-{{ section.id }} .cmp-desc,
+  #cmp-{{ section.id }} .cmp-stats,
+  #cmp-{{ section.id }} .cmp-insight {
+    display: none;
+  }
+
   #cmp-{{ section.id }} .cmp-media {
-    width: 70%;
-    max-width: calc(280 * var(--rem));
+    width: 42%;
+    max-width: calc(160 * var(--rem));
     aspect-ratio: 16 / 10;
-    margin: 0 auto calc(16 * var(--rem));
+    margin: 0 auto calc(12 * var(--rem));
+    margin-bottom: 0;
   }
 
   #cmp-{{ section.id }} .cmp-media:has(img[hidden]),
   #cmp-{{ section.id }} .cmp-eyebrow:empty,
   #cmp-{{ section.id }} .cmp-desc:empty,
   #cmp-{{ section.id }} .cmp-card__title:empty,
-  #cmp-{{ section.id }} .cmp-card__text:empty {
+  #cmp-{{ section.id }} .cmp-card__text:empty,
+  #cmp-{{ section.id }} .cmp-insight:not(:has([data-field]:not(:empty))) {
     display: none;
   }
 
@@ -194,12 +202,13 @@
     align-items: baseline;
     justify-content: center;
     gap: calc(6 * var(--rem));
-    margin: calc(22 * var(--rem)) 0 0;
+    margin: calc(16 * var(--rem)) 0 0;
     font-family: var(--font-heading-family);
     font-size: calc(18 * var(--rem));
     line-height: calc(22 * var(--rem));
     font-weight: 700;
     color: #000000;
+    margin-top: 0;
   }
 
   #cmp-{{ section.id }} .cmp-price__code {
@@ -224,6 +233,7 @@
     text-decoration: none;
     width: calc(260 * var(--rem));
     height: calc(44 * var(--rem));
+    margin-bottom: 0;
   }
 
   @media (hover: hover) {
@@ -238,10 +248,7 @@
   }
 
   #cmp-{{ section.id }} .cmp-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: calc(12 * var(--rem));
-    margin: calc(28 * var(--rem)) 0 0;
+    display: none;
   }
 
   #cmp-{{ section.id }} .cmp-stat__value {
@@ -261,9 +268,9 @@
     color: #999999;
   }
 
-  #cmp-{{ section.id }} .cmp-insights {
+  #cmp-{{ section.id }} .cmp-insight {
     margin-top: calc(28 * var(--rem));
-    padding: calc(28 * var(--rem));
+    padding: calc(20 * var(--rem));
     border-radius: calc(16 * var(--rem));
     background: #f6f6f6;
     text-align: left;
@@ -289,10 +296,10 @@
     position: sticky;
     top: var(--cmp-sticky-top);
     z-index: 6;
-    margin-top: calc(36 * var(--rem));
+    margin-top: 0;
     background: #ffffff;
-    border-top: 1px solid #eeeeee;
     border-bottom: 1px solid #eeeeee;
+    transition: top 0.15s ease-out;
   }
 
   #cmp-{{ section.id }} .cmp-sticky__grid,
@@ -300,57 +307,38 @@
     display: grid;
     grid-template-columns: minmax(calc(180 * var(--rem)), 0.9fr) repeat(2, minmax(0, 1fr));
     gap: calc(16 * var(--rem));
-    align-items: center;
+    align-items: start;
   }
 
-  #cmp-{{ section.id }} .cmp-sticky__grid {
-    padding: calc(16 * var(--rem)) 0 calc(12 * var(--rem));
-  }
-
-  #cmp-{{ section.id }} .cmp-sticky__label {
-    font-size: calc(12 * var(--rem));
-    line-height: 1.3;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #999999;
+  #cmp-{{ section.id }} .cmp-sticky__prod:first-child {
+    grid-column: 2;
   }
 
   #cmp-{{ section.id }} .cmp-sticky__prod { text-align: center; }
 
-  #cmp-{{ section.id }} .cmp-sticky__name {
-    display: block;
-    font-family: var(--font-heading-family);
-    font-size: calc(16 * var(--rem));
-    line-height: 1.2;
-    font-weight: 700;
-    color: #000000;
-  }
-
+  #cmp-{{ section.id }} .cmp-sticky__name,
   #cmp-{{ section.id }} .cmp-sticky__link {
-    display: inline-block;
-    margin-top: calc(4 * var(--rem));
-    font-size: calc(12 * var(--rem));
-    line-height: calc(18 * var(--rem));
-    color: #999999;
+    display: none;
   }
 
   #cmp-{{ section.id }} .cmp-tabs {
     display: flex;
     gap: calc(22 * var(--rem));
     overflow-x: auto;
-    padding: calc(12 * var(--rem)) 0;
+    padding: calc(16* var(--rem)) 0 calc(16* var(--rem)) 0;
     scrollbar-width: none;
+    justify-content: space-between;
   }
 
   #cmp-{{ section.id }} .cmp-tabs::-webkit-scrollbar { display: none; }
 
   #cmp-{{ section.id }} .cmp-tabs a {
     flex-shrink: 0;
-    font-size: calc(12 * var(--rem));
+    font-size: calc(14 * var(--rem));
     line-height: calc(18 * var(--rem));
-    color: #999999;
+    color: #000000;
     text-decoration: none;
+    font-weight: 500;
   }
 
   #cmp-{{ section.id }} .cmp-tabs a.is-active {
@@ -421,8 +409,8 @@
     color: #999999;
   }
 
-  html:has(.shopify-section-header-hidden) #cmp-{{ section.id }} {
-    --cmp-sticky-top: var(--aotos-anchor-nav-height, 0px);
+  html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-header-hidden)) #cmp-{{ section.id }} {
+    --cmp-sticky-top: calc(var(--header-height, 0px) + var(--aotos-anchor-nav-height, 0px));
   }
 
   @media screen and (max-width: 768px) {
@@ -433,15 +421,12 @@
 
     #cmp-{{ section.id }} .cmp-shell { width: 100%; padding: 0 calc(40 * var(--rem)); }
 
-    #cmp-{{ section.id }} .cmp-hero,
-    #cmp-{{ section.id }} .cmp-insights {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: calc(20 * var(--rem));
+    #cmp-{{ section.id }} .cmp-insight {
+      padding: calc(24 * var(--rem));
     }
 
     #cmp-{{ section.id }} .cmp-stats {
-      grid-template-columns: 1fr;
-      gap: calc(16 * var(--rem));
+      display: none;
     }
 
     #cmp-{{ section.id }} .cmp-picker__kicker { font-size: calc(16 * var(--rem)); }
@@ -452,7 +437,6 @@
       line-height: calc(32 * var(--rem));
     }
     #cmp-{{ section.id }} .cmp-name { font-size: calc(32 * var(--rem)); }
-    #cmp-{{ section.id }} .cmp-sticky__grid {padding: calc(40 * var(--rem)) 0 calc(10 * var(--rem)) 0;}
     #cmp-{{ section.id }} .cmp-tabs { padding: calc(20 * var(--rem)) 0; }
     #cmp-{{ section.id }} .cmp-footnote { font-size: calc(20 * var(--rem)); line-height: calc(32 * var(--rem));margin:calc(40 * var(--rem)) 0 0 }
     #cmp-{{ section.id }} .cmp-desc,
@@ -475,9 +459,14 @@
       font-size: calc(22 * var(--rem));
       line-height: calc(32 * var(--rem));
     }
-    #cmp-{{ section.id }} .cmp-sticky__name {
-      font-size: calc(32 * var(--rem));
-      line-height: calc(42 * var(--rem));
+    #cmp-{{ section.id }} .cmp-media {
+      width: 48%;
+      max-width: calc(220 * var(--rem));
+    }
+
+    #cmp-{{ section.id }} .cmp-sticky__name,
+    #cmp-{{ section.id }} .cmp-sticky__link {
+      display: none;
     }
 
     #cmp-{{ section.id }} .cmp-btn { font-size: calc(20 * var(--rem)); height: calc(64 * var(--rem)); line-height: calc(64 * var(--rem));}
@@ -488,7 +477,7 @@
       grid-template-columns: 1fr 1fr;
     }
 
-    #cmp-{{ section.id }} .cmp-sticky__label,
+    #cmp-{{ section.id }} .cmp-sticky__prod:first-child { grid-column: auto; }
     #cmp-{{ section.id }} .cmp-row__label { grid-column: 1 / -1;font-size: calc(20 * var(--rem)); }
     #cmp-{{ section.id }} .cmp-cat__title { font-size: calc(24 * var(--rem)); }
 
@@ -500,134 +489,23 @@
 
   @media (prefers-reduced-motion: reduce) {
     #cmp-{{ section.id }} .cmp-cat { scroll-margin-top: var(--cmp-sticky-top); }
+    #cmp-{{ section.id }} .cmp-sticky { transition: none; }
   }
 {% endstyle %}
 
 <section id="cmp-{{ section.id }}" class="cmp">
   <h1 class="visually-hidden">{{ section.settings.heading | escape }}</h1>
-  <div class="cmp-shell">
-    <div class="cmp-hero">
-      {%- for col in (0..1) -%}
-        {%- liquid
-          if col == 0
-            assign col_block = cmp_p0
-          else
-            assign col_block = cmp_p1
-          endif
-        -%}
-        {%- if col_block != blank -%}
-          {%- liquid
-            assign col_product = col_block.settings.product
-            assign col_title = col_block.settings.title | default: col_product.title
-            assign col_image = col_block.settings.image | default: col_product.featured_image
-            assign col_url = col_block.settings.button_link | default: col_product.url
-            assign col_price = col_block.settings.price_text
-            if col_price == blank and col_product != blank
-              assign col_price = col_product.price | money_without_trailing_zeros
-            endif
-            assign col_btn = col_block.settings.button_label
-            if col_btn == blank
-              assign col_btn = 'Choose ' | append: col_title
-            endif
-            assign col_explore = col_block.settings.explore_label | default: section.settings.explore_label
-          -%}
-          <article class="cmp-col" data-cmp-col="{{ col }}" {{ col_block.shopify_attributes }}>
-            <div class="cmp-picker" data-cmp-select="{{ col }}" data-current="{{ col_block.id }}">
-              <span class="cmp-picker__kicker">{{ section.settings.model_prefix }} {{ col | plus: 1 }}</span>
-              <button type="button" class="cmp-picker__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="{{ section.settings.model_prefix }} {{ col | plus: 1 }}">
-                <span class="cmp-picker__value">{{ col_title | escape }}</span>
-              </button>
-              <ul class="cmp-picker__menu" role="listbox" hidden>
-                {%- for block in section.blocks -%}
-                  {%- if block.type == 'product' and block.settings.show_in_dropdown != false -%}
-                    {%- assign opt_title = block.settings.title | default: block.settings.product.title -%}
-                    <li class="cmp-picker__option{% if block.id == col_block.id %} is-selected{% endif %}" role="option" data-value="{{ block.id }}" aria-selected="{% if block.id == col_block.id %}true{% else %}false{% endif %}">{{ opt_title | escape }}</li>
-                  {%- endif -%}
-                {%- endfor -%}
-              </ul>
-            </div>
-            <div class="cmp-media">
-              {%- if col_image != blank -%}
-                <img
-                  data-field="image"
-                  src="{{ col_image | image_url: width: 480 }}"
-                  srcset="{{ col_image | image_url: width: 240 }} 240w, {{ col_image | image_url: width: 360 }} 360w, {{ col_image | image_url: width: 480 }} 480w"
-                  sizes="(max-width: 768px) 30vw, 280px"
-                  alt="{{ col_image.alt | default: col_title | escape }}"
-                  width="480"
-                  height="{{ 480 | divided_by: col_image.aspect_ratio | round }}"
-                  {% if col == 0 %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
-                  decoding="async"
-                >
-              {%- else -%}
-                <img data-field="image" alt="" width="800" height="500" hidden>
-              {%- endif -%}
-            </div>
-            <p class="cmp-eyebrow" data-field="eyebrow">{{ col_block.settings.eyebrow }}</p>
-            <h2 class="cmp-name" data-field="title">{{ col_title }}</h2>
-            <p class="cmp-desc" data-field="description">{{ col_block.settings.description }}</p>
-            <p class="cmp-price">
-              <span data-field="price">{{ col_price }}</span>
-              {%- if section.settings.currency_code != blank -%}
-                <span class="cmp-price__code" data-field="currency">{{ section.settings.currency_code }}</span>
-              {%- endif -%}
-            </p>
-            <a class="cmp-btn" data-field="button" href="{{ col_url }}">{{ col_btn }}</a>
-            <a class="cmp-explore" data-field="explore" href="{{ col_url }}">{{ col_explore }}</a>
-            <div class="cmp-stats">
-              {%- for i in (1..3) -%}
-                {%- liquid
-                  case i
-                    when 1
-                      assign stat_value = col_block.settings.stat_1_value
-                      assign stat_label = col_block.settings.stat_1_label
-                    when 2
-                      assign stat_value = col_block.settings.stat_2_value
-                      assign stat_label = col_block.settings.stat_2_label
-                    else
-                      assign stat_value = col_block.settings.stat_3_value
-                      assign stat_label = col_block.settings.stat_3_label
-                  endcase
-                -%}
-                <div class="cmp-stat" data-stat="{{ i | minus: 1 }}" {% if stat_value == blank %}hidden{% endif %}>
-                  <span class="cmp-stat__value" data-field="stat-value">{{ stat_value }}</span>
-                  <span class="cmp-stat__label" data-field="stat-label">{{ stat_label }}</span>
-                </div>
-              {%- endfor -%}
-            </div>
-          </article>
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
-
-    <div class="cmp-insights">
-      {%- for col in (0..1) -%}
-        {%- liquid
-          if col == 0
-            assign col_block = cmp_p0
-          else
-            assign col_block = cmp_p1
-          endif
-        -%}
-        <div data-cmp-card="{{ col }}">
-          {%- if col_block != blank -%}
-            <p class="cmp-eyebrow" data-field="card-eyebrow">{{ col_block.settings.card_eyebrow }}</p>
-            <h3 class="cmp-card__title" data-field="card-title">{{ col_block.settings.card_title }}</h3>
-            <p class="cmp-card__text" data-field="card-text">{{ col_block.settings.card_text }}</p>
-          {%- endif -%}
-        </div>
-      {%- endfor -%}
-    </div>
-  </div>
-
   <div class="cmp-sticky" data-cmp-sticky>
     <div class="cmp-shell">
       <div class="cmp-sticky__grid">
-        <div class="cmp-sticky__label">{{ section.settings.sticky_label }}</div>
         {%- for col in (0..1) -%}
           {%- liquid
             assign col_title = ''
             assign col_url = ''
+            assign col_image = blank
+            assign col_price = ''
+            assign col_btn = ''
+            assign col_explore = ''
             if col == 0
               assign col_block = cmp_p0
             else
@@ -636,10 +514,92 @@
             if col_block != blank
               assign col_product = col_block.settings.product
               assign col_title = col_block.settings.title | default: col_product.title
+              assign col_image = col_block.settings.image | default: col_product.featured_image
               assign col_url = col_block.settings.button_link | default: col_product.url
+              assign col_price = col_block.settings.price_text
+              if col_price == blank and col_product != blank
+                assign col_price = col_product.price | money_without_trailing_zeros
+              endif
+              assign col_btn = col_block.settings.button_label
+              if col_btn == blank
+                assign col_btn = 'Choose ' | append: col_title
+              endif
+              assign col_explore = col_block.settings.explore_label | default: section.settings.explore_label
             endif
           -%}
           <div class="cmp-sticky__prod" data-cmp-sticky="{{ col }}">
+            {%- if col_block != blank -%}
+              <article class="cmp-col" data-cmp-col="{{ col }}" {{ col_block.shopify_attributes }}>
+                <div class="cmp-picker" data-cmp-select="{{ col }}" data-current="{{ col_block.id }}">
+                  <span class="cmp-picker__kicker">{{ section.settings.model_prefix }} {{ col | plus: 1 }}</span>
+                  <button type="button" class="cmp-picker__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="{{ section.settings.model_prefix }} {{ col | plus: 1 }}">
+                    <span class="cmp-picker__value">{{ col_title | escape }}</span>
+                  </button>
+                  <ul class="cmp-picker__menu" role="listbox" hidden>
+                    {%- for block in section.blocks -%}
+                      {%- if block.type == 'product' and block.settings.show_in_dropdown != false -%}
+                        {%- assign opt_title = block.settings.title | default: block.settings.product.title -%}
+                        <li class="cmp-picker__option{% if block.id == col_block.id %} is-selected{% endif %}" role="option" data-value="{{ block.id }}" aria-selected="{% if block.id == col_block.id %}true{% else %}false{% endif %}">{{ opt_title | escape }}</li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+                <div class="cmp-media">
+                  {%- if col_image != blank -%}
+                    <img
+                      data-field="image"
+                      src="{{ col_image | image_url: width: 480 }}"
+                      srcset="{{ col_image | image_url: width: 240 }} 240w, {{ col_image | image_url: width: 360 }} 360w, {{ col_image | image_url: width: 480 }} 480w"
+                      sizes="(max-width: 768px) 30vw, 280px"
+                      alt="{{ col_image.alt | default: col_title | escape }}"
+                      width="480"
+                      height="{{ 480 | divided_by: col_image.aspect_ratio | round }}"
+                      {% if col == 0 %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                      decoding="async"
+                    >
+                  {%- else -%}
+                    <img data-field="image" alt="" width="800" height="500" hidden>
+                  {%- endif -%}
+                </div>
+                <p class="cmp-eyebrow" data-field="eyebrow">{{ col_block.settings.eyebrow }}</p>
+                <h2 class="cmp-name" data-field="title">{{ col_title }}</h2>
+                <p class="cmp-desc" data-field="description">{{ col_block.settings.description }}</p>
+                <p class="cmp-price">
+                  <span data-field="price">{{ col_price }}</span>
+                  {%- if section.settings.currency_code != blank -%}
+                    <span class="cmp-price__code" data-field="currency">{{ section.settings.currency_code }}</span>
+                  {%- endif -%}
+                </p>
+                <a class="cmp-btn" data-field="button" href="{{ col_url }}">{{ col_btn }}</a>
+                <a class="cmp-explore" data-field="explore" href="{{ col_url }}">{{ col_explore }}</a>
+                <div class="cmp-stats" hidden>
+                  {%- for i in (1..3) -%}
+                    {%- liquid
+                      case i
+                        when 1
+                          assign stat_value = col_block.settings.stat_1_value
+                          assign stat_label = col_block.settings.stat_1_label
+                        when 2
+                          assign stat_value = col_block.settings.stat_2_value
+                          assign stat_label = col_block.settings.stat_2_label
+                        else
+                          assign stat_value = col_block.settings.stat_3_value
+                          assign stat_label = col_block.settings.stat_3_label
+                      endcase
+                    -%}
+                    <div class="cmp-stat" data-stat="{{ i | minus: 1 }}" {% if stat_value == blank %}hidden{% endif %}>
+                      <span class="cmp-stat__value" data-field="stat-value">{{ stat_value }}</span>
+                      <span class="cmp-stat__label" data-field="stat-label">{{ stat_label }}</span>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              </article>
+              <div class="cmp-insight" data-cmp-card="{{ col }}">
+                <p class="cmp-eyebrow" data-field="card-eyebrow">{{ col_block.settings.card_eyebrow }}</p>
+                <h3 class="cmp-card__title" data-field="card-title">{{ col_block.settings.card_title }}</h3>
+                <p class="cmp-card__text" data-field="card-text">{{ col_block.settings.card_text }}</p>
+              </div>
+            {%- endif -%}
             <span class="cmp-sticky__name" data-field="sticky-title">{{ col_title }}</span>
             <a class="cmp-sticky__link" data-field="sticky-link" href="{{ col_url }}">{{ section.settings.choose_label }}</a>
           </div>
@@ -1016,7 +976,7 @@
     { "type": "text", "id": "heading", "label": "页面标题（读屏）", "default": "Compare your ride" },
     { "type": "text", "id": "model_prefix", "label": "下拉前缀", "default": "MODEL" },
     { "type": "text", "id": "currency_code", "label": "货币代码", "default": "USD" },
-    { "type": "text", "id": "explore_label", "label": "探索链接文案", "default": "Explore this model ↗" },
+    { "type": "text", "id": "explore_label", "label": "探索链接文案", "default": "Learn more" },
     { "type": "text", "id": "sticky_label", "label": "吸顶左侧文案", "default": "Compare your ride" },
     { "type": "text", "id": "choose_label", "label": "吸顶链接文案", "default": "Choose model ↗" },
     { "type": "text", "id": "footnote", "label": "表底注释", "default": "*Range, peak output and listed top speed depend on mode, rider, terrain and conditions." },
