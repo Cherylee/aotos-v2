@@ -1,0 +1,56 @@
+{%- comment -%}
+  What's in the box card.
+  Accepts: title, image, link, link_label, featured, sizes
+{%- endcomment -%}
+{%- liquid
+  assign is_featured = featured | default: false
+  assign card_class = 'witb-card'
+  if is_featured
+    assign card_class = card_class | append: ' witb-card--featured'
+  endif
+  assign img_width = 600
+  if is_featured
+    assign img_width = 900
+  endif
+-%}
+{%- if link != blank -%}
+  <a class="{{ card_class }}" href="{{ link }}">
+{%- else -%}
+  <div class="{{ card_class }}">
+{%- endif -%}
+    <div class="witb-card__media">
+      {%- if image != blank -%}
+        <img
+          src="{{ image | image_url: width: img_width }}"
+          srcset="
+            {{ image | image_url: width: 400 }} 400w,
+            {{ image | image_url: width: 600 }} 600w,
+            {{ image | image_url: width: 900 }} 900w,
+            {{ image | image_url: width: 1200 }} 1200w
+          "
+          sizes="{{ sizes | default: '(max-width: 749px) 50vw, 22vw' }}"
+          alt="{{ title | escape }}"
+          loading="lazy"
+          width="{{ img_width }}"
+          height="{{ img_width | divided_by: image.aspect_ratio | round }}"
+        >
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="witb-card__content">
+      {%- if title != blank -%}
+        <h3 class="witb-card__title">{{ title | escape }}</h3>
+      {%- endif -%}
+      {%- if is_featured == false and link != blank -%}
+        <span class="witb-card__link">
+          {{ link_label | default: 'Download' | escape }}
+          <span aria-hidden="true">↓</span>
+        </span>
+      {%- endif -%}
+    </div>
+{%- if link != blank -%}
+  </a>
+{%- else -%}
+  </div>
+{%- endif -%}
