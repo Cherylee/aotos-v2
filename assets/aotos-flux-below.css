@@ -466,6 +466,30 @@ html.fxb-anchor-stuck:has(.section-header.shopify-section-header-sticky:not(.sho
   gap: 0 calc(48 * var(--rem));
 }
 
+.fxb-specs .whats-in-the-box.witb--embed .witb-tabs {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.fxb-specs .whats-in-the-box.witb--embed .witb-tabs__btn {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.fxb-specs .whats-in-the-box.witb--embed .witb-tabs__btn.is-active {
+  color: #ff6501;
+}
+
+.fxb-specs--light .whats-in-the-box.witb--embed .witb-tabs {
+  border-bottom-color: #e6e6e6;
+}
+
+.fxb-specs--light .whats-in-the-box.witb--embed .witb-tabs__btn {
+  color: #000000;
+}
+
+.fxb-specs--light .whats-in-the-box.witb--embed .witb-tabs__btn.is-active {
+  color: #ff6501;
+}
+
 .fxb-story__head {
   display: flex;
   justify-content: space-between;
