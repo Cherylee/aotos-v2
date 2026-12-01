@@ -1,0 +1,356 @@
+{%- liquid
+  assign trh_img = section.settings.image
+  assign trh_img_mob = section.settings.image_mobile | default: trh_img
+  assign trh_overlay = section.settings.overlay_opacity | default: 60, allow_false: true | divided_by: 100.0
+  assign trh_overlay_half = trh_overlay | divided_by: 2.0
+-%}
+
+{% style %}
+  #trh-{{ section.id }} {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: calc({{ section.settings.height | default: 360 }} * var(--rem));
+    overflow: hidden;
+    background: #111111;
+    color: #ffffff;
+  }
+
+  #trh-{{ section.id }} * { box-sizing: border-box; }
+
+  #trh-{{ section.id }} .trh-media {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  #trh-{{ section.id }} .trh-media img,
+  #trh-{{ section.id }} .trh-media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  #trh-{{ section.id }} .trh-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, {{ trh_overlay }}) 0%, rgba(0, 0, 0, {{ trh_overlay_half }}) 45%, rgba(0, 0, 0, 0) 75%);
+  }
+
+  #trh-{{ section.id }} .trh-shell {
+    position: relative;
+    z-index: 1;
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+    padding: calc(48 * var(--rem)) 0;
+  }
+
+  #trh-{{ section.id }} .trh-content { max-width: calc(560 * var(--rem)); }
+
+  #trh-{{ section.id }} .trh-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(8 * var(--rem));
+    margin: 0 0 calc(16 * var(--rem));
+    padding: calc(6 * var(--rem)) calc(14 * var(--rem));
+    border: 1px solid rgba(255, 101, 1, 0.6);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  #trh-{{ section.id }} .trh-badge::before {
+    content: '';
+    width: calc(6 * var(--rem));
+    height: calc(6 * var(--rem));
+    border-radius: 50%;
+    background: var(--aotos-theme-color, #ff6501);
+  }
+
+  #trh-{{ section.id }} .trh-heading {
+    margin: 0 0 calc(16 * var(--rem));
+    font-family: var(--font-heading-family);
+    font-size: calc(40 * var(--rem));
+    line-height: 1.1;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  #trh-{{ section.id }} .trh-text {
+    margin: 0 0 calc(32 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: calc(22 * var(--rem));
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  #trh-{{ section.id }} .trh-text p { margin: 0; }
+
+  #trh-{{ section.id }} .trh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(12 * var(--rem));
+  }
+
+  #trh-{{ section.id }} .trh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(8 * var(--rem));
+    min-height: calc(var(--aotos-button-height, 40) * var(--rem));
+    padding: 0 calc(24 * var(--rem));
+    border: 1px solid transparent;
+    border-radius: var(--buttons-radius, calc(40 * var(--rem)));
+    font-size: calc(var(--aotos-button-font-size, 14) * var(--rem));
+    font-weight: var(--aotos-button-font-weight, 600);
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  #trh-{{ section.id }} .trh-btn--primary {
+    background: var(--aotos-theme-color, #ff6501);
+    color: #ffffff;
+  }
+
+  #trh-{{ section.id }} .trh-btn--ghost {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+  }
+
+  @media (hover: hover) {
+    #trh-{{ section.id }} .trh-btn:hover { transform: translateY(-2px); }
+    #trh-{{ section.id }} .trh-btn--ghost:hover { border-color: #ffffff; }
+  }
+
+  @media screen and (max-width: 768px) {
+    #trh-{{ section.id }} {
+      align-items: flex-end;
+      min-height: calc({{ section.settings.height_mobile | default: 720 }} * var(--rem));
+    }
+
+    #trh-{{ section.id }} .trh-media::after {
+      background: linear-gradient(0deg, rgba(0, 0, 0, {{ trh_overlay }}) 0%, rgba(0, 0, 0, {{ trh_overlay_half }}) 50%, rgba(0, 0, 0, 0) 80%);
+    }
+
+    #trh-{{ section.id }} .trh-shell {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: calc(64 * var(--rem)) calc(40 * var(--rem));
+    }
+
+    #trh-{{ section.id }} .trh-content { max-width: none; }
+
+    #trh-{{ section.id }} .trh-badge {
+      margin-bottom: calc(24 * var(--rem));
+      padding: calc(10 * var(--rem)) calc(20 * var(--rem));
+      gap: calc(12 * var(--rem));
+      font-size: calc(18 * var(--rem));
+      line-height: calc(24 * var(--rem));
+    }
+
+    #trh-{{ section.id }} .trh-badge::before {
+      width: calc(10 * var(--rem));
+      height: calc(10 * var(--rem));
+    }
+
+    #trh-{{ section.id }} .trh-heading {
+      margin-bottom: calc(24 * var(--rem));
+      font-size: calc(48 * var(--rem));
+    }
+
+    #trh-{{ section.id }} .trh-text {
+      margin-bottom: calc(40 * var(--rem));
+      font-size: calc(22 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #trh-{{ section.id }} .trh-actions {
+      flex-direction: column;
+      gap: calc(20 * var(--rem));
+    }
+
+    #trh-{{ section.id }} .trh-btn {
+      width: 100%;
+      min-height: calc(var(--aotos-button-height-mobile, 80) * var(--rem));
+      font-size: calc(var(--aotos-button-font-size-mobile, 22) * var(--rem));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #trh-{{ section.id }} .trh-btn { transition: none; }
+  }
+{% endstyle %}
+
+<section id="trh-{{ section.id }}" class="aotos-test-ride-hero">
+  {%- if trh_img != blank -%}
+    <div class="trh-media">
+      <picture>
+        {%- if section.settings.image_mobile != blank -%}
+          <source
+            media="(max-width: 768px)"
+            srcset="
+              {{ trh_img_mob | image_url: width: 750 }} 750w,
+              {{ trh_img_mob | image_url: width: 1100 }} 1100w,
+              {{ trh_img_mob | image_url: width: 1500 }} 1500w
+            "
+            sizes="100vw"
+          >
+        {%- endif -%}
+        <img
+          src="{{ trh_img | image_url: width: 1920 }}"
+          srcset="
+            {{ trh_img | image_url: width: 750 }} 750w,
+            {{ trh_img | image_url: width: 1100 }} 1100w,
+            {{ trh_img | image_url: width: 1500 }} 1500w,
+            {{ trh_img | image_url: width: 1920 }} 1920w
+          "
+          sizes="100vw"
+          width="1920"
+          height="{{ 1920 | divided_by: trh_img.aspect_ratio | round }}"
+          alt="{{ trh_img.alt | escape }}"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </picture>
+    </div>
+  {%- endif -%}
+
+  <div class="trh-shell">
+    <div class="trh-content">
+      {%- if section.settings.badge != blank -%}
+        <p class="trh-badge">{{ section.settings.badge | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h1 class="trh-heading">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="trh-text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <div class="trh-actions">
+        {%- if section.settings.button_1_label != blank -%}
+          <a class="trh-btn trh-btn--primary" href="{{ section.settings.button_1_link | default: '#test-ride-feedback' }}">
+            {{- section.settings.button_1_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a class="trh-btn trh-btn--ghost" href="{{ section.settings.button_2_link | default: '#test-ride-lineup' }}">
+            {{- section.settings.button_2_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Test Ride Hero",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile background image",
+      "info": "Leave empty to use the desktop image."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Desktop height",
+      "min": 320,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 360
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Mobile height (750 design)",
+      "min": 500,
+      "max": 1400,
+      "step": 10,
+      "unit": "px",
+      "default": 720
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "$2.71M+ Kickstarter · UL Safety Certified"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose Your Next Step"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Thanks for test-riding with AOTOS. Tell us how it felt in 30 seconds or compare the FLUX lineup below.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "Primary button label",
+      "default": "Share Ride Feedback (30s) ↓"
+    },
+    {
+      "type": "text",
+      "id": "button_1_link",
+      "label": "Primary button link",
+      "info": "Use #test-ride-feedback to jump to the feedback form.",
+      "default": "#test-ride-feedback"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Secondary button label",
+      "default": "Explore FLUX Lineup →"
+    },
+    {
+      "type": "text",
+      "id": "button_2_link",
+      "label": "Secondary button link",
+      "info": "Use #test-ride-lineup to jump to the lineup.",
+      "default": "#test-ride-lineup"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test Ride Hero"
+    }
+  ]
+}
+{% endschema %}

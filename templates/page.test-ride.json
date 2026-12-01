@@ -1,0 +1,277 @@
+{
+  "sections": {
+    "hero": {
+      "type": "aotos-test-ride-hero",
+      "settings": {
+        "overlay_opacity": 60,
+        "height": 360,
+        "height_mobile": 720,
+        "badge": "$2.71M+ Kickstarter · UL Safety Certified",
+        "heading": "Choose Your Next Step",
+        "text": "<p>Thanks for test-riding with AOTOS. Tell us how it felt in 30 seconds or compare the FLUX lineup below.</p>",
+        "button_1_label": "Share Ride Feedback (30s) ↓",
+        "button_1_link": "#test-ride-feedback",
+        "button_2_label": "Explore FLUX Lineup →",
+        "button_2_link": "#test-ride-lineup"
+      }
+    },
+    "feedback": {
+      "type": "aotos-test-ride-feedback",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Share honest ride notes (30s)",
+            "text": "Pick what stood out and what felt off—no account needed."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Unlock your Test-Rider code",
+            "text": "Instantly revealed after submission for any FLUX e-bike."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Goes straight to AOTOS R&D",
+            "text": "Every note directly shapes our next frame, tuning, and accessories."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "sheet_endpoint": "https://script.google.com/macros/s/AKfycbz1xtauOqElVDkNkpqaBtCbr5ouYWqg_a8X0ITeLuEcyljoaTCrvT0V3yPsfubes1qs/exec",
+        "anchor_id": "test-ride-feedback",
+        "background": "#f4f4f4",
+        "eyebrow": "Test-Ride Feedback",
+        "heading": "Your feedback helps us build better rides",
+        "text": "<p>Takes 30 seconds. Tap the bike you rode, rate the feel, and tell our engineers what stood out.</p>",
+        "perk_title": "Test-Rider Exclusive Perk",
+        "perk_text": "Submit your ride notes to unlock an exclusive test-rider code—usable on any FLUX e-bike.",
+        "support_eyebrow": "Need sizing or spec help?",
+        "support_title": "Talk to an AOTOS Bike Specialist",
+        "support_email_label": "Email:",
+        "support_email": "support@aotos.com",
+        "support_phone_label": "Phone:",
+        "support_phone": "+1 888-330-3799",
+        "support_hours": "Hours: Mon–Fri, 9:00 AM–6:00 PM ET",
+        "q1_label": "1. Which bike did you ride?",
+        "q1_options": "FLUX T26\nFLUX T26 Pro\nFLUX X26\nFLUX X26 Pro\nOther",
+        "q2_label": "2. Overall ride feel",
+        "q2_hint": "Tap to rate",
+        "q3_label": "3. What did you love? (optional)",
+        "q3_options": "Smooth Suspension\nStrong Power\nSmart Unlock & Display\nComfortable Fit\nEasy Handling\nFrame & Styling",
+        "q4_label": "4. What could be improved? (optional)",
+        "q4_options": "Feels Too Heavy\nSeat Comfort / Height\nPedal Assist / Throttle\nBraking Feel\nWant Longer Range\nPrice / Financing\nStorage / Rack Options",
+        "q5_label": "5. Your feedback",
+        "q5_placeholder": "Tell us what you loved or what we can improve...",
+        "email_label": "Email (optional)",
+        "email_hint": "Optional — leave your email if you'd like sizing advice or test-rider offers.",
+        "email_placeholder": "you@example.com",
+        "submit_label": "Submit Feedback",
+        "error_required": "Please choose one option.",
+        "error_email": "Please enter a valid email address.",
+        "error_submit": "Something went wrong. Please try again.",
+        "success_title": "Thanks for riding with AOTOS!",
+        "success_text": "Your notes go straight to our R&D team. Here is your test-rider code:",
+        "perk_code": "",
+        "copy_label": "Copy",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 88,
+        "padding_bottom_mobile": 88
+      }
+    },
+    "lineup": {
+      "type": "aotos-test-ride-lineup",
+      "blocks": {
+        "tab_all": {
+          "type": "tab",
+          "settings": {
+            "label": "All FLUX",
+            "products": []
+          }
+        },
+        "tab_t26": {
+          "type": "tab",
+          "settings": {
+            "label": "T26 City",
+            "products": [
+              "flux-t26",
+              "flux-t26-pro"
+            ]
+          }
+        },
+        "tab_x26": {
+          "type": "tab",
+          "settings": {
+            "label": "X26 Power",
+            "products": [
+              "flux-x26",
+              "flux-x26-pro"
+            ]
+          }
+        },
+        "product_t26": {
+          "type": "product",
+          "settings": {
+            "product": "flux-t26",
+            "badge": "New Arrival",
+            "badge_style": "theme",
+            "title": "FLUX T26",
+            "subtitle": "Lightweight City Commuter · Smart Unlock"
+          }
+        },
+        "product_t26_pro": {
+          "type": "product",
+          "settings": {
+            "product": "flux-t26-pro",
+            "badge": "2000W Peak",
+            "badge_style": "theme",
+            "title": "FLUX T26 Pro",
+            "subtitle": "Up to 55 mi Range · Long Commute & Hills"
+          }
+        },
+        "product_x26": {
+          "type": "product",
+          "settings": {
+            "product": "flux-x26",
+            "badge": "All-Terrain",
+            "badge_style": "dark",
+            "title": "FLUX X26",
+            "subtitle": "Fat-Tire Moped Style · Dual Suspension"
+          }
+        },
+        "product_x26_pro": {
+          "type": "product",
+          "settings": {
+            "product": "flux-x26-pro",
+            "badge": "Rider Favorite",
+            "badge_style": "dark",
+            "title": "FLUX X26 Pro",
+            "subtitle": "5.5\" Smart TFT · Dual Hydraulic Suspension"
+          }
+        }
+      },
+      "block_order": [
+        "tab_all",
+        "tab_t26",
+        "tab_x26",
+        "product_t26",
+        "product_t26_pro",
+        "product_x26",
+        "product_x26_pro"
+      ],
+      "settings": {
+        "anchor_id": "test-ride-lineup",
+        "eyebrow": "FLUX E-Bike Lineup",
+        "heading": "Explore Bikes",
+        "view_all_label": "View All E-Bikes →",
+        "card_button_label": "View Bike →",
+        "financing_text": "From [amount]/mo with Affirm",
+        "financing_months": 12,
+        "compare_title": "Not sure between T26 and X26 Pro?",
+        "compare_text": "Compare range, motor power, weight, and rider height fit side by side.",
+        "compare_button_label": "Compare Models →",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 88,
+        "padding_bottom_mobile": 88
+      }
+    },
+    "follow": {
+      "type": "aotos-test-ride-follow",
+      "blocks": {
+        "trust_shipping": {
+          "type": "trust",
+          "settings": {
+            "title": "2–5 Day US Shipping",
+            "text": "Dispatched directly from our US local warehouse."
+          }
+        },
+        "trust_warranty": {
+          "type": "trust",
+          "settings": {
+            "title": "1-Year Warranty",
+            "text": "Full coverage on frame, motor, and battery."
+          }
+        },
+        "trust_returns": {
+          "type": "trust",
+          "settings": {
+            "title": "30-Day Returns",
+            "text": "Hassle-free returns & lifetime rider support."
+          }
+        },
+        "trust_financing": {
+          "type": "trust",
+          "settings": {
+            "title": "Affirm & Klarna",
+            "text": "Flexible monthly financing available at checkout."
+          }
+        },
+        "social_tiktok": {
+          "type": "social",
+          "settings": {
+            "platform": "tiktok",
+            "label": "TikTok"
+          }
+        },
+        "social_instagram": {
+          "type": "social",
+          "settings": {
+            "platform": "instagram",
+            "label": "Instagram"
+          }
+        },
+        "social_youtube": {
+          "type": "social",
+          "settings": {
+            "platform": "youtube",
+            "label": "YouTube"
+          }
+        },
+        "social_facebook": {
+          "type": "social",
+          "settings": {
+            "platform": "facebook",
+            "label": "Facebook"
+          }
+        }
+      },
+      "block_order": [
+        "trust_shipping",
+        "trust_warranty",
+        "trust_returns",
+        "trust_financing",
+        "social_tiktok",
+        "social_instagram",
+        "social_youtube",
+        "social_facebook"
+      ],
+      "settings": {
+        "trust_background": "#f7f7f7",
+        "social_background": "#111111",
+        "heading": "Follow Us",
+        "tag_text": "Tag your test ride with",
+        "hashtag": "#RideAOTOS",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 88,
+        "padding_bottom_mobile": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "feedback",
+    "lineup",
+    "follow"
+  ]
+}

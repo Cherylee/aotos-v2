@@ -1,0 +1,459 @@
+{%- liquid
+  assign trw_has_trust = false
+  assign trw_has_social = false
+  for block in section.blocks
+    if block.type == 'trust'
+      assign trw_has_trust = true
+    elsif block.type == 'social'
+      assign trw_has_social = true
+    endif
+  endfor
+-%}
+
+{% style %}
+  #trw-{{ section.id }} { display: block; color: #000000; }
+
+  #trw-{{ section.id }} * { box-sizing: border-box; }
+
+  #trw-{{ section.id }} .trw-shell {
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  #trw-{{ section.id }} .trw-trust {
+    padding: calc(28 * var(--rem)) 0;
+    background: {{ section.settings.trust_background | default: '#f7f7f7' }};
+    border-top: 1px solid #eeeeee;
+  }
+
+  #trw-{{ section.id }} .trw-trust__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(24 * var(--rem));
+  }
+
+  #trw-{{ section.id }} .trw-trust__title {
+    margin: 0 0 calc(4 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 600;
+    color: #000000;
+  }
+
+  #trw-{{ section.id }} .trw-trust__text {
+    margin: 0;
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    font-weight: 400;
+    color: #999999;
+  }
+
+  #trw-{{ section.id }} .trw-social {
+    padding-top: calc({{ section.settings.padding_top | default: 80, allow_false: true }} * var(--rem));
+    padding-bottom: calc({{ section.settings.padding_bottom | default: 80, allow_false: true }} * var(--rem));
+    background: {{ section.settings.social_background | default: '#111111' }};
+    color: #ffffff;
+  }
+
+  #trw-{{ section.id }} .trw-social__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: calc(24 * var(--rem));
+    margin: 0 0 calc(32 * var(--rem));
+  }
+
+  #trw-{{ section.id }} .trw-social__heading {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+
+  #trw-{{ section.id }} .trw-social__tag {
+    margin: 0;
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  #trw-{{ section.id }} .trw-social__tag strong {
+    font-weight: 700;
+    color: var(--aotos-theme-color, #ff6501);
+  }
+
+  #trw-{{ section.id }} .trw-social__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(20 * var(--rem));
+  }
+
+  #trw-{{ section.id }} .trw-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(14 * var(--rem));
+    min-height: calc(120 * var(--rem));
+    padding: calc(20 * var(--rem));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: calc(12 * var(--rem));
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    text-decoration: none;
+    transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  #trw-{{ section.id }} .trw-card__icon {
+    display: flex;
+    width: calc(32 * var(--rem));
+    height: calc(32 * var(--rem));
+    transition: transform 0.4s ease;
+  }
+
+  #trw-{{ section.id }} .trw-card__icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  #trw-{{ section.id }} .trw-card__label {
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 600;
+  }
+
+  #trw-{{ section.id }} .trw-card__arrow {
+    position: absolute;
+    top: calc(12 * var(--rem));
+    right: calc(14 * var(--rem));
+    font-size: calc(12 * var(--rem));
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.6);
+    transition: color 0.3s ease;
+  }
+
+  @media (hover: hover) {
+    #trw-{{ section.id }} .trw-card:hover {
+      transform: translateY(calc(-6 * var(--rem)));
+      border-color: var(--aotos-theme-color, #ff6501);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    #trw-{{ section.id }} .trw-card:hover .trw-card__arrow { color: var(--aotos-theme-color, #ff6501); }
+  }
+
+  @media screen and (max-width: 768px) {
+    #trw-{{ section.id }} .trw-shell {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0 calc(40 * var(--rem));
+    }
+
+    #trw-{{ section.id }} .trw-trust { padding: calc(48 * var(--rem)) 0; }
+
+    #trw-{{ section.id }} .trw-trust__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(32 * var(--rem)) calc(24 * var(--rem));
+    }
+
+    #trw-{{ section.id }} .trw-trust__title,
+    #trw-{{ section.id }} .trw-social__tag,
+    #trw-{{ section.id }} .trw-card__label {
+      font-size: calc(22 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #trw-{{ section.id }} .trw-trust__text {
+      font-size: calc(20 * var(--rem));
+      line-height: calc(28 * var(--rem));
+    }
+
+    #trw-{{ section.id }} .trw-social {
+      padding-top: calc({{ section.settings.padding_top_mobile | default: 88, allow_false: true }} * var(--rem));
+      padding-bottom: calc({{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }} * var(--rem));
+    }
+
+    #trw-{{ section.id }} .trw-social__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(16 * var(--rem));
+      margin-bottom: calc(40 * var(--rem));
+    }
+
+    #trw-{{ section.id }} .trw-social__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(20 * var(--rem));
+    }
+
+    #trw-{{ section.id }} .trw-card {
+      gap: calc(20 * var(--rem));
+      min-height: calc(200 * var(--rem));
+      border-radius: calc(20 * var(--rem));
+    }
+
+    #trw-{{ section.id }} .trw-card__icon {
+      width: calc(56 * var(--rem));
+      height: calc(56 * var(--rem));
+    }
+
+    #trw-{{ section.id }} .trw-card__arrow {
+      top: calc(20 * var(--rem));
+      right: calc(24 * var(--rem));
+      font-size: calc(20 * var(--rem));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #trw-{{ section.id }} .trw-card,
+    #trw-{{ section.id }} .trw-card__icon { transition: none; }
+  }
+{% endstyle %}
+
+<section id="trw-{{ section.id }}" class="aotos-test-ride-follow">
+  {%- if trw_has_trust -%}
+    <div class="trw-trust">
+      <div class="trw-shell trw-trust__grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'trust' -%}
+            <div class="trw-trust__item" {{ block.shopify_attributes }}>
+              <p class="trw-trust__title">{{ block.settings.title | escape }}</p>
+              {%- if block.settings.text != blank -%}
+                <p class="trw-trust__text">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if trw_has_social -%}
+    <div class="trw-social">
+      <div class="trw-shell">
+        <div class="trw-social__head">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="trw-social__heading aotos-section-title">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.tag_text != blank or section.settings.hashtag != blank -%}
+            <p class="trw-social__tag">
+              {{ section.settings.tag_text | escape }}
+              {% if section.settings.hashtag != blank %}<strong>{{ section.settings.hashtag | escape }}</strong>{% endif %}
+            </p>
+          {%- endif -%}
+        </div>
+        <div class="trw-social__grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'social' -%}
+              {%- liquid
+                assign trw_platform = block.settings.platform
+                assign trw_fallback = nil
+                case trw_platform
+                  when 'tiktok'
+                    assign trw_fallback = settings.social_tiktok_link
+                  when 'instagram'
+                    assign trw_fallback = settings.social_instagram_link
+                  when 'youtube'
+                    assign trw_fallback = settings.social_youtube_link
+                  when 'facebook'
+                    assign trw_fallback = settings.social_facebook_link
+                  when 'twitter'
+                    assign trw_fallback = settings.social_twitter_link
+                  when 'pinterest'
+                    assign trw_fallback = settings.social_pinterest_link
+                endcase
+                assign trw_link = block.settings.link | default: trw_fallback
+                assign trw_icon = 'icon-' | append: trw_platform | append: '.svg'
+              -%}
+              <a
+                class="trw-card"
+                href="{{ trw_link | default: '#' }}"
+                target="_blank"
+                rel="noopener"
+                {{ block.shopify_attributes }}
+              >
+                <span class="trw-card__arrow" aria-hidden="true">↗</span>
+                <span class="trw-card__icon" aria-hidden="true">{{ trw_icon | inline_asset_content }}</span>
+                <span class="trw-card__label">{{ block.settings.label | escape }}</span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Test Ride Follow Us",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "trust_background",
+      "label": "Trust bar background",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "color",
+      "id": "social_background",
+      "label": "Follow Us background",
+      "default": "#111111"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Follow Us"
+    },
+    {
+      "type": "text",
+      "id": "tag_text",
+      "label": "Tag text",
+      "default": "Tag your test ride with"
+    },
+    {
+      "type": "text",
+      "id": "hashtag",
+      "label": "Hashtag",
+      "default": "#RideAOTOS"
+    },
+    {
+      "type": "header",
+      "content": "Follow Us spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Trust item",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "2–5 Day US Shipping"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Dispatched directly from our US local warehouse."
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Social link",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select",
+          "id": "platform",
+          "label": "Platform",
+          "options": [
+            {
+              "value": "tiktok",
+              "label": "TikTok"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "youtube",
+              "label": "YouTube"
+            },
+            {
+              "value": "facebook",
+              "label": "Facebook"
+            },
+            {
+              "value": "twitter",
+              "label": "X (Twitter)"
+            },
+            {
+              "value": "pinterest",
+              "label": "Pinterest"
+            }
+          ],
+          "default": "tiktok"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "TikTok"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Leave empty to use the social link in Theme settings."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test Ride Follow Us",
+      "blocks": [
+        {
+          "type": "trust"
+        },
+        {
+          "type": "social"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

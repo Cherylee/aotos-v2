@@ -64,22 +64,27 @@
       </div>
     </div>
     <div class="fxb-specs__panel" data-fxb-panel="box">
-      <div class="fxb-specs__cols">
-        <div>
-          {%- for block in boxes limit: half_boxes -%}
-            <div class="fxb-specs__row" {{ block.shopify_attributes }}>
-              <span class="fxb-specs__name"><span class="fxb-specs__badge">{{ block.settings.label_id }}</span>{{ block.settings.label }}</span>
-            </div>
-          {%- endfor -%}
+      {%- if section.settings.box_layout == 'list' -%}
+        <div class="fxb-specs__cols">
+          <div>
+            {%- for block in boxes limit: half_boxes -%}
+              <div class="fxb-specs__row" {{ block.shopify_attributes }}>
+                <span class="fxb-specs__name"><span class="fxb-specs__badge">{{ block.settings.label_id }}</span>{{ block.settings.label }}</span>
+              </div>
+            {%- endfor -%}
+          </div>
+          <div>
+            {%- for block in boxes offset: half_boxes -%}
+              <div class="fxb-specs__row" {{ block.shopify_attributes }}>
+                <span class="fxb-specs__name"><span class="fxb-specs__badge">{{ block.settings.label_id }}</span>{{ block.settings.label }}</span>
+              </div>
+            {%- endfor -%}
+          </div>
         </div>
-        <div>
-          {%- for block in boxes offset: half_boxes -%}
-            <div class="fxb-specs__row" {{ block.shopify_attributes }}>
-              <span class="fxb-specs__name"><span class="fxb-specs__badge">{{ block.settings.label_id }}</span>{{ block.settings.label }}</span>
-            </div>
-          {%- endfor -%}
-        </div>
-      </div>
+      {%- else -%}
+        {%- assign witb_embed_id = section.id | append: '-box' -%}
+        {% render 'whats-in-the-box-content', section: section, witb_id: witb_embed_id, embed: true %}
+      {%- endif -%}
     </div>
   </div>
 </flux-tabs>
@@ -90,14 +95,19 @@
   "settings": [
     { "type": "text", "id": "title", "label": "Title", "default": "Specs & Geometry" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#000000" },
-    { "type": "image_picker", "id": "geometry_image", "label": "Geometry image" },
-    { "type": "select", "id": "box_layout", "label": "Box layout", "default": "list", "options": [
+    {
+      "type": "image_picker",
+      "id": "geometry_image",
+      "label": "Geometry image",
+      "info": "建议宽度 960 px（页面展示约 480 px 宽）。线稿用 PNG/WebP，单张尽量小于 200 KB。"
+    },
+    { "type": "select", "id": "box_layout", "label": "What's in the Box layout", "default": "list", "info": "Cards use Box featured and Box card blocks with images. List uses Box item.", "options": [
       { "value": "list", "label": "List" },
       { "value": "cards", "label": "Cards" }
     ]},
     { "type": "text", "id": "box_tab_1", "label": "Box tab 1", "default": "FLUX X26 Pro" },
     { "type": "text", "id": "box_tab_2", "label": "Box tab 2", "default": "FLUX X26" },
-    { "type": "color", "id": "card_background", "label": "Card background", "default": "#1a1a1a" },
+    { "type": "color", "id": "card_background", "label": "Box card background", "default": "#ffffff" },
     { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 4, "default": 80 },
     { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 4, "default": 80 },
     { "type": "range", "id": "padding_top_mobile", "label": "Padding top mobile", "min": 0, "max": 160, "step": 4, "default": 88 },
@@ -121,16 +131,32 @@
       { "type": "text", "id": "label_id", "label": "Mark" },
       { "type": "text", "id": "label", "label": "Label" }
     ]},
-    { "type": "featured", "name": "Box featured", "settings": [
-      { "type": "text", "id": "box_tab", "label": "Tab" },
+    { "type": "featured", "name": "Box featured", "limit": 2, "settings": [
+      { "type": "select", "id": "box_tab", "label": "Tab", "default": "tab1", "options": [
+        { "value": "tab1", "label": "Tab 1" },
+        { "value": "tab2", "label": "Tab 2" }
+      ]},
       { "type": "text", "id": "title", "label": "Title" },
-      { "type": "image_picker", "id": "image", "label": "Image" },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image",
+        "info": "左侧大图卡片。建议 900×900 px（宽度不小于 900）。透明或深色底产品图，contain 展示。"
+      },
       { "type": "url", "id": "link", "label": "Link" }
     ]},
     { "type": "item", "name": "Box card", "settings": [
-      { "type": "text", "id": "box_tab", "label": "Tab" },
+      { "type": "select", "id": "box_tab", "label": "Tab", "default": "tab1", "options": [
+        { "value": "tab1", "label": "Tab 1" },
+        { "value": "tab2", "label": "Tab 2" }
+      ]},
       { "type": "text", "id": "title", "label": "Title" },
-      { "type": "image_picker", "id": "image", "label": "Image" },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image",
+        "info": "右侧网格小卡。建议 600×600 px（宽度不小于 600）。配件/小物产品图，风格与主图一致。"
+      },
       { "type": "url", "id": "link", "label": "Link" },
       { "type": "text", "id": "link_label", "label": "Link label" }
     ]}

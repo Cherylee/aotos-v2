@@ -1,0 +1,1206 @@
+{%- liquid
+  assign trf_bikes = section.settings.q1_options | newline_to_br | split: '<br />'
+  assign trf_loved = section.settings.q3_options | newline_to_br | split: '<br />'
+  assign trf_improve = section.settings.q4_options | newline_to_br | split: '<br />'
+  assign trf_step_index = 0
+-%}
+
+{% style %}
+  #trf-{{ section.id }} {
+    position: relative;
+    display: block;
+    background: {{ section.settings.background | default: '#f4f4f4' }};
+    color: #000000;
+    padding-top: calc({{ section.settings.padding_top | default: 80, allow_false: true }} * var(--rem));
+    padding-bottom: calc({{ section.settings.padding_bottom | default: 80, allow_false: true }} * var(--rem));
+  }
+
+  #trf-{{ section.id }} * { box-sizing: border-box; }
+
+  #trf-{{ section.id }} .trf-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  #trf-{{ section.id }} .trf-shell {
+    display: grid;
+    grid-template-columns: calc(400 * var(--rem)) minmax(0, 1fr);
+    gap: calc(40 * var(--rem));
+    align-items: stretch;
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  #trf-{{ section.id }} .trf-info {
+    position: sticky;
+    top: calc(var(--header-height, 0px) + calc(24 * var(--rem)));
+  }
+
+  #trf-{{ section.id }} .trf-eyebrow {
+    margin: 0 0 calc(12 * var(--rem));
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aotos-theme-color, #ff6501);
+  }
+
+  #trf-{{ section.id }} .trf-heading {
+    margin: 0 0 calc(16 * var(--rem));
+    font-family: var(--font-heading-family);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #000000;
+  }
+
+  #trf-{{ section.id }} .trf-intro {
+    margin: 0 0 calc(24 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: calc(20 * var(--rem));
+    color: #999999;
+  }
+
+  #trf-{{ section.id }} .trf-intro p { margin: 0; }
+
+  #trf-{{ section.id }} .trf-perk {
+    display: flex;
+    gap: calc(12 * var(--rem));
+    margin: 0 0 calc(16 * var(--rem));
+    padding: calc(16 * var(--rem));
+    border: 1px solid rgba(255, 101, 1, 0.25);
+    border-radius: calc(12 * var(--rem));
+    background: #fff6f0;
+  }
+
+  #trf-{{ section.id }} .trf-perk__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(28 * var(--rem));
+    height: calc(28 * var(--rem));
+    border-radius: calc(6 * var(--rem));
+    background: var(--aotos-theme-color, #ff6501);
+    color: #ffffff;
+    font-size: calc(14 * var(--rem));
+    line-height: 1;
+  }
+
+  #trf-{{ section.id }} .trf-card-title {
+    margin: 0 0 calc(4 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 600;
+    color: #000000;
+  }
+
+  #trf-{{ section.id }} .trf-card-text {
+    margin: 0;
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    font-weight: 400;
+    color: #999999;
+  }
+
+  #trf-{{ section.id }} .trf-steps {
+    margin: 0 0 calc(16 * var(--rem));
+    padding: calc(20 * var(--rem));
+    list-style: none;
+    border: 1px solid #eeeeee;
+    border-radius: calc(12 * var(--rem));
+    background: #ffffff;
+  }
+
+  #trf-{{ section.id }} .trf-step {
+    display: flex;
+    gap: calc(12 * var(--rem));
+  }
+
+  #trf-{{ section.id }} .trf-step + .trf-step { margin-top: calc(14 * var(--rem)); }
+
+  #trf-{{ section.id }} .trf-step__num {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(24 * var(--rem));
+    height: calc(24 * var(--rem));
+    border-radius: 50%;
+    background: #f2f2f2;
+    font-size: calc(10 * var(--rem));
+    font-weight: 700;
+    color: #000000;
+  }
+
+  #trf-{{ section.id }} .trf-support {
+    padding: calc(20 * var(--rem));
+    border-radius: calc(12 * var(--rem));
+    background: #111111;
+    color: #ffffff;
+  }
+
+  #trf-{{ section.id }} .trf-support .trf-eyebrow { margin-bottom: calc(6 * var(--rem)); }
+
+  #trf-{{ section.id }} .trf-support__title {
+    margin: 0 0 calc(12 * var(--rem));
+    font-family: var(--font-heading-family);
+    font-size: calc(18 * var(--rem));
+    line-height: calc(22 * var(--rem));
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  #trf-{{ section.id }} .trf-support__line {
+    margin: 0;
+    font-size: calc(12 * var(--rem));
+    line-height: calc(22 * var(--rem));
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  #trf-{{ section.id }} .trf-support__line a {
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  #trf-{{ section.id }} .trf-form-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: calc(28 * var(--rem));
+    border-radius: calc(16 * var(--rem));
+    background: #ffffff;
+    box-shadow: 0 calc(8 * var(--rem)) calc(30 * var(--rem)) rgba(0, 0, 0, 0.06);
+  }
+
+  #trf-{{ section.id }} .trf-q {
+    margin: 0 0 calc(20 * var(--rem));
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  #trf-{{ section.id }} .trf-q__label {
+    display: block;
+    margin: 0 0 calc(10 * var(--rem));
+    padding: 0;
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 600;
+    color: #000000;
+  }
+
+  #trf-{{ section.id }} .trf-q__hint {
+    display: block;
+    margin: calc(-6 * var(--rem)) 0 calc(10 * var(--rem));
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    color: #999999;
+  }
+
+  #trf-{{ section.id }} .trf-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(8 * var(--rem));
+  }
+
+  #trf-{{ section.id }} .trf-pill { position: relative; }
+
+  #trf-{{ section.id }} .trf-pill input,
+  #trf-{{ section.id }} .trf-stars input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #trf-{{ section.id }} .trf-pill span {
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(32 * var(--rem));
+    padding: 0 calc(14 * var(--rem));
+    border: 1px solid #e0e0e0;
+    border-radius: 999px;
+    background: #f7f7f7;
+    font-size: calc(12 * var(--rem));
+    line-height: 1;
+    font-weight: 600;
+    color: #000000;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  #trf-{{ section.id }} .trf-pill input:checked + span {
+    border-color: var(--aotos-theme-color, #ff6501);
+    background: #fff3eb;
+    color: var(--aotos-theme-color, #ff6501);
+  }
+
+  #trf-{{ section.id }} .trf-pill input:focus-visible + span,
+  #trf-{{ section.id }} .trf-stars input:focus-visible + label {
+    outline: 2px solid var(--aotos-theme-color, #ff6501);
+    outline-offset: 2px;
+  }
+
+  #trf-{{ section.id }} .trf-rating {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--rem));
+  }
+
+  #trf-{{ section.id }} .trf-stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: calc(8 * var(--rem));
+  }
+
+  #trf-{{ section.id }} .trf-stars label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(36 * var(--rem));
+    height: calc(36 * var(--rem));
+    border: 1px solid #e0e0e0;
+    border-radius: calc(8 * var(--rem));
+    background: #f7f7f7;
+    font-size: calc(18 * var(--rem));
+    line-height: 1;
+    color: #cccccc;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  #trf-{{ section.id }} .trf-stars input:checked ~ label {
+    border-color: var(--aotos-theme-color, #ff6501);
+    background: #fff3eb;
+    color: var(--aotos-theme-color, #ff6501);
+  }
+
+  @media (hover: hover) {
+    #trf-{{ section.id }} .trf-pill span:hover { border-color: var(--aotos-theme-color, #ff6501); }
+
+    #trf-{{ section.id }} .trf-stars label:hover,
+    #trf-{{ section.id }} .trf-stars label:hover ~ label {
+      color: var(--aotos-theme-color, #ff6501);
+    }
+  }
+
+  #trf-{{ section.id }} .trf-rating__value {
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    color: #999999;
+  }
+
+  #trf-{{ section.id }} .trf-field {
+    display: block;
+    width: 100%;
+    padding: calc(12 * var(--rem)) calc(14 * var(--rem));
+    border: 1px solid #dddddd;
+    border-radius: calc(8 * var(--rem));
+    background: #ffffff;
+    font-family: inherit;
+    font-size: calc(14 * var(--rem));
+    line-height: calc(20 * var(--rem));
+    color: #000000;
+    outline: none;
+    box-shadow: none;
+    transition: border-color 0.2s ease;
+  }
+
+  #trf-{{ section.id }} textarea.trf-field {
+    min-height: calc(96 * var(--rem));
+    resize: vertical;
+  }
+
+  #trf-{{ section.id }} .trf-field:focus { border-color: var(--aotos-theme-color, #ff6501); }
+
+  #trf-{{ section.id }} .trf-error {
+    margin: calc(6 * var(--rem)) 0 0;
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    color: #d92d20;
+  }
+
+  #trf-{{ section.id }} .trf-error[hidden],
+  #trf-{{ section.id }} [hidden] { display: none !important; }
+
+  #trf-{{ section.id }} .trf-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  #trf-{{ section.id }} .trf-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: calc(var(--aotos-button-height, 40) * var(--rem));
+    margin-top: calc(4 * var(--rem));
+    border: 0;
+    border-radius: var(--buttons-radius, calc(40 * var(--rem)));
+    background: var(--aotos-theme-color, #ff6501);
+    font-family: inherit;
+    font-size: calc(var(--aotos-button-font-size, 14) * var(--rem));
+    font-weight: var(--aotos-button-font-weight, 600);
+    color: #ffffff;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  #trf-{{ section.id }} .trf-submit[disabled] { opacity: 0.6; cursor: wait; }
+
+  @media (hover: hover) {
+    #trf-{{ section.id }} .trf-submit:not([disabled]):hover { opacity: 0.9; }
+  }
+
+  #trf-{{ section.id }} .trf-form-card.is-success .trf-success {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: calc(24 * var(--rem));
+    min-height: 0;
+  }
+
+  #trf-{{ section.id }} .trf-success .trf-card-text {
+    max-width: calc(360 * var(--rem));
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #trf-{{ section.id }} .trf-success__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(48 * var(--rem));
+    height: calc(48 * var(--rem));
+    margin-bottom: calc(16 * var(--rem));
+    border-radius: 50%;
+    background: var(--aotos-theme-color, #ff6501);
+    font-size: calc(22 * var(--rem));
+    color: #ffffff;
+  }
+
+  #trf-{{ section.id }} .trf-success__title {
+    margin: 0 0 calc(8 * var(--rem));
+    font-family: var(--font-heading-family);
+    font-size: calc(18 * var(--rem));
+    line-height: calc(22 * var(--rem));
+    font-weight: 700;
+    color: #000000;
+  }
+
+  #trf-{{ section.id }} .trf-code {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(12 * var(--rem));
+    margin-top: calc(20 * var(--rem));
+    padding: calc(10 * var(--rem)) calc(10 * var(--rem)) calc(10 * var(--rem)) calc(20 * var(--rem));
+    border: 1px dashed var(--aotos-theme-color, #ff6501);
+    border-radius: 999px;
+    background: #fff6f0;
+  }
+
+  #trf-{{ section.id }} .trf-code__value {
+    font-family: var(--font-heading-family);
+    font-size: calc(18 * var(--rem));
+    line-height: calc(22 * var(--rem));
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--aotos-theme-color, #ff6501);
+  }
+
+  #trf-{{ section.id }} .trf-code__copy {
+    min-height: calc(32 * var(--rem));
+    padding: 0 calc(16 * var(--rem));
+    border: 0;
+    border-radius: 999px;
+    background: #000000;
+    font-family: inherit;
+    font-size: calc(12 * var(--rem));
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  #trf-{{ section.id }} .trf-notice {
+    margin: 0 0 calc(16 * var(--rem));
+    padding: calc(10 * var(--rem)) calc(12 * var(--rem));
+    border-radius: calc(8 * var(--rem));
+    background: #fff4e5;
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    color: #000000;
+  }
+
+  @media screen and (max-width: 768px) {
+    #trf-{{ section.id }} {
+      padding-top: calc({{ section.settings.padding_top_mobile | default: 88, allow_false: true }} * var(--rem));
+      padding-bottom: calc({{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }} * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-shell {
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(48 * var(--rem));
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0 calc(40 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-info { position: static; }
+
+    #trf-{{ section.id }} .trf-eyebrow {
+      margin-bottom: calc(16 * var(--rem));
+      font-size: calc(20 * var(--rem));
+      line-height: calc(28 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-heading { margin-bottom: calc(24 * var(--rem)); }
+
+    #trf-{{ section.id }} .trf-intro {
+      margin-bottom: calc(32 * var(--rem));
+      font-size: calc(20 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-perk,
+    #trf-{{ section.id }} .trf-steps,
+    #trf-{{ section.id }} .trf-support {
+      margin-bottom: calc(24 * var(--rem));
+      padding: calc(32 * var(--rem));
+      border-radius: calc(20 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-perk,
+    #trf-{{ section.id }} .trf-step { gap: calc(20 * var(--rem)); }
+
+    #trf-{{ section.id }} .trf-perk__icon,
+    #trf-{{ section.id }} .trf-step__num {
+      width: calc(44 * var(--rem));
+      height: calc(44 * var(--rem));
+      font-size: calc(18 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-step + .trf-step { margin-top: calc(24 * var(--rem)); }
+
+    #trf-{{ section.id }} .trf-card-title,
+    #trf-{{ section.id }} .trf-q__label {
+      font-size: calc(22 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-card-text,
+    #trf-{{ section.id }} .trf-q__hint,
+    #trf-{{ section.id }} .trf-rating__value,
+    #trf-{{ section.id }} .trf-error,
+    #trf-{{ section.id }} .trf-notice,
+    #trf-{{ section.id }} .trf-support__line {
+      font-size: calc(20 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-support__title {
+      margin-bottom: calc(16 * var(--rem));
+      font-size: calc(28 * var(--rem));
+      line-height: calc(36 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-form-card {
+      padding: calc(40 * var(--rem)) calc(32 * var(--rem));
+      border-radius: calc(24 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-q { margin-bottom: calc(40 * var(--rem)); }
+
+    #trf-{{ section.id }} .trf-q__label { margin-bottom: calc(16 * var(--rem)); }
+
+    #trf-{{ section.id }} .trf-pills { gap: calc(14 * var(--rem)); }
+
+    #trf-{{ section.id }} .trf-pill span {
+      min-height: calc(64 * var(--rem));
+      padding: 0 calc(26 * var(--rem));
+      font-size: calc(20 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-stars { gap: calc(14 * var(--rem)); }
+
+    #trf-{{ section.id }} .trf-stars label {
+      width: calc(72 * var(--rem));
+      height: calc(72 * var(--rem));
+      border-radius: calc(14 * var(--rem));
+      font-size: calc(32 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-field {
+      padding: calc(20 * var(--rem)) calc(24 * var(--rem));
+      border-radius: calc(14 * var(--rem));
+      font-size: max(16px, calc(22 * var(--rem)));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #trf-{{ section.id }} textarea.trf-field { min-height: calc(200 * var(--rem)); }
+
+    #trf-{{ section.id }} .trf-submit {
+      min-height: calc(var(--aotos-button-height-mobile, 80) * var(--rem));
+      font-size: calc(var(--aotos-button-font-size-mobile, 22) * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-success__icon {
+      width: calc(88 * var(--rem));
+      height: calc(88 * var(--rem));
+      font-size: calc(40 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-success__title {
+      font-size: calc(32 * var(--rem));
+      line-height: calc(40 * var(--rem));
+    }
+
+    #trf-{{ section.id }} .trf-code { padding: calc(14 * var(--rem)) calc(14 * var(--rem)) calc(14 * var(--rem)) calc(32 * var(--rem)); }
+
+    #trf-{{ section.id }} .trf-code__value { font-size: calc(30 * var(--rem)); line-height: calc(40 * var(--rem)); }
+
+    #trf-{{ section.id }} .trf-code__copy {
+      min-height: calc(60 * var(--rem));
+      padding: 0 calc(28 * var(--rem));
+      font-size: calc(20 * var(--rem));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #trf-{{ section.id }} .trf-pill span,
+    #trf-{{ section.id }} .trf-stars label,
+    #trf-{{ section.id }} .trf-field { transition: none; }
+  }
+{% endstyle %}
+
+<section id="trf-{{ section.id }}" class="aotos-test-ride-feedback">
+  {%- if section.settings.anchor_id != blank -%}
+    <span id="{{ section.settings.anchor_id | handleize }}" class="trf-anchor" aria-hidden="true"></span>
+  {%- endif -%}
+  <div class="trf-shell">
+    <div class="trf-info">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="trf-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="trf-heading aotos-section-title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="trf-intro">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.perk_title != blank -%}
+        <div class="trf-perk">
+          <span class="trf-perk__icon" aria-hidden="true">★</span>
+          <div>
+            <p class="trf-card-title">{{ section.settings.perk_title | escape }}</p>
+            {%- if section.settings.perk_text != blank -%}
+              <p class="trf-card-text">{{ section.settings.perk_text | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ol class="trf-steps">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'step' -%}
+              {%- assign trf_step_index = trf_step_index | plus: 1 -%}
+              <li class="trf-step" {{ block.shopify_attributes }}>
+                <span class="trf-step__num">{% if trf_step_index < 10 %}0{% endif %}{{ trf_step_index }}</span>
+                <div>
+                  <p class="trf-card-title">{{ block.settings.title | escape }}</p>
+                  {%- if block.settings.text != blank -%}
+                    <p class="trf-card-text">{{ block.settings.text | escape }}</p>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+
+      {%- if section.settings.support_title != blank -%}
+        <div class="trf-support">
+          {%- if section.settings.support_eyebrow != blank -%}
+            <p class="trf-eyebrow">{{ section.settings.support_eyebrow | escape }}</p>
+          {%- endif -%}
+          <p class="trf-support__title">{{ section.settings.support_title | escape }}</p>
+          {%- if section.settings.support_email != blank -%}
+            <p class="trf-support__line">
+              {{ section.settings.support_email_label | escape }}
+              <a href="mailto:{{ section.settings.support_email }}">{{ section.settings.support_email | escape }}</a>
+            </p>
+          {%- endif -%}
+          {%- if section.settings.support_phone != blank -%}
+            <p class="trf-support__line">
+              {{ section.settings.support_phone_label | escape }}
+              <a href="tel:{{ section.settings.support_phone | remove: ' ' | remove: '-' }}">{{ section.settings.support_phone | escape }}</a>
+            </p>
+          {%- endif -%}
+          {%- if section.settings.support_hours != blank -%}
+            <p class="trf-support__line">{{ section.settings.support_hours | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="trf-form-card">
+      {%- if request.design_mode and section.settings.sheet_endpoint == blank -%}
+        <p class="trf-notice">Add your Google Apps Script Web App URL in section settings to send responses to Google Sheets.</p>
+      {%- endif -%}
+
+      <form
+        class="trf-form"
+        novalidate
+        data-endpoint="{{ section.settings.sheet_endpoint | escape }}"
+      >
+        <div class="trf-hp" aria-hidden="true">
+          <label>Leave empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <fieldset class="trf-q" data-required="bike">
+          <legend class="trf-q__label">{{ section.settings.q1_label | escape }}</legend>
+          <div class="trf-pills">
+            {%- for opt in trf_bikes -%}
+              {%- assign opt_text = opt | strip -%}
+              {%- if opt_text != blank -%}
+                <label class="trf-pill">
+                  <input type="radio" name="bike" value="{{ opt_text | escape }}">
+                  <span>{{ opt_text | escape }}</span>
+                </label>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <p class="trf-error" hidden>{{ section.settings.error_required | escape }}</p>
+        </fieldset>
+
+        <fieldset class="trf-q" data-required="rating">
+          <legend class="trf-q__label">{{ section.settings.q2_label | escape }}</legend>
+          <div class="trf-rating">
+            <div class="trf-stars">
+              {%- for i in (1..5) reversed -%}
+                <input type="radio" id="trf-{{ section.id }}-star-{{ i }}" name="rating" value="{{ i }}">
+                <label for="trf-{{ section.id }}-star-{{ i }}" aria-label="{{ i }} / 5">★</label>
+              {%- endfor -%}
+            </div>
+            <span class="trf-rating__value" data-placeholder="{{ section.settings.q2_hint | escape }}">{{ section.settings.q2_hint | escape }}</span>
+          </div>
+          <p class="trf-error" hidden>{{ section.settings.error_required | escape }}</p>
+        </fieldset>
+
+        {%- if section.settings.q3_label != blank -%}
+          <fieldset class="trf-q">
+            <legend class="trf-q__label">{{ section.settings.q3_label | escape }}</legend>
+            <div class="trf-pills">
+              {%- for opt in trf_loved -%}
+                {%- assign opt_text = opt | strip -%}
+                {%- if opt_text != blank -%}
+                  <label class="trf-pill">
+                    <input type="checkbox" name="loved" value="{{ opt_text | escape }}">
+                    <span>{{ opt_text | escape }}</span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        {%- if section.settings.q4_label != blank -%}
+          <fieldset class="trf-q">
+            <legend class="trf-q__label">{{ section.settings.q4_label | escape }}</legend>
+            <div class="trf-pills">
+              {%- for opt in trf_improve -%}
+                {%- assign opt_text = opt | strip -%}
+                {%- if opt_text != blank -%}
+                  <label class="trf-pill">
+                    <input type="checkbox" name="improve" value="{{ opt_text | escape }}">
+                    <span>{{ opt_text | escape }}</span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        <div class="trf-q">
+          <label class="trf-q__label" for="trf-{{ section.id }}-feedback">{{ section.settings.q5_label | escape }}</label>
+          <textarea
+            id="trf-{{ section.id }}-feedback"
+            class="trf-field"
+            name="feedback"
+            rows="4"
+            maxlength="2000"
+            placeholder="{{ section.settings.q5_placeholder | escape }}"
+          ></textarea>
+        </div>
+
+        <div class="trf-q">
+          <label class="trf-q__label" for="trf-{{ section.id }}-email">{{ section.settings.email_label | escape }}</label>
+          {%- if section.settings.email_hint != blank -%}
+            <span class="trf-q__hint">{{ section.settings.email_hint | escape }}</span>
+          {%- endif -%}
+          <input
+            id="trf-{{ section.id }}-email"
+            class="trf-field"
+            type="email"
+            name="email"
+            autocomplete="email"
+            placeholder="{{ section.settings.email_placeholder | escape }}"
+          >
+          <p class="trf-error" data-error="email" hidden>{{ section.settings.error_email | escape }}</p>
+        </div>
+
+        <button type="submit" class="trf-submit">{{ section.settings.submit_label | escape }}</button>
+        <p class="trf-error" data-error="submit" hidden>{{ section.settings.error_submit | escape }}</p>
+      </form>
+
+      <div class="trf-success" hidden tabindex="-1">
+        <span class="trf-success__icon" aria-hidden="true">✓</span>
+        <p class="trf-success__title">{{ section.settings.success_title | escape }}</p>
+        {%- if section.settings.success_text != blank -%}
+          <p class="trf-card-text">{{ section.settings.success_text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.perk_code != blank -%}
+          <div class="trf-code">
+            <span class="trf-code__value">{{ section.settings.perk_code | escape }}</span>
+            <button type="button" class="trf-code__copy">{{ section.settings.copy_label | escape }}</button>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('trf-{{ section.id }}');
+    if (!root) return;
+    var formCard = root.querySelector('.trf-form-card');
+    var form = root.querySelector('.trf-form');
+    var success = root.querySelector('.trf-success');
+    var submitBtn = form.querySelector('.trf-submit');
+    var submitText = submitBtn.textContent;
+    var ratingValue = root.querySelector('.trf-rating__value');
+
+    form.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name === 'rating' && ratingValue) ratingValue.textContent = t.value + ' / 5';
+      var q = t.closest('[data-required]');
+      if (q) q.querySelector('.trf-error').hidden = true;
+    });
+
+    function values(name) {
+      return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (el) {
+        return el.value;
+      });
+    }
+
+    function validate() {
+      var first = null;
+      form.querySelectorAll('[data-required]').forEach(function (q) {
+        var ok = values(q.getAttribute('data-required')).length > 0;
+        q.querySelector('.trf-error').hidden = ok;
+        if (!ok && !first) first = q;
+      });
+      var email = form.elements.email;
+      var emailErr = form.querySelector('[data-error="email"]');
+      var emailOk = !email.value.trim() || email.checkValidity();
+      emailErr.hidden = emailOk;
+      if (!emailOk && !first) first = email;
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return !first;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var submitErr = form.querySelector('[data-error="submit"]');
+      submitErr.hidden = true;
+      if (!validate()) return;
+      if (form.elements.company.value) return;
+
+      var endpoint = form.getAttribute('data-endpoint');
+      if (!endpoint) {
+        submitErr.hidden = false;
+        return;
+      }
+
+      var data = new URLSearchParams();
+      data.append('submitted_at', new Date().toISOString());
+      data.append('bike', values('bike').join(', '));
+      data.append('rating', values('rating').join(''));
+      data.append('loved', values('loved').join(', '));
+      data.append('improve', values('improve').join(', '));
+      data.append('feedback', form.elements.feedback.value.trim());
+      data.append('email', form.elements.email.value.trim());
+      data.append('page', window.location.href);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = submitText + '...';
+
+      fetch(endpoint, { method: 'POST', mode: 'no-cors', body: data })
+        .then(function () {
+          form.hidden = true;
+          success.hidden = false;
+          if (formCard) formCard.classList.add('is-success');
+          success.focus({ preventScroll: true });
+        })
+        .catch(function () {
+          submitErr.hidden = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitText;
+        });
+    });
+
+    var copyBtn = root.querySelector('.trf-code__copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var code = root.querySelector('.trf-code__value').textContent.trim();
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(code).then(function () {
+          copyBtn.textContent = '✓';
+        });
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Test Ride Feedback",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Google Sheets"
+    },
+    {
+      "type": "text",
+      "id": "sheet_endpoint",
+      "label": "Google Apps Script Web App URL",
+      "info": "Deploy the Apps Script as a Web App (access: Anyone) and paste the /exec URL here."
+    },
+    {
+      "type": "header",
+      "content": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "Hero buttons can link to #test-ride-feedback.",
+      "default": "test-ride-feedback"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Test-Ride Feedback"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your feedback helps us build better rides"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Takes 30 seconds. Tap the bike you rode, rate the feel, and tell our engineers what stood out.</p>"
+    },
+    {
+      "type": "text",
+      "id": "perk_title",
+      "label": "Perk title",
+      "default": "Test-Rider Exclusive Perk"
+    },
+    {
+      "type": "textarea",
+      "id": "perk_text",
+      "label": "Perk text",
+      "default": "Submit your ride notes to unlock an exclusive test-rider code—usable on any FLUX e-bike."
+    },
+    {
+      "type": "header",
+      "content": "Support card"
+    },
+    {
+      "type": "text",
+      "id": "support_eyebrow",
+      "label": "Eyebrow",
+      "default": "Need sizing or spec help?"
+    },
+    {
+      "type": "text",
+      "id": "support_title",
+      "label": "Title",
+      "default": "Talk to an AOTOS Bike Specialist"
+    },
+    {
+      "type": "text",
+      "id": "support_email_label",
+      "label": "Email label",
+      "default": "Email:"
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Email",
+      "default": "support@aotos.com"
+    },
+    {
+      "type": "text",
+      "id": "support_phone_label",
+      "label": "Phone label",
+      "default": "Phone:"
+    },
+    {
+      "type": "text",
+      "id": "support_phone",
+      "label": "Phone",
+      "default": "+1 888-330-3799"
+    },
+    {
+      "type": "text",
+      "id": "support_hours",
+      "label": "Hours",
+      "default": "Hours: Mon–Fri, 9:00 AM–6:00 PM ET"
+    },
+    {
+      "type": "header",
+      "content": "Questions"
+    },
+    {
+      "type": "text",
+      "id": "q1_label",
+      "label": "Question 1 (required)",
+      "default": "1. Which bike did you ride?"
+    },
+    {
+      "type": "textarea",
+      "id": "q1_options",
+      "label": "Question 1 options",
+      "info": "One option per line.",
+      "default": "FLUX T26\nFLUX T26 Pro\nFLUX X26\nFLUX X26 Pro\nOther"
+    },
+    {
+      "type": "text",
+      "id": "q2_label",
+      "label": "Question 2 rating (required)",
+      "default": "2. Overall ride feel"
+    },
+    {
+      "type": "text",
+      "id": "q2_hint",
+      "label": "Rating hint",
+      "default": "Tap to rate"
+    },
+    {
+      "type": "text",
+      "id": "q3_label",
+      "label": "Question 3",
+      "default": "3. What did you love? (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "q3_options",
+      "label": "Question 3 options",
+      "info": "One option per line. Multiple choice.",
+      "default": "Smooth Suspension\nStrong Power\nSmart Unlock & Display\nComfortable Fit\nEasy Handling\nFrame & Styling"
+    },
+    {
+      "type": "text",
+      "id": "q4_label",
+      "label": "Question 4",
+      "default": "4. What could be improved? (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "q4_options",
+      "label": "Question 4 options",
+      "info": "One option per line. Multiple choice.",
+      "default": "Feels Too Heavy\nSeat Comfort / Height\nPedal Assist / Throttle\nBraking Feel\nWant Longer Range\nPrice / Financing\nStorage / Rack Options"
+    },
+    {
+      "type": "text",
+      "id": "q5_label",
+      "label": "Question 5",
+      "default": "5. Your feedback"
+    },
+    {
+      "type": "text",
+      "id": "q5_placeholder",
+      "label": "Question 5 placeholder",
+      "default": "Tell us what you loved or what we can improve..."
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "Email (optional)"
+    },
+    {
+      "type": "text",
+      "id": "email_hint",
+      "label": "Email hint",
+      "default": "Optional — leave your email if you'd like sizing advice or test-rider offers."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "you@example.com"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit button",
+      "default": "Submit Feedback"
+    },
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "error_required",
+      "label": "Required error",
+      "default": "Please choose one option."
+    },
+    {
+      "type": "text",
+      "id": "error_email",
+      "label": "Email error",
+      "default": "Please enter a valid email address."
+    },
+    {
+      "type": "text",
+      "id": "error_submit",
+      "label": "Submit error",
+      "default": "Something went wrong. Please try again."
+    },
+    {
+      "type": "text",
+      "id": "success_title",
+      "label": "Success title",
+      "default": "Thanks for riding with AOTOS!"
+    },
+    {
+      "type": "textarea",
+      "id": "success_text",
+      "label": "Success text",
+      "default": "Your notes go straight to our R&D team. Here is your test-rider code:"
+    },
+    {
+      "type": "text",
+      "id": "perk_code",
+      "label": "Test-rider discount code",
+      "info": "Create the code in Shopify Discounts first. Shown after submission."
+    },
+    {
+      "type": "text",
+      "id": "copy_label",
+      "label": "Copy button",
+      "default": "Copy"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Share honest ride notes (30s)"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Pick what stood out and what felt off—no account needed."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test Ride Feedback",
+      "blocks": [
+        {
+          "type": "step"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
