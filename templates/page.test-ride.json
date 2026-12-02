@@ -123,7 +123,9 @@
             "label": "X26 Power",
             "products": [
               "flux-x26",
-              "flux-x26-pro"
+              "flux-x26-pro",
+              "aotos-flux-t26-pro-ebike-with-mini-drone",
+              "flux-t26-pro"
             ]
           }
         },
@@ -134,7 +136,12 @@
             "badge": "New Arrival",
             "badge_style": "theme",
             "title": "FLUX T26",
-            "subtitle": "Lightweight City Commuter · Smart Unlock"
+            "subtitle": "Lightweight City Commuter · Smart Unlock",
+            "price_text": "",
+            "compare_price_text": "",
+            "financing_text": "",
+            "button_label": "",
+            "link": ""
           }
         },
         "product_t26_pro": {
@@ -144,7 +151,12 @@
             "badge": "2000W Peak",
             "badge_style": "theme",
             "title": "FLUX T26 Pro",
-            "subtitle": "Up to 55 mi Range · Long Commute & Hills"
+            "subtitle": "Up to 55 mi Range · Long Commute & Hills",
+            "price_text": "",
+            "compare_price_text": "",
+            "financing_text": "",
+            "button_label": "",
+            "link": ""
           }
         },
         "product_x26": {
@@ -154,7 +166,12 @@
             "badge": "All-Terrain",
             "badge_style": "dark",
             "title": "FLUX X26",
-            "subtitle": "Fat-Tire Moped Style · Dual Suspension"
+            "subtitle": "Fat-Tire Moped Style · Dual Suspension",
+            "price_text": "",
+            "compare_price_text": "",
+            "financing_text": "",
+            "button_label": "",
+            "link": ""
           }
         },
         "product_x26_pro": {
@@ -164,7 +181,12 @@
             "badge": "Rider Favorite",
             "badge_style": "dark",
             "title": "FLUX X26 Pro",
-            "subtitle": "5.5\" Smart TFT · Dual Hydraulic Suspension"
+            "subtitle": "5.5\" Smart TFT · Dual Hydraulic Suspension",
+            "price_text": "",
+            "compare_price_text": "",
+            "financing_text": "",
+            "button_label": "",
+            "link": ""
           }
         }
       },
@@ -182,12 +204,14 @@
         "eyebrow": "FLUX E-Bike Lineup",
         "heading": "Explore Bikes",
         "view_all_label": "View All E-Bikes →",
+        "view_all_link": "",
         "card_button_label": "View Bike →",
         "financing_text": "From [amount]/mo with Affirm",
         "financing_months": 12,
         "compare_title": "Not sure between T26 and X26 Pro?",
         "compare_text": "Compare range, motor power, weight, and rider height fit side by side.",
         "compare_button_label": "Compare Models →",
+        "compare_button_link": "",
         "padding_top": 80,
         "padding_bottom": 80,
         "padding_top_mobile": 88,
@@ -229,28 +253,32 @@
           "type": "social",
           "settings": {
             "platform": "tiktok",
-            "label": "TikTok"
+            "label": "TikTok",
+            "link": ""
           }
         },
         "social_instagram": {
           "type": "social",
           "settings": {
             "platform": "instagram",
-            "label": "Instagram"
+            "label": "Instagram",
+            "link": ""
           }
         },
         "social_youtube": {
           "type": "social",
           "settings": {
             "platform": "youtube",
-            "label": "YouTube"
+            "label": "YouTube",
+            "link": ""
           }
         },
         "social_facebook": {
           "type": "social",
           "settings": {
             "platform": "facebook",
-            "label": "Facebook"
+            "label": "Facebook",
+            "link": ""
           }
         }
       },
