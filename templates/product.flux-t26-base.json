@@ -316,7 +316,7 @@
             "image": "shopify://shop_images/AOTOS_FLUX_T26_Ebike_sales03.webp",
             "pre_heading": "RANGE THAT FITS YOUR ROUTE",
             "heading": "Forty Miles When You Need Them.",
-            "description": "<p>FLUX T26 delivers up to 40 miles** with 48V 14.5Ah actual discharge capacity. Enough for daily routes without carrying more battery than you need.</p>"
+            "description": "<p>FLUX T26 delivers up to 40 miles* with 48V 14.5Ah actual discharge capacity. Enough for daily routes without carrying more battery than you need.</p>"
           }
         },
         "card_5": {
@@ -343,7 +343,7 @@
           "type": "card",
           "settings": {
             "video_url": "",
-            "image": "shopify://shop_images/AOTOS_FLUX_T26_Ebike_sales02.webp",
+            "image": "shopify://shop_images/eb02base3.jpg",
             "pre_heading": "CITY-READY CONFIDENCE",
             "heading": "Built for Commutes and Neighborhood Miles.",
             "description": "<p>20\" × 4.0\" fat tires, hydraulic disc brakes, integrated lighting, and Walk Assist are tuned for paved streets, stop-and-go traffic, and the ride home—not off-road adventures.</p>"
@@ -1044,6 +1044,7 @@
         "bg_color": "#f5f5f5",
         "geometry_image": "shopify://shop_images/b.jpg",
         "box_layout": "list",
+        "show_box_tabs": false,
         "box_tab_1": "FLUX T26",
         "box_tab_2": "FLUX T26 Pro",
         "card_background": "#ffffff",
