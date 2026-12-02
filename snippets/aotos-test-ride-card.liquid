@@ -3,6 +3,7 @@
   Accepts:
   - product: {Object} product (optional when card_block has manual content)
   - card_block: {Object} 'product' block of aotos-test-ride-lineup with overrides (optional)
+  - block_attrs: {String} block.shopify_attributes for the theme editor
   - lazy: {Boolean} lazy-load the image
   - button_label: {String} default card link label
   - financing_text: {String} default financing line, [amount] = monthly price
@@ -41,7 +42,7 @@
 -%}
 
 {%- if c_title != blank -%}
-  <a class="trl-card" href="{{ c_url | default: '#' }}">
+  <a class="trl-card" href="{{ c_url | default: '#' }}" {{ block_attrs }}>
     <div class="trl-card__media">
       {%- if c_settings.badge != blank -%}
         <span class="trl-card__badge trl-card__badge--{{ c_settings.badge_style | default: 'theme' }}">{{ c_settings.badge | escape }}</span>

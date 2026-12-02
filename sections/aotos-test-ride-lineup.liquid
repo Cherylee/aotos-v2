@@ -5,6 +5,15 @@
       assign trl_tab_count = trl_tab_count | plus: 1
     endif
   endfor
+  assign trl_all_label = section.settings.all_tab_label
+  assign trl_has_all = false
+  if trl_all_label != blank or trl_tab_count == 0
+    assign trl_has_all = true
+  endif
+  assign trl_panel_count = trl_tab_count
+  if trl_has_all
+    assign trl_panel_count = trl_panel_count | plus: 1
+  endif
   assign trl_months = section.settings.financing_months | default: 0, allow_false: true
 -%}
 
@@ -439,9 +448,23 @@
       {%- endif -%}
     </div>
 
-    {%- if trl_tab_count > 1 -%}
+    {%- if trl_panel_count > 1 -%}
       <div class="trl-tabs" role="tablist">
         {%- assign trl_i = 0 -%}
+        {%- if trl_has_all -%}
+          <button
+            type="button"
+            class="trl-tab"
+            role="tab"
+            id="trl-{{ section.id }}-tab-0"
+            aria-controls="trl-{{ section.id }}-panel-0"
+            aria-selected="true"
+            data-index="0"
+          >
+            {{- trl_all_label | escape -}}
+          </button>
+          {%- assign trl_i = 1 -%}
+        {%- endif -%}
         {%- for block in section.blocks -%}
           {%- if block.type == 'tab' -%}
             <button
@@ -462,72 +485,70 @@
       </div>
     {%- endif -%}
 
-    {%- if trl_tab_count == 0 -%}
-      <div class="trl-panel trl-grid">
+    {%- assign trl_i = 0 -%}
+    {%- if trl_has_all -%}
+      <div
+        class="trl-panel trl-grid"
+        id="trl-{{ section.id }}-panel-0"
+        data-index="0"
+        {% if trl_panel_count > 1 %}role="tabpanel" aria-labelledby="trl-{{ section.id }}-tab-0"{% endif %}
+      >
+        {%- assign trl_seen = ',' -%}
         {%- for block in section.blocks -%}
           {%- if block.type == 'product' -%}
-            {%- render 'aotos-test-ride-card',
-              product: block.settings.product,
-              card_block: block,
-              lazy: true,
-              button_label: section.settings.card_button_label,
-              financing_text: section.settings.financing_text,
-              financing_months: trl_months
+            {%- liquid
+              assign trl_key = block.settings.product.id | default: block.settings.title | default: block.id
+              assign trl_key_wrap = ',' | append: trl_key | append: ','
             -%}
+            {%- unless trl_seen contains trl_key_wrap -%}
+              {%- assign trl_seen = trl_seen | append: trl_key | append: ',' -%}
+              {%- render 'aotos-test-ride-card',
+                product: block.settings.product,
+                card_block: block,
+                block_attrs: block.shopify_attributes,
+                lazy: true,
+                button_label: section.settings.card_button_label,
+                financing_text: section.settings.financing_text,
+                financing_months: trl_months
+              -%}
+            {%- endunless -%}
           {%- endif -%}
         {%- endfor -%}
       </div>
-    {%- else -%}
-      {%- assign trl_i = 0 -%}
-      {%- for tab in section.blocks -%}
-        {%- if tab.type == 'tab' -%}
-          <div
-            class="trl-panel trl-grid"
-            id="trl-{{ section.id }}-panel-{{ trl_i }}"
-            {% if trl_tab_count > 1 %}
-              role="tabpanel" aria-labelledby="trl-{{ section.id }}-tab-{{ trl_i }}"
-            {% endif %}
-            {% if trl_i > 0 %}
-              hidden
-            {% endif %}
-          >
-            {%- if tab.settings.products != blank -%}
-              {%- for p in tab.settings.products -%}
-                {%- assign trl_card_block = nil -%}
-                {%- for block in section.blocks -%}
-                  {%- if block.type == 'product' and block.settings.product.id == p.id -%}
-                    {%- assign trl_card_block = block -%}
-                    {%- break -%}
-                  {%- endif -%}
-                {%- endfor -%}
-                {%- render 'aotos-test-ride-card',
-                  product: p,
-                  card_block: trl_card_block,
-                  lazy: true,
-                  button_label: section.settings.card_button_label,
-                  financing_text: section.settings.financing_text,
-                  financing_months: trl_months
-                -%}
-              {%- endfor -%}
-            {%- else -%}
-              {%- for block in section.blocks -%}
-                {%- if block.type == 'product' -%}
-                  {%- render 'aotos-test-ride-card',
-                    product: block.settings.product,
-                    card_block: block,
-                    lazy: true,
-                    button_label: section.settings.card_button_label,
-                    financing_text: section.settings.financing_text,
-                    financing_months: trl_months
-                  -%}
-                {%- endif -%}
-              {%- endfor -%}
-            {%- endif -%}
-          </div>
-          {%- assign trl_i = trl_i | plus: 1 -%}
-        {%- endif -%}
-      {%- endfor -%}
+      {%- assign trl_i = 1 -%}
     {%- endif -%}
+
+    {%- assign trl_tab_index = 0 -%}
+    {%- for tab in section.blocks -%}
+      {%- if tab.type == 'tab' -%}
+        <div
+          class="trl-panel trl-grid"
+          id="trl-{{ section.id }}-panel-{{ trl_i }}"
+          data-index="{{ trl_i }}"
+          {% if trl_panel_count > 1 %}role="tabpanel" aria-labelledby="trl-{{ section.id }}-tab-{{ trl_i }}"{% endif %}
+          {% if trl_i > 0 %}hidden{% endif %}
+        >
+          {%- assign trl_cur = -1 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'tab' -%}
+              {%- assign trl_cur = trl_cur | plus: 1 -%}
+            {%- elsif block.type == 'product' and trl_cur == trl_tab_index -%}
+              {%- render 'aotos-test-ride-card',
+                product: block.settings.product,
+                card_block: block,
+                block_attrs: block.shopify_attributes,
+                lazy: true,
+                button_label: section.settings.card_button_label,
+                financing_text: section.settings.financing_text,
+                financing_months: trl_months
+              -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- assign trl_i = trl_i | plus: 1 -%}
+        {%- assign trl_tab_index = trl_tab_index | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
 
     {%- if section.settings.compare_title != blank -%}
       <div class="trl-compare">
@@ -547,7 +568,7 @@
   </div>
 </section>
 
-{%- if trl_tab_count > 1 -%}
+{%- if trl_panel_count > 1 -%}
   <script>
     (function () {
       var root = document.getElementById('trl-{{ section.id }}');
@@ -570,8 +591,9 @@
       });
 
       document.addEventListener('shopify:block:select', function (e) {
-        var tab = e.target.closest && e.target.closest('#trl-{{ section.id }} .trl-tab');
-        if (tab) select(parseInt(tab.getAttribute('data-index'), 10));
+        if (!e.target.closest || !root.contains(e.target)) return;
+        var el = e.target.closest('.trl-tab') || e.target.closest('.trl-panel');
+        if (el) select(parseInt(el.getAttribute('data-index'), 10));
       });
     })();
   </script>
@@ -619,7 +641,14 @@
     },
     {
       "type": "paragraph",
-      "content": "Pick products in each Category block. Add a Product block for the same product to edit its badge, subtitle, image, price or link. Empty fields use the product data."
+      "content": "Add a Category block, then drag Product blocks below it. Products belong to the Category above them. Empty product fields use the product data."
+    },
+    {
+      "type": "text",
+      "id": "all_tab_label",
+      "label": "\"All\" tab label",
+      "info": "Shows every Product block (duplicates hidden). Leave empty to hide the All tab.",
+      "default": "All FLUX"
     },
     {
       "type": "text",
@@ -725,14 +754,11 @@
           "type": "text",
           "id": "label",
           "label": "Label",
-          "default": "All FLUX"
+          "default": "T26 City"
         },
         {
-          "type": "product_list",
-          "id": "products",
-          "label": "Products",
-          "limit": 12,
-          "info": "Leave empty to show all Product blocks."
+          "type": "paragraph",
+          "content": "Drag Product blocks below this Category to show them in this tab."
         }
       ]
     },
@@ -822,6 +848,9 @@
       "blocks": [
         {
           "type": "tab"
+        },
+        {
+          "type": "product"
         }
       ]
     }

@@ -100,33 +100,46 @@
     "lineup": {
       "type": "aotos-test-ride-lineup",
       "blocks": {
-        "tab_all": {
-          "type": "tab",
-          "settings": {
-            "label": "All FLUX",
-            "products": []
-          }
-        },
         "tab_t26": {
           "type": "tab",
           "settings": {
-            "label": "T26 City",
-            "products": [
-              "flux-t26",
-              "flux-t26-pro"
-            ]
+            "label": "T26 City"
           }
         },
         "tab_x26": {
           "type": "tab",
           "settings": {
-            "label": "X26 Power",
-            "products": [
-              "flux-x26",
-              "flux-x26-pro",
-              "aotos-flux-t26-pro-ebike-with-mini-drone",
-              "flux-t26-pro"
-            ]
+            "label": "X26 Power"
+          }
+        },
+        "product_t26_drone": {
+          "type": "product",
+          "settings": {
+            "product": "aotos-flux-t26-pro-ebike-with-mini-drone",
+            "badge": "",
+            "badge_style": "theme",
+            "title": "",
+            "subtitle": "",
+            "price_text": "",
+            "compare_price_text": "",
+            "financing_text": "",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "product_t26_pro_x26": {
+          "type": "product",
+          "settings": {
+            "product": "flux-t26-pro",
+            "badge": "2000W Peak",
+            "badge_style": "theme",
+            "title": "FLUX T26 Pro",
+            "subtitle": "Up to 55 mi Range · Long Commute & Hills",
+            "price_text": "",
+            "compare_price_text": "",
+            "financing_text": "",
+            "button_label": "",
+            "link": ""
           }
         },
         "product_t26": {
@@ -191,16 +204,18 @@
         }
       },
       "block_order": [
-        "tab_all",
         "tab_t26",
-        "tab_x26",
         "product_t26",
         "product_t26_pro",
+        "tab_x26",
         "product_x26",
-        "product_x26_pro"
+        "product_x26_pro",
+        "product_t26_drone",
+        "product_t26_pro_x26"
       ],
       "settings": {
         "anchor_id": "test-ride-lineup",
+        "all_tab_label": "All FLUX",
         "eyebrow": "FLUX E-Bike Lineup",
         "heading": "Explore Bikes",
         "view_all_label": "View All E-Bikes →",
