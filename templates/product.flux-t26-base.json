@@ -309,16 +309,6 @@
     "flux_features": {
       "type": "aotos-flux-features",
       "blocks": {
-        "card_6": {
-          "type": "card",
-          "settings": {
-            "video_url": "",
-            "image": "shopify://shop_images/AOTOS_FLUX_T26_Ebike_sales03.webp",
-            "pre_heading": "RANGE THAT FITS YOUR ROUTE",
-            "heading": "Forty Miles When You Need Them.",
-            "description": "<p>FLUX T26 delivers up to 40 miles* with 48V 14.5Ah actual discharge capacity. Enough for daily routes without carrying more battery than you need.</p>"
-          }
-        },
         "card_5": {
           "type": "card",
           "settings": {
@@ -327,6 +317,16 @@
             "pre_heading": "BOOST THE MOMENT",
             "heading": "10 Seconds. One Controlled Burst.",
             "description": "<p>Tap BOOST for up to 750W peak power on FLUX T26—a controlled 10-second acceleration burst for starts and inclines. Ambient lighting adds a visible energy cue. BOOST is not a permanent speed setting or unlock.</p>"
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "video_url": "",
+            "image": "shopify://shop_images/eb02base4.jpg",
+            "pre_heading": "RANGE THAT FITS YOUR ROUTE",
+            "heading": "Forty Miles When You Need Them.",
+            "description": "<p>FLUX T26 delivers up to 40 miles* with 48V 14.5Ah actual discharge capacity. Enough for daily routes without carrying more battery than you need.</p>"
           }
         },
         "card_1": {
@@ -372,8 +372,8 @@
         }
       },
       "block_order": [
-        "card_6",
         "card_5",
+        "card_6",
         "card_1",
         "card_4",
         "card_2",
