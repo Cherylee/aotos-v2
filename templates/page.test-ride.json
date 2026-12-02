@@ -106,42 +106,6 @@
             "label": "T26 City"
           }
         },
-        "tab_x26": {
-          "type": "tab",
-          "settings": {
-            "label": "X26 Power"
-          }
-        },
-        "product_t26_drone": {
-          "type": "product",
-          "settings": {
-            "product": "aotos-flux-t26-pro-ebike-with-mini-drone",
-            "badge": "",
-            "badge_style": "theme",
-            "title": "",
-            "subtitle": "",
-            "price_text": "",
-            "compare_price_text": "",
-            "financing_text": "",
-            "button_label": "",
-            "link": ""
-          }
-        },
-        "product_t26_pro_x26": {
-          "type": "product",
-          "settings": {
-            "product": "flux-t26-pro",
-            "badge": "2000W Peak",
-            "badge_style": "theme",
-            "title": "FLUX T26 Pro",
-            "subtitle": "Up to 55 mi Range · Long Commute & Hills",
-            "price_text": "",
-            "compare_price_text": "",
-            "financing_text": "",
-            "button_label": "",
-            "link": ""
-          }
-        },
         "product_t26": {
           "type": "product",
           "settings": {
@@ -172,19 +136,10 @@
             "link": ""
           }
         },
-        "product_x26": {
-          "type": "product",
+        "tab_x26": {
+          "type": "tab",
           "settings": {
-            "product": "flux-x26",
-            "badge": "All-Terrain",
-            "badge_style": "dark",
-            "title": "FLUX X26",
-            "subtitle": "Fat-Tire Moped Style · Dual Suspension",
-            "price_text": "",
-            "compare_price_text": "",
-            "financing_text": "",
-            "button_label": "",
-            "link": ""
+            "label": "X26 Power"
           }
         },
         "product_x26_pro": {
@@ -201,6 +156,21 @@
             "button_label": "",
             "link": ""
           }
+        },
+        "product_t26_drone": {
+          "type": "product",
+          "settings": {
+            "product": "aotos-flux-t26-pro-ebike-with-mini-drone",
+            "badge": "",
+            "badge_style": "theme",
+            "title": "",
+            "subtitle": "",
+            "price_text": "",
+            "compare_price_text": "",
+            "financing_text": "",
+            "button_label": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
@@ -208,18 +178,16 @@
         "product_t26",
         "product_t26_pro",
         "tab_x26",
-        "product_x26",
         "product_x26_pro",
-        "product_t26_drone",
-        "product_t26_pro_x26"
+        "product_t26_drone"
       ],
       "settings": {
         "anchor_id": "test-ride-lineup",
-        "all_tab_label": "All FLUX",
         "eyebrow": "FLUX E-Bike Lineup",
         "heading": "Explore Bikes",
         "view_all_label": "View All E-Bikes →",
         "view_all_link": "",
+        "all_tab_label": "All FLUX",
         "card_button_label": "View Bike →",
         "financing_text": "From [amount]/mo with Affirm",
         "financing_months": 12,
