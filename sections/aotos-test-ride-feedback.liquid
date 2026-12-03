@@ -760,6 +760,8 @@
             class="trf-field"
             type="email"
             name="email"
+            required
+            aria-required="true"
             autocomplete="email"
             placeholder="{{ section.settings.email_placeholder | escape }}"
           >
@@ -820,7 +822,7 @@
       });
       var email = form.elements.email;
       var emailErr = form.querySelector('[data-error="email"]');
-      var emailOk = !email.value.trim() || email.checkValidity();
+      var emailOk = email.value.trim() !== '' && email.checkValidity();
       emailErr.hidden = emailOk;
       if (!emailOk && !first) first = email;
       if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1060,13 +1062,13 @@
       "type": "text",
       "id": "email_label",
       "label": "Email label",
-      "default": "Email (optional)"
+      "default": "Email"
     },
     {
       "type": "text",
       "id": "email_hint",
       "label": "Email hint",
-      "default": "Optional — leave your email if you'd like sizing advice or test-rider offers."
+      "default": "So our team can follow up with sizing advice or test-rider offers."
     },
     {
       "type": "text",
