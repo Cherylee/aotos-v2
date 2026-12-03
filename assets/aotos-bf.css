@@ -780,6 +780,12 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 
 /* ---------- Mobile ≤768 ---------- */
 @media screen and (max-width: 768px) {
+  
+  .bf-bike__media {
+    aspect-ratio: 800 / 480;
+    position: relative;
+    overflow: hidden;
+  }
   .bf {
     --bf-nav-h: calc(88 * var(--rem));
   }
@@ -841,7 +847,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .bf-hero__title {
-    font-size: calc(104 * var(--rem));
+    font-size: calc(64 * var(--rem));
   }
 
   .bf-hero__desc {
@@ -905,7 +911,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
     top: calc(80 * var(--rem));
     left: calc(40 * var(--rem));
     width: calc(100% - 80 * var(--rem));
-    height: calc(100% - 120 * var(--rem));
+    height: calc(100% - 80 * var(--rem));
   }
 
   .bf-bike__badge {
@@ -917,7 +923,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .bf-bike__badge-amount {
-    font-size: calc(36 * var(--rem));
+    font-size: calc(28 * var(--rem));
   }
 
   .bf-bike__badge-off {
@@ -935,20 +941,20 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .bf-bike__title {
-    font-size: calc(56 * var(--rem));
+    font-size: calc(36 * var(--rem));
   }
 
   .bf-bike__tagline {
     margin-bottom: calc(24 * var(--rem));
-    font-size: calc(26 * var(--rem));
-    line-height: calc(34 * var(--rem));
+    font-size: calc(20 * var(--rem));
+    line-height: calc(28 * var(--rem));
   }
 
   .bf-bike__specs {
     gap: calc(12 * var(--rem)) calc(32 * var(--rem));
-    margin-bottom: calc(32 * var(--rem));
-    font-size: calc(22 * var(--rem));
-    line-height: calc(32 * var(--rem));
+    margin-bottom: calc(20 * var(--rem));
+    font-size: calc(20 * var(--rem));
+    line-height: calc(28 * var(--rem));
   }
 
   .bf-bike__specs li::before {
@@ -957,7 +963,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .bf-bike__price {
-    margin-bottom: calc(28 * var(--rem));
+    margin-bottom: calc(22 * var(--rem));
   }
 
   .bf-bike__price-now {
@@ -970,8 +976,8 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 
   .bf-gift {
     gap: calc(20 * var(--rem));
-    margin-bottom: calc(40 * var(--rem));
-    padding: calc(20 * var(--rem)) calc(24 * var(--rem));
+    margin-bottom: calc(20 * var(--rem));
+    padding: calc(12 * var(--rem)) calc(24 * var(--rem));
     border-radius: calc(12 * var(--rem));
   }
 
@@ -1000,7 +1006,15 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .bf-acc__actions {
+    flex-direction: column;
+    align-self: stretch;
     gap: calc(16 * var(--rem));
+  }
+
+  .bf-acc__actions .bf-btn,
+  .bf-acc__actions .bf-code {
+    align-self: stretch;
+    justify-content: center;
   }
 
   .bf-helmet__actions .bf-btn,
@@ -1027,7 +1041,11 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 
   .bf-wheel {
     grid-template-columns: 1fr;
-    gap: calc(56 * var(--rem));
+    gap: calc(16 * var(--rem));
+  }
+
+  .bf-wheel-section .bf-shell {
+    padding-bottom: 0;
   }
 
   .bf-wheel .bf-heading {
@@ -1035,28 +1053,43 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .bf-prizes {
-    grid-template-columns: 1fr;
-    gap: calc(16 * var(--rem));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(12 * var(--rem));
     margin: 0;
   }
 
   .bf-prize {
-    padding: calc(32 * var(--rem));
-    border-radius: calc(20 * var(--rem));
+    min-width: 0;
+    padding: calc(20 * var(--rem)) calc(12 * var(--rem));
+    border-radius: calc(16 * var(--rem));
+    text-align: center;
   }
 
   .bf-prize__tier {
-    font-size: calc(18 * var(--rem));
-    line-height: calc(24 * var(--rem));
+    margin-bottom: calc(8 * var(--rem));
+    font-size: calc(16 * var(--rem));
+    line-height: calc(20 * var(--rem));
+    white-space: normal;
+  }
+
+  .bf-prize__tier-line {
+    display: block;
+  }
+
+  .bf-prize__tier-sep {
+    display: none;
   }
 
   .bf-prize__value {
-    font-size: calc(48 * var(--rem));
+    margin-bottom: calc(6 * var(--rem));
+    font-size: calc(28 * var(--rem));
+    line-height: calc(32 * var(--rem));
+    white-space: normal;
   }
 
   .bf-prize__desc {
-    font-size: calc(20 * var(--rem));
-    line-height: calc(28 * var(--rem));
+    font-size: calc(18 * var(--rem));
+    line-height: calc(24 * var(--rem));
   }
 
   .bf-wheel__body .bf-btn {
@@ -1103,7 +1136,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .bf-acc__title {
-    font-size: calc(82 * var(--rem));
+    font-size: calc(62 * var(--rem));
   }
 
   .bf-acc .bf-text {
@@ -1162,8 +1195,17 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 }
 
 @media screen and (max-width: 768px) {
+  .shopify-section:has(.bf-wheel-section) + .shopify-section[id$="__1795172609d466d809"] {
+    margin-top: 0;
+  }
+
   .shopify-section[id$="__1795172609d466d809"] {
     overflow-x: clip;
+  }
+
+  .shopify-section[id$="__1795172609d466d809"] > .page-width {
+    padding-top: 0;
+    margin-top: 0;
   }
 
   .shopify-section[id$="__1795172609d466d809"] .wheelify-wheelContainer,

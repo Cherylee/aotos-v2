@@ -55,7 +55,16 @@
           {%- if block.type == 'prize' -%}
             <div class="bf-prize" {{ block.shopify_attributes }}>
               {%- if block.settings.tier != blank -%}
-                <p class="bf-prize__tier">{{ block.settings.tier }}</p>
+                {%- assign bf_tier_parts = block.settings.tier | split: ' / ' -%}
+                <p class="bf-prize__tier">
+                  {%- if bf_tier_parts.size > 1 -%}
+                    <span class="bf-prize__tier-line">{{ bf_tier_parts.first | escape }}</span>
+                    <span class="bf-prize__tier-sep"> / </span>
+                    <span class="bf-prize__tier-line">{{ bf_tier_parts.last | escape }}</span>
+                  {%- else -%}
+                    {{ block.settings.tier | escape }}
+                  {%- endif -%}
+                </p>
               {%- endif -%}
               {%- if block.settings.value != blank -%}
                 <p class="bf-prize__value">{{ block.settings.value }}</p>
