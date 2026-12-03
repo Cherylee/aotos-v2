@@ -771,6 +771,21 @@ body.velotric-lightbox-open {
   padding-bottom: 0;
 }
 
+#ProductBlockXcotton:empty {
+  display: none;
+}
+
+/* Xcotton re-renders (and drops the selected plan) if its widget is moved out of the form */
+.velotric-product__buy-buttons form:has(> .xcotton-productProtection-detail-warp) {
+  display: flex;
+  flex-direction: column;
+}
+
+.velotric-product__buy-buttons form > .xcotton-productProtection-detail-warp {
+  order: -1;
+  padding-bottom: 0;
+}
+
 .velotric-product__buy-buttons [data-essential-upsell-element="container"]:has(> [data-essential-upsell-element="header"]) {
   padding-top: 0 !important;
 }
@@ -2359,6 +2374,10 @@ body.size-fit-drawer-open {
   }
 
   #ProductBlockXcotton:has(~ .velotric-product__buy-buttons .essential-upsell-addon-container) {
+    margin-bottom: calc(40 * var(--rem));
+  }
+
+  .velotric-product__buy-buttons form:has(> .essential-upsell-addon-container) > .xcotton-productProtection-detail-warp {
     margin-bottom: calc(40 * var(--rem));
   }
 
