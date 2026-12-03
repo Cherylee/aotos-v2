@@ -872,25 +872,42 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .bf-nav__list {
-    display: flex;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .bf-nav__list::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
   }
 
   .bf-nav__item {
-    flex: 0 0 auto;
+    min-width: 0;
   }
 
   .bf-nav__link {
-    gap: calc(12 * var(--rem));
-    padding: 0 calc(28 * var(--rem));
-    font-size: calc(20 * var(--rem));
-    line-height: calc(28 * var(--rem));
-    white-space: nowrap;
+    flex-direction: column;
+    gap: calc(8 * var(--rem));
+    height: 100%;
+    min-height: var(--bf-nav-h);
+    padding: calc(14 * var(--rem)) calc(10 * var(--rem));
+    font-size: inherit;
+    line-height: inherit;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .bf-nav__num {
+    font-size: calc(26 * var(--rem));
+    line-height: 1;
+  }
+
+  .bf-nav__label {
+    font-size: calc(18 * var(--rem));
+    line-height: calc(24 * var(--rem));
+    font-weight: 700;
+    letter-spacing: 0.02em;
   }
 
   .bf-nav__link::after {
