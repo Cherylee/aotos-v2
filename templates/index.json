@@ -860,13 +860,13 @@
         "explore_support": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/4_ea368923-2032-418e-b1b3-14e642eecd3c.webp",
+            "image": "shopify://shop_images/DSC02184.jpg",
             "image_alt": "AOTOS service and support",
-            "icon": "shopify://shop_images/Headphones_1.webp",
-            "title": "Service and Support",
-            "text": "Get help for all your AOTOS products",
-            "button_label": "Learn More",
-            "button_aria_label": "Open Aotos support center",
+            "icon": "shopify://shop_images/compare-arrows.svg",
+            "title": "Compare FLUX Models",
+            "text": "Compare range, power, suspension, and smart features side by side",
+            "button_label": "Compare Now",
+            "button_aria_label": "Compare All FLUX Models",
             "button_link": "shopify://pages/support-center"
           }
         }
