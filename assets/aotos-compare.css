@@ -351,7 +351,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 
 /* ---------- Stage ---------- */
 .acp-stage {
-  padding: calc(32 * var(--rem)) 0 calc(44 * var(--rem));
+  padding: calc(32 * var(--rem)) 0 0;
 }
 
 .acp-stage__grid {
@@ -637,6 +637,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 /* ---------- Spec table ---------- */
 .acp-specs {
   padding-top: calc(80 * var(--rem));
+  padding-bottom: calc(80 * var(--rem));
 }
 
 .acp-table-wrap {
@@ -1101,7 +1102,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .acp-stage {
-    padding: calc(48 * var(--rem)) 0 calc(64 * var(--rem));
+    padding: calc(48 * var(--rem)) 0 0;
   }
 
   .acp-model {
@@ -1228,6 +1229,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 
   .acp-specs {
     padding-top: calc(88 * var(--rem));
+    padding-bottom: calc(88 * var(--rem));
   }
 
   .acp-table thead th {

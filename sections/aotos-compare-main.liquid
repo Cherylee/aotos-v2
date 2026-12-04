@@ -284,78 +284,6 @@
     </div>
   </div>
 
-  {%- if section.settings.show_visual -%}
-    <div class="acp-visual">
-      <div class="acp-shell">
-        {%- if section.settings.visual_heading != blank -%}
-          <h2 class="acp-title aotos-section-title">{{ section.settings.visual_heading | escape }}</h2>
-        {%- endif -%}
-        {%- if section.settings.visual_subheading != blank -%}
-          <p class="acp-subtitle">{{ section.settings.visual_subheading | escape }}</p>
-        {%- endif -%}
-
-        <div class="acp-vrows">
-          {%- for acp_row in (1..2) -%}
-            {%- liquid
-              if acp_row == 1
-                assign acp_row_title = section.settings.row_1_title
-                assign acp_row_text = section.settings.row_1_text
-                assign acp_prefix = 'cockpit'
-              else
-                assign acp_row_title = section.settings.row_2_title
-                assign acp_row_text = section.settings.row_2_text
-                assign acp_prefix = 'action'
-              endif
-              assign acp_k_img = acp_prefix | append: '_image'
-              assign acp_k_title = acp_prefix | append: '_title'
-              assign acp_k_text = acp_prefix | append: '_text'
-            -%}
-            <div class="acp-vrow" data-acp-slots>
-              <div class="acp-vrow__meta">
-                {%- if acp_row_title != blank -%}
-                  <h3 class="acp-vrow__title">{{ acp_row_title | escape }}</h3>
-                {%- endif -%}
-                {%- if acp_row_text != blank -%}
-                  <p class="acp-vrow__text">{{ acp_row_text | escape }}</p>
-                {%- endif -%}
-              </div>
-              {%- for block in acp_bikes -%}
-                {%- liquid
-                  assign acp_bi = forloop.index0
-                  assign acp_s = acp_slots | slice: acp_bi
-                  assign acp_ph = block.settings[acp_k_img]
-                -%}
-                <figure class="acp-photo" data-bike="{{ acp_bi }}"{% if acp_s != '-' %} data-slot="{{ acp_s }}" style="order: {{ acp_s | plus: 1 }};"{% endif %}>
-                  <div class="acp-photo__frame">
-                    {%- if acp_ph != blank -%}
-                      <img
-                        src="{{ acp_ph | image_url: width: 600 }}"
-                        srcset="{{ acp_ph | image_url: width: 400 }} 400w, {{ acp_ph | image_url: width: 600 }} 600w, {{ acp_ph | image_url: width: 800 }} 800w"
-                        sizes="(max-width: 768px) 44vw, 290px"
-                        width="600"
-                        height="375"
-                        alt="{{ acp_ph.alt | default: block.settings[acp_k_title] | escape }}"
-                        loading="lazy"
-                      >
-                    {%- endif -%}
-                  </div>
-                  <figcaption>
-                    {%- if block.settings[acp_k_title] != blank -%}
-                      <strong class="acp-photo__title">{{ block.settings[acp_k_title] | escape }}</strong>
-                    {%- endif -%}
-                    {%- if block.settings[acp_k_text] != blank -%}
-                      <span class="acp-photo__text">{{ block.settings[acp_k_text] | escape }}</span>
-                    {%- endif -%}
-                  </figcaption>
-                </figure>
-              {%- endfor -%}
-            </div>
-          {%- endfor -%}
-        </div>
-      </div>
-    </div>
-  {%- endif -%}
-
   {%- if acp_specs.size > 0 -%}
     <div class="acp-specs">
       <div class="acp-shell">
@@ -447,6 +375,78 @@
             </button>
           </div>
         {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_visual -%}
+    <div class="acp-visual">
+      <div class="acp-shell">
+        {%- if section.settings.visual_heading != blank -%}
+          <h2 class="acp-title aotos-section-title">{{ section.settings.visual_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.visual_subheading != blank -%}
+          <p class="acp-subtitle">{{ section.settings.visual_subheading | escape }}</p>
+        {%- endif -%}
+
+        <div class="acp-vrows">
+          {%- for acp_row in (1..2) -%}
+            {%- liquid
+              if acp_row == 1
+                assign acp_row_title = section.settings.row_1_title
+                assign acp_row_text = section.settings.row_1_text
+                assign acp_prefix = 'cockpit'
+              else
+                assign acp_row_title = section.settings.row_2_title
+                assign acp_row_text = section.settings.row_2_text
+                assign acp_prefix = 'action'
+              endif
+              assign acp_k_img = acp_prefix | append: '_image'
+              assign acp_k_title = acp_prefix | append: '_title'
+              assign acp_k_text = acp_prefix | append: '_text'
+            -%}
+            <div class="acp-vrow" data-acp-slots>
+              <div class="acp-vrow__meta">
+                {%- if acp_row_title != blank -%}
+                  <h3 class="acp-vrow__title">{{ acp_row_title | escape }}</h3>
+                {%- endif -%}
+                {%- if acp_row_text != blank -%}
+                  <p class="acp-vrow__text">{{ acp_row_text | escape }}</p>
+                {%- endif -%}
+              </div>
+              {%- for block in acp_bikes -%}
+                {%- liquid
+                  assign acp_bi = forloop.index0
+                  assign acp_s = acp_slots | slice: acp_bi
+                  assign acp_ph = block.settings[acp_k_img]
+                -%}
+                <figure class="acp-photo" data-bike="{{ acp_bi }}"{% if acp_s != '-' %} data-slot="{{ acp_s }}" style="order: {{ acp_s | plus: 1 }};"{% endif %}>
+                  <div class="acp-photo__frame">
+                    {%- if acp_ph != blank -%}
+                      <img
+                        src="{{ acp_ph | image_url: width: 600 }}"
+                        srcset="{{ acp_ph | image_url: width: 400 }} 400w, {{ acp_ph | image_url: width: 600 }} 600w, {{ acp_ph | image_url: width: 800 }} 800w"
+                        sizes="(max-width: 768px) 44vw, 290px"
+                        width="600"
+                        height="375"
+                        alt="{{ acp_ph.alt | default: block.settings[acp_k_title] | escape }}"
+                        loading="lazy"
+                      >
+                    {%- endif -%}
+                  </div>
+                  <figcaption>
+                    {%- if block.settings[acp_k_title] != blank -%}
+                      <strong class="acp-photo__title">{{ block.settings[acp_k_title] | escape }}</strong>
+                    {%- endif -%}
+                    {%- if block.settings[acp_k_text] != blank -%}
+                      <span class="acp-photo__text">{{ block.settings[acp_k_text] | escape }}</span>
+                    {%- endif -%}
+                  </figcaption>
+                </figure>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
       </div>
     </div>
   {%- endif -%}
