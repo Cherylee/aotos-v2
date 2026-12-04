@@ -7,6 +7,8 @@
           "type": "bike",
           "settings": {
             "product": "flux-t26",
+            "price": "$1,399",
+            "compare_price": "$2,199",
             "title": "FLUX T26",
             "tagline": "Lightest 84 lb smart city entry with NFC tap unlock.",
             "image": "shopify://shop_images/aotos-flux-x26-series-ebike-3076278.jpg",
@@ -23,6 +25,8 @@
           "type": "bike",
           "settings": {
             "product": "flux-t26-pro",
+            "price": "$1,899",
+            "compare_price": "$2,699",
             "title": "FLUX T26",
             "title_accent": "Pro",
             "tagline": "2,000W peak burst, 100 Nm torque, and wheelie assist.",
@@ -40,6 +44,8 @@
           "type": "bike",
           "settings": {
             "product": "aotos-flux-t26-pro-ebike-with-mini-drone",
+            "price": "$2,399",
+            "compare_price": "$3,198",
             "title": "T26",
             "title_accent": "Pro",
             "title_suffix": "+ Drone",
@@ -58,6 +64,8 @@
           "type": "bike",
           "settings": {
             "product": "flux-x26",
+            "price": "$1,699",
+            "compare_price": "$2,399",
             "title": "FLUX X26",
             "tagline": "Heavy-duty 330 lb frame with 5.5-inch smart cockpit.",
             "image": "shopify://shop_images/aotos-flux-x26-series-ebike-1380611.jpg",
@@ -74,6 +82,8 @@
           "type": "bike",
           "settings": {
             "product": "flux-x26-pro",
+            "price": "$2,299",
+            "compare_price": "$3,299",
             "title": "FLUX X26",
             "title_accent": "Pro",
             "tagline": "Flagship 70-mile range with 4G GPS, TPMS & 330 lb frame.",
@@ -461,6 +471,7 @@
           "type": "pick",
           "settings": {
             "product": "flux-t26",
+            "price": "$1,399",
             "image": "shopify://shop_images/PC.jpg",
             "kicker": "Everyday City",
             "title": "FLUX T26",
@@ -471,6 +482,7 @@
           "type": "pick",
           "settings": {
             "product": "flux-t26-pro",
+            "price": "$1,899",
             "image": "shopify://shop_images/pro05.jpg",
             "kicker": "Performance & Thrills",
             "title": "FLUX T26",
@@ -482,6 +494,7 @@
           "type": "pick",
           "settings": {
             "product": "flux-x26-pro",
+            "price": "$2,299",
             "image": "shopify://shop_images/flux26_slide4.jpg",
             "kicker": "Max Range Flagship",
             "title": "FLUX X26",

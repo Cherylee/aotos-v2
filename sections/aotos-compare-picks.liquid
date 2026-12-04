@@ -51,10 +51,16 @@
             {%- if block.settings.text != blank -%}
               <p class="acp-pick__text">{{ block.settings.text | escape }}</p>
             {%- endif -%}
-            {%- if acp_p != blank -%}
+            {%- if block.settings.price != blank or acp_p != blank -%}
               <div class="acp-pick__foot">
-                <span class="acp-pick__price">{{ acp_p.selected_or_first_available_variant.price | money_without_trailing_zeros }}</span>
-                {%- if section.settings.link_label != blank -%}
+                <span class="acp-pick__price">
+                  {%- if block.settings.price != blank -%}
+                    {{- block.settings.price | escape -}}
+                  {%- else -%}
+                    {{- acp_p.selected_or_first_available_variant.price | money_without_trailing_zeros -}}
+                  {%- endif -%}
+                </span>
+                {%- if acp_p != blank and section.settings.link_label != blank -%}
                   <a class="acp-link" href="{{ acp_p.url }}">{{ section.settings.link_label | escape }} <span aria-hidden="true">&rarr;</span></a>
                 {%- endif -%}
               </div>
@@ -145,7 +151,13 @@
           "type": "product",
           "id": "product",
           "label": "产品",
-          "info": "价格和链接自动读取该产品"
+          "info": "链接读取该产品。现价留空时，价格也读取该产品"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "现价",
+          "info": "例如 $1,399。留空则用产品现价"
         },
         {
           "type": "image_picker",

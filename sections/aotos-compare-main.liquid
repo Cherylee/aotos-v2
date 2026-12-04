@@ -173,7 +173,9 @@
               {%- if block.settings.title_accent != blank %} <span class="acp-accent">{{ block.settings.title_accent | escape }}</span>{% endif -%}
               {%- if block.settings.title_suffix != blank %} {{ block.settings.title_suffix | escape }}{% endif -%}
             </div>
-            {%- if acp_p != blank -%}
+            {%- if block.settings.price != blank -%}
+              <div class="acp-sticky__price">{{ block.settings.price | escape }}</div>
+            {%- elsif acp_p != blank -%}
               <div class="acp-sticky__price">{{ acp_p.selected_or_first_available_variant.price | money_without_trailing_zeros }}</div>
             {%- endif -%}
           </div>
@@ -250,7 +252,14 @@
           </h2>
           <p class="acp-model__tagline">{{ block.settings.tagline | escape }}</p>
 
-          {%- if acp_p != blank -%}
+          {%- if block.settings.price != blank -%}
+            <div class="acp-model__price">
+              <span class="acp-model__now">{{ block.settings.price | escape }}</span>
+              {%- if block.settings.compare_price != blank -%}
+                <span class="acp-model__was">{{ block.settings.compare_price | escape }}</span>
+              {%- endif -%}
+            </div>
+          {%- elsif acp_p != blank -%}
             <div class="acp-model__price">
               <span class="acp-model__now">{{ acp_v.price | money_without_trailing_zeros }}</span>
               {%- if acp_v.compare_at_price > acp_v.price -%}
@@ -714,7 +723,19 @@
           "type": "product",
           "id": "product",
           "label": "产品",
-          "info": "价格、划线价、链接自动读取该产品"
+          "info": "链接读取该产品。现价留空时，价格也读取该产品"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "现价",
+          "info": "例如 $1,399。留空则用产品现价"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "划线价",
+          "info": "例如 $2,199。留空则不显示；现价也留空时用产品划线价"
         },
         {
           "type": "text",
