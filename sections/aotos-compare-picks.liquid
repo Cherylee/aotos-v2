@@ -1,0 +1,194 @@
+{{ 'aotos-compare.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #shopify-section-{{ section.id }} .acp-picks {
+    padding-top: calc({{ section.settings.padding_top | default: 80, allow_false: true }} * var(--rem));
+    padding-bottom: calc({{ section.settings.padding_bottom | default: 80, allow_false: true }} * var(--rem));
+  }
+
+  @media screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} .acp-picks {
+      padding-top: calc({{ section.settings.padding_top_mobile | default: 88, allow_false: true }} * var(--rem));
+      padding-bottom: calc({{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }} * var(--rem));
+    }
+  }
+</style>
+
+<div class="acp acp-picks">
+  <div class="acp-shell">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="acp-title aotos-section-title">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="acp-subtitle">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+
+    <div class="acp-pick__grid">
+      {%- for block in section.blocks -%}
+        {%- assign acp_p = block.settings.product -%}
+        <article class="acp-pick" {{ block.shopify_attributes }}>
+          <div class="acp-pick__img">
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 800 }}"
+                srcset="{{ block.settings.image | image_url: width: 400 }} 400w, {{ block.settings.image | image_url: width: 600 }} 600w, {{ block.settings.image | image_url: width: 800 }} 800w, {{ block.settings.image | image_url: width: 1000 }} 1000w"
+                sizes="(max-width: 768px) 90vw, 350px"
+                width="800"
+                height="500"
+                alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+          <div class="acp-pick__body">
+            {%- if block.settings.kicker != blank -%}
+              <p class="acp-pick__kicker">{{ block.settings.kicker | escape }}</p>
+            {%- endif -%}
+            <h3 class="acp-pick__title">
+              {{- block.settings.title | default: acp_p.title | escape -}}
+              {%- if block.settings.title_accent != blank %} <span class="acp-accent">{{ block.settings.title_accent | escape }}</span>{% endif -%}
+            </h3>
+            {%- if block.settings.text != blank -%}
+              <p class="acp-pick__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+            {%- if acp_p != blank -%}
+              <div class="acp-pick__foot">
+                <span class="acp-pick__price">{{ acp_p.selected_or_first_available_variant.price | money_without_trailing_zeros }}</span>
+                {%- if section.settings.link_label != blank -%}
+                  <a class="acp-link" href="{{ acp_p.url }}">{{ section.settings.link_label | escape }} <span aria-hidden="true">&rarr;</span></a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Compare 选车推荐",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "标题",
+      "default": "Find Your FLUX"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "副标题",
+      "default": "Choose the model matched to your daily commute or weekend adventure."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "链接文案",
+      "default": "Shop Now"
+    },
+    {
+      "type": "header",
+      "content": "间距"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "上边距 PC",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "下边距 PC",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "上边距 手机",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "下边距 手机",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pick",
+      "name": "推荐卡片",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "产品",
+          "info": "价格和链接自动读取该产品"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片",
+          "info": "16:10，宽 1000px 以上"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "小标题",
+          "default": "Everyday City"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "名称",
+          "info": "留空用产品标题",
+          "default": "FLUX T26"
+        },
+        {
+          "type": "text",
+          "id": "title_accent",
+          "label": "名称橙色部分",
+          "info": "例如 Pro"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "说明"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Compare 选车推荐",
+      "blocks": [
+        { "type": "pick" },
+        { "type": "pick" },
+        { "type": "pick" }
+      ]
+    }
+  ]
+}
+{% endschema %}

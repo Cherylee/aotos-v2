@@ -1,0 +1,878 @@
+{{ 'aotos-compare.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'aotos-compare.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign acp_bikes = section.blocks | where: 'type', 'bike'
+  assign acp_specs = section.blocks | where: 'type', 'spec'
+  assign acp_presets = section.blocks | where: 'type', 'preset'
+  assign acp_total = acp_bikes.size
+
+  assign acp_sel = ','
+  assign acp_n = 0
+  if acp_presets.size > 0
+    assign acp_raw = acp_presets.first.settings.bikes | split: ','
+    for acp_num in acp_raw
+      assign acp_i = acp_num | strip | plus: 0 | minus: 1
+      assign acp_key = ',' | append: acp_i | append: ','
+      if acp_i >= 0 and acp_i < acp_total and acp_n < 3
+        unless acp_sel contains acp_key
+          assign acp_sel = acp_sel | append: acp_i | append: ','
+          assign acp_n = acp_n | plus: 1
+        endunless
+      endif
+    endfor
+  endif
+
+  if acp_n < 2
+    assign acp_sel = ','
+    assign acp_n = 0
+    for acp_b in acp_bikes limit: 3
+      assign acp_sel = acp_sel | append: forloop.index0 | append: ','
+      assign acp_n = acp_n | plus: 1
+    endfor
+  endif
+
+  assign acp_sel_list = acp_sel | remove_first: ',' | split: ','
+  assign acp_hl = '0'
+  if acp_n == 3
+    assign acp_hl = '1'
+  endif
+
+  assign acp_slots = ''
+  for acp_b in acp_bikes
+    assign acp_idx = forloop.index0 | append: ''
+    assign acp_s = '-'
+    for acp_x in acp_sel_list
+      if acp_x == acp_idx
+        assign acp_s = forloop.index0 | append: ''
+      endif
+    endfor
+    assign acp_slots = acp_slots | append: acp_s
+  endfor
+
+  assign acp_extra = 0
+  for acp_spec in acp_specs
+    unless acp_spec.settings.core
+      assign acp_extra = acp_extra | plus: 1
+    endunless
+  endfor
+  assign acp_more_label = section.settings.expand_label | replace: '[count]', acp_extra
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} .acp {
+    padding-top: calc({{ section.settings.padding_top | default: 80, allow_false: true }} * var(--rem));
+    padding-bottom: calc({{ section.settings.padding_bottom | default: 80, allow_false: true }} * var(--rem));
+  }
+
+  @media screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} .acp {
+      padding-top: calc({{ section.settings.padding_top_mobile | default: 88, allow_false: true }} * var(--rem));
+      padding-bottom: calc({{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }} * var(--rem));
+    }
+  }
+</style>
+
+<aotos-compare
+  class="acp"
+  data-total="{{ acp_total }}"
+  data-selected="{{ acp_sel_list | join: ',' }}"
+  style="--acp-cols: {{ acp_n }};"
+>
+  <div class="acp-sr" data-acp-live aria-live="polite"></div>
+
+  <div class="acp-hero">
+    <div class="acp-shell">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="acp-hero__title">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <p class="acp-hero__desc">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="acp-strip">
+    <div class="acp-shell acp-strip__inner">
+      {%- if acp_presets.size > 0 -%}
+        <div class="acp-tabs" role="group" aria-label="{{ section.settings.presets_aria | escape }}">
+          {%- for acp_preset in acp_presets -%}
+            {%- liquid
+              assign acp_ids = ''
+              assign acp_parts = acp_preset.settings.bikes | split: ','
+              for acp_num in acp_parts
+                assign acp_i = acp_num | strip | plus: 0 | minus: 1
+                if acp_i >= 0 and acp_i < acp_total
+                  assign acp_ids = acp_ids | append: acp_i | append: ','
+                endif
+              endfor
+            -%}
+            <button
+              type="button"
+              class="acp-tab"
+              data-bikes="{{ acp_ids }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+              {{ acp_preset.shopify_attributes }}
+            >
+              {{- acp_preset.settings.label | escape -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_diff or section.settings.show_units or section.settings.show_cols -%}
+      <div class="acp-tools">
+        {%- if section.settings.show_diff -%}
+          <label class="acp-check">
+            <input type="checkbox" data-acp-diff>
+            <span>{{ section.settings.diff_label | escape }}</span>
+          </label>
+        {%- endif -%}
+        {%- if section.settings.show_units -%}
+          <div class="acp-switch" role="group" aria-label="{{ section.settings.units_aria | escape }}">
+            <button type="button" data-acp-unit="us" aria-pressed="true">{{ section.settings.unit_us | escape }}</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" data-acp-unit="metric" aria-pressed="false">{{ section.settings.unit_metric | escape }}</button>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.show_cols and acp_total > 2 -%}
+          <div class="acp-switch acp-tools--cols" role="group" aria-label="{{ section.settings.cols_aria | escape }}">
+            <button type="button" data-acp-cols="2" aria-pressed="{% if acp_n == 2 %}true{% else %}false{% endif %}">{{ section.settings.cols_2 | escape }}</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" data-acp-cols="3" aria-pressed="{% if acp_n == 3 %}true{% else %}false{% endif %}">{{ section.settings.cols_3 | escape }}</button>
+          </div>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="acp-sticky" data-acp-sticky aria-hidden="true">
+    <div class="acp-shell acp-sticky__grid" data-acp-slots>
+      <div class="acp-sticky__label">{{ section.settings.sticky_label | escape }}</div>
+      {%- for block in acp_bikes -%}
+        {%- liquid
+          assign acp_bi = forloop.index0
+          assign acp_s = acp_slots | slice: acp_bi
+          assign acp_p = block.settings.product
+          assign acp_img = block.settings.image | default: acp_p.featured_image
+        -%}
+        <div class="acp-sticky__col" data-bike="{{ acp_bi }}"{% if acp_s != '-' %} data-slot="{{ acp_s }}" style="order: {{ acp_s | plus: 1 }};"{% endif %}>
+          {%- if acp_img != blank -%}
+            <img
+              src="{{ acp_img | image_url: width: 120 }}"
+              width="120"
+              height="{{ 120 | divided_by: acp_img.aspect_ratio | round }}"
+              alt=""
+              loading="lazy"
+            >
+          {%- endif -%}
+          <div>
+            <div class="acp-sticky__name">
+              {{- block.settings.title | default: acp_p.title | escape -}}
+              {%- if block.settings.title_accent != blank %} <span class="acp-accent">{{ block.settings.title_accent | escape }}</span>{% endif -%}
+              {%- if block.settings.title_suffix != blank %} {{ block.settings.title_suffix | escape }}{% endif -%}
+            </div>
+            {%- if acp_p != blank -%}
+              <div class="acp-sticky__price">{{ acp_p.selected_or_first_available_variant.price | money_without_trailing_zeros }}</div>
+            {%- endif -%}
+          </div>
+          {%- if acp_p != blank and section.settings.sticky_shop_label != blank -%}
+            <a class="acp-sticky__shop" href="{{ acp_p.url }}" tabindex="-1">{{ section.settings.sticky_shop_label | escape }} &rarr;</a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="acp-stage">
+    <div class="acp-shell acp-stage__grid" data-acp-stage data-acp-slots>
+      <div class="acp-stage__axis">
+        {%- if section.settings.axis_kicker != blank -%}
+          <p class="acp-stage__kicker">{{ section.settings.axis_kicker | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.axis_text != blank -%}
+          <p class="acp-stage__copy">{{ section.settings.axis_text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- for block in acp_bikes -%}
+        {%- liquid
+          assign acp_bi = forloop.index0
+          assign acp_s = acp_slots | slice: acp_bi
+          assign acp_p = block.settings.product
+          assign acp_v = acp_p.selected_or_first_available_variant
+          assign acp_img = block.settings.image | default: acp_p.featured_image
+        -%}
+        <article
+          class="acp-model{% if acp_s == acp_hl %} is-hl{% endif %}"
+          data-bike="{{ acp_bi }}"
+          {% if acp_s != '-' %}data-slot="{{ acp_s }}" style="order: {{ acp_s | plus: 1 }};"{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <label class="acp-sr" for="AcpSelect-{{ section.id }}-{{ acp_bi }}">{{ section.settings.select_aria | escape }}</label>
+          <div class="acp-select-wrap">
+          <select class="acp-select" id="AcpSelect-{{ section.id }}-{{ acp_bi }}" data-acp-bike="{{ acp_bi }}">
+            {%- for acp_o in acp_bikes -%}
+              {%- liquid
+                assign acp_op = acp_o.settings.product
+                assign acp_label = acp_o.settings.title | default: acp_op.title
+                if acp_o.settings.title_accent != blank
+                  assign acp_label = acp_label | append: ' ' | append: acp_o.settings.title_accent
+                endif
+                if acp_o.settings.title_suffix != blank
+                  assign acp_label = acp_label | append: ' ' | append: acp_o.settings.title_suffix
+                endif
+              -%}
+              <option value="{{ forloop.index0 }}"{% if forloop.index0 == acp_bi %} selected{% endif %}>{{ acp_label | escape }}</option>
+            {%- endfor -%}
+          </select>
+          </div>
+
+          <div class="acp-model__photo">
+            {%- if acp_img != blank -%}
+              <img
+                src="{{ acp_img | image_url: width: 600 }}"
+                srcset="{{ acp_img | image_url: width: 300 }} 300w, {{ acp_img | image_url: width: 450 }} 450w, {{ acp_img | image_url: width: 600 }} 600w"
+                sizes="(max-width: 768px) 42vw, 280px"
+                width="600"
+                height="{{ 600 | divided_by: acp_img.aspect_ratio | round }}"
+                alt="{{ acp_img.alt | default: block.settings.title | escape }}"
+                {% if acp_s == '-' %}loading="lazy"{% else %}loading="eager"{% if acp_s == '0' %} fetchpriority="high"{% endif %}{% endif %}
+              >
+            {%- endif -%}
+          </div>
+
+          <h2 class="acp-model__title">
+            {{- block.settings.title | default: acp_p.title | escape -}}
+            {%- if block.settings.title_accent != blank %} <span class="acp-accent">{{ block.settings.title_accent | escape }}</span>{% endif -%}
+            {%- if block.settings.title_suffix != blank %} {{ block.settings.title_suffix | escape }}{% endif -%}
+          </h2>
+          <p class="acp-model__tagline">{{ block.settings.tagline | escape }}</p>
+
+          {%- if acp_p != blank -%}
+            <div class="acp-model__price">
+              <span class="acp-model__now">{{ acp_v.price | money_without_trailing_zeros }}</span>
+              {%- if acp_v.compare_at_price > acp_v.price -%}
+                <span class="acp-model__was">{{ acp_v.compare_at_price | money_without_trailing_zeros }}</span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          <p class="acp-model__note">{{ block.settings.price_note | escape }}</p>
+
+          {%- if acp_p != blank -%}
+            <div class="acp-model__actions">
+              {%- if section.settings.shop_label != blank -%}
+                <a class="acp-btn" href="{{ acp_p.url }}">{{ section.settings.shop_label | escape }}</a>
+              {%- endif -%}
+              {%- if section.settings.learn_label != blank -%}
+                <a class="acp-link" href="{{ acp_p.url }}">{{ section.settings.learn_label | escape }} <span aria-hidden="true">&rarr;</span></a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_visual -%}
+    <div class="acp-visual">
+      <div class="acp-shell">
+        {%- if section.settings.visual_heading != blank -%}
+          <h2 class="acp-title aotos-section-title">{{ section.settings.visual_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.visual_subheading != blank -%}
+          <p class="acp-subtitle">{{ section.settings.visual_subheading | escape }}</p>
+        {%- endif -%}
+
+        <div class="acp-vrows">
+          {%- for acp_row in (1..2) -%}
+            {%- liquid
+              if acp_row == 1
+                assign acp_row_title = section.settings.row_1_title
+                assign acp_row_text = section.settings.row_1_text
+                assign acp_prefix = 'cockpit'
+              else
+                assign acp_row_title = section.settings.row_2_title
+                assign acp_row_text = section.settings.row_2_text
+                assign acp_prefix = 'action'
+              endif
+              assign acp_k_img = acp_prefix | append: '_image'
+              assign acp_k_title = acp_prefix | append: '_title'
+              assign acp_k_text = acp_prefix | append: '_text'
+            -%}
+            <div class="acp-vrow" data-acp-slots>
+              <div class="acp-vrow__meta">
+                {%- if acp_row_title != blank -%}
+                  <h3 class="acp-vrow__title">{{ acp_row_title | escape }}</h3>
+                {%- endif -%}
+                {%- if acp_row_text != blank -%}
+                  <p class="acp-vrow__text">{{ acp_row_text | escape }}</p>
+                {%- endif -%}
+              </div>
+              {%- for block in acp_bikes -%}
+                {%- liquid
+                  assign acp_bi = forloop.index0
+                  assign acp_s = acp_slots | slice: acp_bi
+                  assign acp_ph = block.settings[acp_k_img]
+                -%}
+                <figure class="acp-photo" data-bike="{{ acp_bi }}"{% if acp_s != '-' %} data-slot="{{ acp_s }}" style="order: {{ acp_s | plus: 1 }};"{% endif %}>
+                  <div class="acp-photo__frame">
+                    {%- if acp_ph != blank -%}
+                      <img
+                        src="{{ acp_ph | image_url: width: 600 }}"
+                        srcset="{{ acp_ph | image_url: width: 400 }} 400w, {{ acp_ph | image_url: width: 600 }} 600w, {{ acp_ph | image_url: width: 800 }} 800w"
+                        sizes="(max-width: 768px) 44vw, 290px"
+                        width="600"
+                        height="375"
+                        alt="{{ acp_ph.alt | default: block.settings[acp_k_title] | escape }}"
+                        loading="lazy"
+                      >
+                    {%- endif -%}
+                  </div>
+                  <figcaption>
+                    {%- if block.settings[acp_k_title] != blank -%}
+                      <strong class="acp-photo__title">{{ block.settings[acp_k_title] | escape }}</strong>
+                    {%- endif -%}
+                    {%- if block.settings[acp_k_text] != blank -%}
+                      <span class="acp-photo__text">{{ block.settings[acp_k_text] | escape }}</span>
+                    {%- endif -%}
+                  </figcaption>
+                </figure>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if acp_specs.size > 0 -%}
+    <div class="acp-specs">
+      <div class="acp-shell">
+        {%- if section.settings.spec_heading != blank -%}
+          <h2 class="acp-title aotos-section-title">{{ section.settings.spec_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.spec_subheading != blank -%}
+          <p class="acp-subtitle">{{ section.settings.spec_subheading | escape }}</p>
+        {%- endif -%}
+
+        <div class="acp-table-wrap" data-acp-table>
+          <table class="acp-table">
+            <caption class="acp-sr">{{ section.settings.spec_heading | escape }}</caption>
+            <thead>
+              <tr data-acp-slots>
+                <th scope="col">{{ section.settings.spec_label_head | escape }}</th>
+                {%- for block in acp_bikes -%}
+                  {%- liquid
+                    assign acp_bi = forloop.index0
+                    assign acp_s = acp_slots | slice: acp_bi
+                    assign acp_p = block.settings.product
+                  -%}
+                  <th scope="col" class="{% if acp_s == acp_hl %}is-hl{% endif %}" data-bike="{{ acp_bi }}"{% if acp_s != '-' %} data-slot="{{ acp_s }}"{% endif %}>
+                    {{- block.settings.title | default: acp_p.title | escape -}}
+                    {%- if block.settings.title_accent != blank %} <span class="acp-accent">{{ block.settings.title_accent | escape }}</span>{% endif -%}
+                    {%- if block.settings.title_suffix != blank %} {{ block.settings.title_suffix | escape }}{% endif -%}
+                  </th>
+                {%- endfor -%}
+              </tr>
+            </thead>
+            <tbody>
+              {%- for acp_spec in acp_specs -%}
+                <tr class="acp-spec{% unless acp_spec.settings.core %} acp-spec--extra{% endunless %}" data-acp-slots {{ acp_spec.shopify_attributes }}>
+                  <th scope="row">{{ acp_spec.settings.label | escape }}</th>
+                  {%- for block in acp_bikes -%}
+                    {%- liquid
+                      assign acp_bi = forloop.index0
+                      assign acp_s = acp_slots | slice: acp_bi
+                      assign acp_vk = 'value_' | append: forloop.index
+                      assign acp_val = acp_spec.settings[acp_vk] | strip
+                      assign acp_muted = false
+                      assign acp_first = acp_val | slice: 0
+                      if acp_val == blank
+                        assign acp_val = '—'
+                        assign acp_muted = true
+                      elsif acp_first == '~'
+                        assign acp_val = acp_val | remove_first: '~' | strip
+                        assign acp_muted = true
+                      endif
+                      assign acp_parts = acp_val | split: '|'
+                      assign acp_us = acp_parts[0] | strip
+                      assign acp_m = acp_us
+                      if acp_parts.size > 1
+                        assign acp_m = acp_parts[1] | strip
+                      endif
+                    -%}
+                    <td
+                      class="{% if acp_s == acp_hl %}is-hl{% endif %}{% if acp_muted %} is-muted{% endif %}"
+                      data-bike="{{ acp_bi }}"
+                      {% if acp_s != '-' %}data-slot="{{ acp_s }}"{% endif %}
+                      data-us="{{ acp_us | escape }}"
+                      data-m="{{ acp_m | escape }}"
+                    >
+                      {%- if acp_parts.size > 1 -%}
+                        <span class="acp-u--us">{{ acp_us | escape }}</span><span class="acp-u--metric">{{ acp_m | escape }}</span>
+                      {%- else -%}
+                        {{ acp_us | escape }}
+                      {%- endif -%}
+                    </td>
+                  {%- endfor -%}
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+
+        {%- if acp_extra > 0 -%}
+          <div class="acp-expand">
+            <button
+              type="button"
+              class="acp-btn acp-btn--outline"
+              data-acp-expand
+              data-more="{{ acp_more_label | escape }}"
+              data-less="{{ section.settings.collapse_label | escape }}"
+              aria-expanded="false"
+            >
+              <span data-acp-expand-label>{{ acp_more_label | escape }}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</aotos-compare>
+
+{% schema %}
+{
+  "name": "Compare 车型对比",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "页面标题",
+      "default": "Compare FLUX eBikes"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "页面描述",
+      "default": "Compare all five AOTOS FLUX models side by side — real cockpit hardware, riding setups, live US pricing, and full technical specifications."
+    },
+    {
+      "type": "header",
+      "content": "筛选栏"
+    },
+    {
+      "type": "text",
+      "id": "presets_aria",
+      "label": "快捷对比无障碍名称",
+      "default": "Quick model matchups"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_diff",
+      "label": "显示「只看差异」",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "diff_label",
+      "label": "「只看差异」文案",
+      "default": "Differences only"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_units",
+      "label": "显示单位切换",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "units_aria",
+      "label": "单位切换无障碍名称",
+      "default": "Measurement units"
+    },
+    {
+      "type": "text",
+      "id": "unit_us",
+      "label": "英制文案",
+      "default": "US"
+    },
+    {
+      "type": "text",
+      "id": "unit_metric",
+      "label": "公制文案",
+      "default": "Metric"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cols",
+      "label": "显示 2 / 3 台切换（仅 PC）",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cols_aria",
+      "label": "列数切换无障碍名称",
+      "default": "Columns"
+    },
+    {
+      "type": "text",
+      "id": "cols_2",
+      "label": "2 台文案",
+      "default": "2 Bikes"
+    },
+    {
+      "type": "text",
+      "id": "cols_3",
+      "label": "3 台文案",
+      "default": "3 Bikes"
+    },
+    {
+      "type": "header",
+      "content": "车型展示"
+    },
+    {
+      "type": "text",
+      "id": "axis_kicker",
+      "label": "左侧小标题",
+      "default": "Models"
+    },
+    {
+      "type": "textarea",
+      "id": "axis_text",
+      "label": "左侧说明",
+      "default": "Select any model from the T26 or X26 series to compare live specs."
+    },
+    {
+      "type": "text",
+      "id": "select_aria",
+      "label": "下拉框无障碍名称",
+      "default": "Select a model to compare"
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "主按钮文案",
+      "default": "Shop Now"
+    },
+    {
+      "type": "text",
+      "id": "learn_label",
+      "label": "文字链接文案",
+      "default": "Learn More"
+    },
+    {
+      "type": "text",
+      "id": "sticky_label",
+      "label": "吸顶条左侧文案",
+      "default": "Comparing models"
+    },
+    {
+      "type": "text",
+      "id": "sticky_shop_label",
+      "label": "吸顶条购买文案",
+      "default": "Shop"
+    },
+    {
+      "type": "header",
+      "content": "图片对比"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_visual",
+      "label": "显示图片对比",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "visual_heading",
+      "label": "标题",
+      "default": "See the Difference"
+    },
+    {
+      "type": "text",
+      "id": "visual_subheading",
+      "label": "副标题",
+      "default": "Real cockpit displays and riding capabilities across your selected models."
+    },
+    {
+      "type": "text",
+      "id": "row_1_title",
+      "label": "第 1 行标题（仪表）",
+      "default": "Cockpit & Unlock"
+    },
+    {
+      "type": "textarea",
+      "id": "row_1_text",
+      "label": "第 1 行说明",
+      "default": "Compare T26's 1.9\" NFC dash with X26's 5.5\" navigation screen."
+    },
+    {
+      "type": "text",
+      "id": "row_2_title",
+      "label": "第 2 行标题（骑行场景）",
+      "default": "Riding Focus"
+    },
+    {
+      "type": "textarea",
+      "id": "row_2_text",
+      "label": "第 2 行说明",
+      "default": "Where each model shines on city streets, hills, and trails."
+    },
+    {
+      "type": "header",
+      "content": "参数表"
+    },
+    {
+      "type": "text",
+      "id": "spec_heading",
+      "label": "标题",
+      "default": "Technical Specifications"
+    },
+    {
+      "type": "text",
+      "id": "spec_subheading",
+      "label": "副标题",
+      "default": "Core decision specs side by side. Toggle full technical details below."
+    },
+    {
+      "type": "text",
+      "id": "spec_label_head",
+      "label": "表头左侧文案",
+      "default": "Model"
+    },
+    {
+      "type": "text",
+      "id": "expand_label",
+      "label": "展开按钮文案",
+      "info": "[count] 会替换成隐藏参数的行数",
+      "default": "Show all specifications (+[count])"
+    },
+    {
+      "type": "text",
+      "id": "collapse_label",
+      "label": "收起按钮文案",
+      "default": "Show fewer specifications"
+    },
+    {
+      "type": "header",
+      "content": "间距"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "上边距 PC",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "下边距 PC",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "上边距 手机",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "下边距 手机",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bike",
+      "name": "车型",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "产品",
+          "info": "价格、划线价、链接自动读取该产品"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "名称",
+          "info": "留空用产品标题",
+          "default": "FLUX T26"
+        },
+        {
+          "type": "text",
+          "id": "title_accent",
+          "label": "名称橙色部分",
+          "info": "例如 Pro"
+        },
+        {
+          "type": "text",
+          "id": "title_suffix",
+          "label": "名称后缀",
+          "info": "例如 + Drone"
+        },
+        {
+          "type": "textarea",
+          "id": "tagline",
+          "label": "一句话卖点"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "车型图",
+          "info": "留空用产品主图。建议透明底或白底，宽 600px 以上"
+        },
+        {
+          "type": "text",
+          "id": "price_note",
+          "label": "价格备注"
+        },
+        {
+          "type": "header",
+          "content": "图片对比 第 1 行（仪表）"
+        },
+        {
+          "type": "image_picker",
+          "id": "cockpit_image",
+          "label": "图片",
+          "info": "16:10，宽 800px 以上"
+        },
+        {
+          "type": "text",
+          "id": "cockpit_title",
+          "label": "标题"
+        },
+        {
+          "type": "text",
+          "id": "cockpit_text",
+          "label": "说明"
+        },
+        {
+          "type": "header",
+          "content": "图片对比 第 2 行（骑行场景）"
+        },
+        {
+          "type": "image_picker",
+          "id": "action_image",
+          "label": "图片",
+          "info": "16:10，宽 800px 以上"
+        },
+        {
+          "type": "text",
+          "id": "action_title",
+          "label": "标题"
+        },
+        {
+          "type": "text",
+          "id": "action_text",
+          "label": "说明"
+        }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "参数行",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "参数名",
+          "default": "Motor"
+        },
+        {
+          "type": "checkbox",
+          "id": "core",
+          "label": "核心参数（默认显示）",
+          "info": "不勾选则收起在「Show all specifications」里",
+          "default": true
+        },
+        {
+          "type": "paragraph",
+          "content": "下面 5 个值依次对应车型 block 的顺序。英制和公制不同时写成「25 mph | 40 km/h」。灰色弱化值在前面加 ~，例如「~Not included」。"
+        },
+        {
+          "type": "text",
+          "id": "value_1",
+          "label": "车型 1"
+        },
+        {
+          "type": "text",
+          "id": "value_2",
+          "label": "车型 2"
+        },
+        {
+          "type": "text",
+          "id": "value_3",
+          "label": "车型 3"
+        },
+        {
+          "type": "text",
+          "id": "value_4",
+          "label": "车型 4"
+        },
+        {
+          "type": "text",
+          "id": "value_5",
+          "label": "车型 5"
+        }
+      ]
+    },
+    {
+      "type": "preset",
+      "name": "快捷对比",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "按钮文案",
+          "default": "T26 vs T26 Pro vs X26 Pro"
+        },
+        {
+          "type": "text",
+          "id": "bikes",
+          "label": "对比的车型序号",
+          "info": "按车型 block 顺序，从 1 开始，用逗号分隔，2–3 个。例如 1,2,5。第一个快捷对比为页面默认展示",
+          "default": "1,2,3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Compare 车型对比",
+      "blocks": [
+        { "type": "bike", "settings": { "title": "FLUX T26" } },
+        { "type": "bike", "settings": { "title": "FLUX T26", "title_accent": "Pro" } },
+        { "type": "bike", "settings": { "title": "FLUX X26", "title_accent": "Pro" } },
+        { "type": "spec" },
+        { "type": "preset" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,593 @@
+{
+  "sections": {
+    "compare_main": {
+      "type": "aotos-compare-main",
+      "blocks": {
+        "bike_1": {
+          "type": "bike",
+          "settings": {
+            "product": "flux-t26",
+            "title": "FLUX T26",
+            "tagline": "Lightest 84 lb smart city entry with NFC tap unlock.",
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-3076278.jpg",
+            "price_note": "Includes free under-frame storage bag",
+            "cockpit_image": "shopify://shop_images/aotos-flux-x26-series-ebike-7999477.jpg",
+            "cockpit_title": "1.9\" TFT + NFC Tap Unlock",
+            "cockpit_text": "Card tap, phone proximity, or passcode unlock.",
+            "action_image": "shopify://shop_images/PC.jpg",
+            "action_title": "Agile City Commuting",
+            "action_text": "Compact 84 lb chassis built for daily streets."
+          }
+        },
+        "bike_2": {
+          "type": "bike",
+          "settings": {
+            "product": "flux-t26-pro",
+            "title": "FLUX T26",
+            "title_accent": "Pro",
+            "tagline": "2,000W peak burst, 100 Nm torque, and wheelie assist.",
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-9938586.png",
+            "price_note": "$100 off on product page",
+            "cockpit_image": "shopify://shop_images/aotos-flux-x26-series-ebike-5573634.jpg",
+            "cockpit_title": "1.9\" Auto-Bright TFT + Smart App",
+            "cockpit_text": "Navigation mirroring, NFC unlock, ambient light & USB-C.",
+            "action_image": "shopify://shop_images/pro05.jpg",
+            "action_title": "App-Enabled Wheelie Assist",
+            "action_text": "Gyro posture control with 2,000W peak burst."
+          }
+        },
+        "bike_3": {
+          "type": "bike",
+          "settings": {
+            "product": "aotos-flux-t26-pro-ebike-with-mini-drone",
+            "title": "T26",
+            "title_accent": "Pro",
+            "title_suffix": "+ Drone",
+            "tagline": "Complete T26 Pro paired with follow-me aerial drone kit.",
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-1240641.jpg",
+            "price_note": "Includes Mini Drone creator kit",
+            "cockpit_image": "shopify://shop_images/aotos-flux-x26-series-ebike-5573634.jpg",
+            "cockpit_title": "1.9\" Auto-Bright TFT + Smart App",
+            "cockpit_text": "Navigation mirroring, NFC unlock & USB-C charging.",
+            "action_image": "shopify://shop_images/pro06.jpg",
+            "action_title": "Aerial Follow-Me Capture",
+            "action_text": "T26 Pro performance bundled with Mini Drone."
+          }
+        },
+        "bike_4": {
+          "type": "bike",
+          "settings": {
+            "product": "flux-x26",
+            "title": "FLUX X26",
+            "tagline": "Heavy-duty 330 lb frame with 5.5-inch smart cockpit.",
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-1380611.jpg",
+            "price_note": "$200 off on product page",
+            "cockpit_image": "shopify://shop_images/aotos-flux-x26-series-ebike-7300881.png",
+            "cockpit_title": "5.5\" Smart TFT Cockpit",
+            "cockpit_text": "Full-color telemetry, ride modes, and map mirroring.",
+            "action_image": "shopify://shop_images/flux26_slide3.jpg",
+            "action_title": "All-Terrain Utility",
+            "action_text": "Full-size 330 lb rated frame for street & trail."
+          }
+        },
+        "bike_5": {
+          "type": "bike",
+          "settings": {
+            "product": "flux-x26-pro",
+            "title": "FLUX X26",
+            "title_accent": "Pro",
+            "tagline": "Flagship 70-mile range with 4G GPS, TPMS & 330 lb frame.",
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-3064040.jpg",
+            "price_note": "$200 off on product page",
+            "cockpit_image": "shopify://shop_images/aotos-flux-x26-series-ebike-7300881.png",
+            "cockpit_title": "5.5\" TFT + 4G GPS + TPMS",
+            "cockpit_text": "Live tire pressure, navigation & 4G anti-theft tracking.",
+            "action_image": "shopify://shop_images/flux26_slide4.jpg",
+            "action_title": "Flagship 70-Mile Off-Road",
+            "action_text": "1,008 Wh IPX6-sealed battery for long-haul trails."
+          }
+        },
+        "spec_1": {
+          "type": "spec",
+          "settings": {
+            "label": "Motor",
+            "core": true,
+            "value_1": "500W rated / 750W peak",
+            "value_2": "750W rated / 2,000W peak",
+            "value_3": "750W rated / 2,000W peak",
+            "value_4": "750W rated / 1,200W peak",
+            "value_5": "750W rated / 2,000W peak"
+          }
+        },
+        "spec_2": {
+          "type": "spec",
+          "settings": {
+            "label": "Torque",
+            "core": true,
+            "value_1": "60 Nm",
+            "value_2": "100 Nm",
+            "value_3": "100 Nm",
+            "value_4": "80 Nm",
+            "value_5": "100 Nm"
+          }
+        },
+        "spec_3": {
+          "type": "spec",
+          "settings": {
+            "label": "Top Speed",
+            "core": true,
+            "value_1": "25 mph (BOOST) | 40 km/h (BOOST)",
+            "value_2": "28 mph (BOOST) | 45 km/h (BOOST)",
+            "value_3": "28 mph (BOOST) | 45 km/h (BOOST)",
+            "value_4": "28 mph (BOOST) | 45 km/h (BOOST)",
+            "value_5": "28 mph (BOOST) | 45 km/h (BOOST)"
+          }
+        },
+        "spec_4": {
+          "type": "spec",
+          "settings": {
+            "label": "Max Range",
+            "core": true,
+            "value_1": "Up to 40 miles | Up to 64 km",
+            "value_2": "Up to 55 miles | Up to 88 km",
+            "value_3": "Up to 55 miles | Up to 88 km",
+            "value_4": "Up to 50 miles | Up to 80 km",
+            "value_5": "Up to 70 miles | Up to 112 km"
+          }
+        },
+        "spec_5": {
+          "type": "spec",
+          "settings": {
+            "label": "Battery",
+            "core": true,
+            "value_1": "48V 14.5Ah (696 Wh)",
+            "value_2": "48V 19Ah (912 Wh)",
+            "value_3": "48V 19Ah (912 Wh)",
+            "value_4": "48V 18Ah (864 Wh)",
+            "value_5": "48V 21Ah (1,008 Wh)"
+          }
+        },
+        "spec_6": {
+          "type": "spec",
+          "settings": {
+            "label": "Display",
+            "core": true,
+            "value_1": "1.9-inch TFT",
+            "value_2": "1.9-inch TFT (auto bright)",
+            "value_3": "1.9-inch TFT (auto bright)",
+            "value_4": "5.5-inch smart TFT",
+            "value_5": "5.5-inch smart TFT"
+          }
+        },
+        "spec_7": {
+          "type": "spec",
+          "settings": {
+            "label": "GPS & Anti-Theft",
+            "core": true,
+            "value_1": "~Bluetooth nearby",
+            "value_2": "~Bluetooth nearby",
+            "value_3": "~Bluetooth nearby",
+            "value_4": "~Bluetooth nearby",
+            "value_5": "4G + GPS + physical lock"
+          }
+        },
+        "spec_8": {
+          "type": "spec",
+          "settings": {
+            "label": "Tire Pressure (TPMS)",
+            "core": true,
+            "value_1": "~Not included",
+            "value_2": "~Not included",
+            "value_3": "~Not included",
+            "value_4": "~Not included",
+            "value_5": "Included (live pressure)"
+          }
+        },
+        "spec_9": {
+          "type": "spec",
+          "settings": {
+            "label": "Wheelie Assist",
+            "core": true,
+            "value_1": "~Not included",
+            "value_2": "Gyro + Wheelie assist",
+            "value_3": "Gyro + Wheelie assist",
+            "value_4": "~Gyro posture only",
+            "value_5": "~Gyro posture only"
+          }
+        },
+        "spec_10": {
+          "type": "spec",
+          "settings": {
+            "label": "Bike Weight",
+            "core": true,
+            "value_1": "84 lbs | 38 kg",
+            "value_2": "93 lbs | 42 kg",
+            "value_3": "93 lbs | 42 kg",
+            "value_4": "104 lbs | 47 kg",
+            "value_5": "112 lbs | 51 kg"
+          }
+        },
+        "spec_11": {
+          "type": "spec",
+          "settings": {
+            "label": "Max Payload",
+            "core": true,
+            "value_1": "265 lbs | 120 kg",
+            "value_2": "265 lbs | 120 kg",
+            "value_3": "265 lbs | 120 kg",
+            "value_4": "330 lbs | 150 kg",
+            "value_5": "330 lbs | 150 kg"
+          }
+        },
+        "spec_12": {
+          "type": "spec",
+          "settings": {
+            "label": "Suspension",
+            "core": true,
+            "value_1": "Front hydraulic fork",
+            "value_2": "Front hydraulic fork",
+            "value_3": "Front hydraulic fork",
+            "value_4": "Dual hydraulic (front fork + rear shock)",
+            "value_5": "Dual hydraulic (front fork + rear shock)"
+          }
+        },
+        "spec_13": {
+          "type": "spec",
+          "settings": {
+            "label": "Storage Bag",
+            "core": false,
+            "value_1": "Included (promo gift)",
+            "value_2": "Included standard",
+            "value_3": "Included standard",
+            "value_4": "~Optional accessory",
+            "value_5": "~Optional accessory"
+          }
+        },
+        "spec_14": {
+          "type": "spec",
+          "settings": {
+            "label": "Mini Drone Kit",
+            "core": false,
+            "value_1": "~Not included",
+            "value_2": "~Optional bundle",
+            "value_3": "Mini Drone included",
+            "value_4": "~Not included",
+            "value_5": "~Not included"
+          }
+        },
+        "spec_15": {
+          "type": "spec",
+          "settings": {
+            "label": "Unlock Methods",
+            "core": false,
+            "value_1": "NFC / Proximity / Passcode",
+            "value_2": "NFC / Proximity / Passcode",
+            "value_3": "NFC / Proximity / Passcode",
+            "value_4": "App / Proximity / Passcode",
+            "value_5": "App / Proximity / Passcode"
+          }
+        },
+        "spec_16": {
+          "type": "spec",
+          "settings": {
+            "label": "USB Output",
+            "core": false,
+            "value_1": "~Not available",
+            "value_2": "USB-A + USB-C",
+            "value_3": "USB-A + USB-C",
+            "value_4": "USB-A + USB-C",
+            "value_5": "USB-A + USB-C"
+          }
+        },
+        "spec_17": {
+          "type": "spec",
+          "settings": {
+            "label": "Water Resistance",
+            "core": false,
+            "value_1": "IPX5",
+            "value_2": "IPX5",
+            "value_3": "IPX5",
+            "value_4": "IPX5",
+            "value_5": "IPX5 bike / IPX6 battery"
+          }
+        },
+        "spec_18": {
+          "type": "spec",
+          "settings": {
+            "label": "Rider Height",
+            "core": false,
+            "value_1": "5'2\" – 6'7\" | 158 – 201 cm",
+            "value_2": "5'2\" – 6'7\" | 158 – 201 cm",
+            "value_3": "5'2\" – 6'7\" | 158 – 201 cm",
+            "value_4": "5'2\" – 6'7\" | 158 – 201 cm",
+            "value_5": "5'2\" – 6'7\" | 158 – 201 cm"
+          }
+        },
+        "spec_19": {
+          "type": "spec",
+          "settings": {
+            "label": "Seat Height",
+            "core": false,
+            "value_1": "33.0 in | 838 mm",
+            "value_2": "33.0 in | 838 mm",
+            "value_3": "33.0 in | 838 mm",
+            "value_4": "33.5 in | 851 mm",
+            "value_5": "33.5 in | 851 mm"
+          }
+        },
+        "spec_20": {
+          "type": "spec",
+          "settings": {
+            "label": "Brakes",
+            "core": false,
+            "value_1": "Hydraulic disc brakes",
+            "value_2": "Hydraulic disc brakes",
+            "value_3": "Hydraulic disc brakes",
+            "value_4": "Hydraulic disc brakes",
+            "value_5": "Hydraulic disc brakes"
+          }
+        },
+        "spec_21": {
+          "type": "spec",
+          "settings": {
+            "label": "Warranty",
+            "core": false,
+            "value_1": "2-Year Limited",
+            "value_2": "2-Year Limited",
+            "value_3": "2-Year Limited",
+            "value_4": "2-Year Limited",
+            "value_5": "2-Year Limited"
+          }
+        },
+        "preset_1": {
+          "type": "preset",
+          "settings": {
+            "label": "T26 vs T26 Pro vs X26 Pro",
+            "bikes": "1,2,5"
+          }
+        },
+        "preset_2": {
+          "type": "preset",
+          "settings": {
+            "label": "T26 Series",
+            "bikes": "1,2,3"
+          }
+        },
+        "preset_3": {
+          "type": "preset",
+          "settings": {
+            "label": "X26 Series",
+            "bikes": "4,5"
+          }
+        },
+        "preset_4": {
+          "type": "preset",
+          "settings": {
+            "label": "T26 Pro vs X26 Pro",
+            "bikes": "2,5"
+          }
+        }
+      },
+      "block_order": [
+        "bike_1",
+        "bike_2",
+        "bike_3",
+        "bike_4",
+        "bike_5",
+        "spec_1",
+        "spec_2",
+        "spec_3",
+        "spec_4",
+        "spec_5",
+        "spec_6",
+        "spec_7",
+        "spec_8",
+        "spec_9",
+        "spec_10",
+        "spec_11",
+        "spec_12",
+        "spec_13",
+        "spec_14",
+        "spec_15",
+        "spec_16",
+        "spec_17",
+        "spec_18",
+        "spec_19",
+        "spec_20",
+        "spec_21",
+        "preset_1",
+        "preset_2",
+        "preset_3",
+        "preset_4"
+      ],
+      "settings": {
+        "show_diff": false,
+        "show_units": false,
+        "show_cols": false,
+        "padding_top": 48,
+        "padding_bottom": 64,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 88
+      }
+    },
+    "compare_hardware": {
+      "type": "aotos-compare-hardware",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-7980078.jpg",
+            "title": "High-Torque Hub Drive",
+            "text": "10-second BOOST power delivery for steep climbs and rapid starts."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-8119615.jpg",
+            "title": "Front Fork & Fat Tires",
+            "text": "Front hydraulic suspension fork paired with 20\"×4.0\" all-terrain fat tires."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-9744681.jpg",
+            "title": "Hydraulic Disc Brakes",
+            "text": "Front and rear hydraulic braking engineered for wet and dry stops."
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-5573634.jpg",
+            "title": "Integrated LED & Smart App",
+            "text": "AOTOS Mobility App control with OTA updates and UL safety certification."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {}
+    },
+    "compare_picks": {
+      "type": "aotos-compare-picks",
+      "blocks": {
+        "pick_1": {
+          "type": "pick",
+          "settings": {
+            "product": "flux-t26",
+            "image": "shopify://shop_images/PC.jpg",
+            "kicker": "Everyday City",
+            "title": "FLUX T26",
+            "text": "Our lightest 84 lb frame with 750W peak power, up to 40 miles range, NFC tap unlock, and a complimentary storage bag."
+          }
+        },
+        "pick_2": {
+          "type": "pick",
+          "settings": {
+            "product": "flux-t26-pro",
+            "image": "shopify://shop_images/pro05.jpg",
+            "kicker": "Performance & Thrills",
+            "title": "FLUX T26",
+            "text": "2,000W peak surge, 100 Nm torque, up to 55 miles range, app-enabled wheelie assist, and optional Mini Drone bundle.",
+            "title_accent": "Pro"
+          }
+        },
+        "pick_3": {
+          "type": "pick",
+          "settings": {
+            "product": "flux-x26-pro",
+            "image": "shopify://shop_images/flux26_slide4.jpg",
+            "kicker": "Max Range Flagship",
+            "title": "FLUX X26",
+            "text": "Up to 70 miles range, 5.5-inch smart display, 4G GPS anti-theft tracking, live TPMS, and a 330 lb load rating.",
+            "title_accent": "Pro"
+          }
+        }
+      },
+      "block_order": [
+        "pick_1",
+        "pick_2",
+        "pick_3"
+      ],
+      "settings": {
+        "padding_bottom": 48,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "compare_trust": {
+      "type": "aotos-compare-trust",
+      "blocks": {
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "icon": "warranty",
+            "title": "2-Year Warranty",
+            "text": "Reliable local repair support"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "icon": "support",
+            "title": "Lifetime Support",
+            "text": "Expert help as long as you ride"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "icon": "shipping",
+            "title": "Local Shipping",
+            "text": "Free contiguous US delivery"
+          }
+        },
+        "trust_4": {
+          "type": "trust",
+          "settings": {
+            "icon": "returns",
+            "title": "30-Day Returns",
+            "text": "Easy returns on unused bikes"
+          }
+        },
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "text": "Peak power and 25–28 mph top speeds apply in BOOST mode (up to 10 seconds per activation). Rated continuous output is listed alongside peak specs."
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "text": "Range figures reflect optimal test conditions (flat terrain, moderate speed, ~165 lb rider). Actual range varies with terrain, payload, wind, and assist level."
+          }
+        },
+        "note_3": {
+          "type": "note",
+          "settings": {
+            "text": "FLUX X26 Pro includes one year of complimentary 4G/GPS connectivity; optional renewal starts at $2.90/month or $29/year via the AOTOS app."
+          }
+        },
+        "note_4": {
+          "type": "note",
+          "settings": {
+            "text": "Displayed prices are live store prices. Some models receive an additional automatic or checkbox saving on the product page ($100 off T26 Pro; $200 off X26 & X26 Pro)."
+          }
+        },
+        "note_5": {
+          "type": "note",
+          "settings": {
+            "text": "Every FLUX eBike carries a 2-year limited warranty on main components, 30-day returns on unused bikes, and free contiguous US shipping."
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "note_1",
+        "note_2",
+        "note_3",
+        "note_4",
+        "note_5"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "compare_main",
+    "compare_hardware",
+    "compare_picks",
+    "compare_trust"
+  ]
+}

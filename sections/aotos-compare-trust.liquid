@@ -1,0 +1,176 @@
+{{ 'aotos-compare.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign acp_trust = section.blocks | where: 'type', 'trust'
+  assign acp_notes = section.blocks | where: 'type', 'note'
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} .acp-trust-wrap {
+    padding-top: calc({{ section.settings.padding_top | default: 80, allow_false: true }} * var(--rem));
+    padding-bottom: calc({{ section.settings.padding_bottom | default: 80, allow_false: true }} * var(--rem));
+  }
+
+  @media screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} .acp-trust-wrap {
+      padding-top: calc({{ section.settings.padding_top_mobile | default: 88, allow_false: true }} * var(--rem));
+      padding-bottom: calc({{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }} * var(--rem));
+    }
+  }
+</style>
+
+<div class="acp acp-trust-wrap">
+  <div class="acp-shell">
+    {%- if acp_trust.size > 0 -%}
+      <div class="acp-trust">
+        {%- for block in acp_trust -%}
+          <div class="acp-trust__item" {{ block.shopify_attributes }}>
+            {%- case block.settings.icon -%}
+              {%- when 'support' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              {%- when 'shipping' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              {%- when 'returns' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              {%- else -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            {%- endcase -%}
+            <div>
+              <strong class="acp-trust__title">{{ block.settings.title | escape }}</strong>
+              {%- if block.settings.text != blank -%}
+                <span class="acp-trust__text">{{ block.settings.text | escape }}</span>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if acp_notes.size > 0 -%}
+      <details class="acp-notes">
+        <summary>
+          <span>{{ section.settings.notes_summary | escape }}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ol class="acp-notes__list">
+          {%- for block in acp_notes -%}
+            <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+          {%- endfor -%}
+        </ol>
+      </details>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Compare 服务保障与备注",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "notes_summary",
+      "label": "备注折叠标题",
+      "default": "Specification notes, test conditions & warranty details"
+    },
+    {
+      "type": "header",
+      "content": "间距"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "上边距 PC",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "下边距 PC",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "上边距 手机",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "下边距 手机",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "服务保障",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "图标",
+          "options": [
+            { "value": "warranty", "label": "质保" },
+            { "value": "support", "label": "客服" },
+            { "value": "shipping", "label": "物流" },
+            { "value": "returns", "label": "退货" }
+          ],
+          "default": "warranty"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "2-Year Warranty"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "说明",
+          "default": "Reliable local repair support"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "name": "备注",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "内容"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Compare 服务保障与备注",
+      "blocks": [
+        { "type": "trust" },
+        { "type": "note" }
+      ]
+    }
+  ]
+}
+{% endschema %}
