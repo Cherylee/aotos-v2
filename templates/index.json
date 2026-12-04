@@ -831,6 +831,19 @@
     "home_explore_cards": {
       "type": "home-explore-cards",
       "blocks": {
+        "explore_support": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/DSC02184.jpg",
+            "image_alt": "AOTOS service and support",
+            "icon": "shopify://shop_images/compare-arrows.svg",
+            "title": "Compare FLUX Models",
+            "text": "Compare range, power, suspension, and smart features side by side",
+            "button_label": "Compare Now",
+            "button_aria_label": "Compare All FLUX Models",
+            "button_link": "shopify://pages/compare-ebikes"
+          }
+        },
         "explore_media": {
           "type": "card",
           "settings": {
@@ -856,25 +869,12 @@
             "button_aria_label": "Learn about partnering with Aotos",
             "button_link": "shopify://pages/partner-with-aotos"
           }
-        },
-        "explore_support": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/DSC02184.jpg",
-            "image_alt": "AOTOS service and support",
-            "icon": "shopify://shop_images/compare-arrows.svg",
-            "title": "Compare FLUX Models",
-            "text": "Compare range, power, suspension, and smart features side by side",
-            "button_label": "Compare Now",
-            "button_aria_label": "Compare All FLUX Models",
-            "button_link": "shopify://pages/compare-ebikes"
-          }
         }
       },
       "block_order": [
+        "explore_support",
         "explore_media",
-        "explore_collaborate",
-        "explore_support"
+        "explore_collaborate"
       ],
       "settings": {
         "heading": "Explore More",
