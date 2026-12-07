@@ -368,6 +368,7 @@
         },
         "nav-flux": {
           "type": "nav_link",
+          "disabled": true,
           "settings": {
             "title": "BFCW DEAL",
             "link": "shopify://pages/deal",
