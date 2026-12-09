@@ -547,7 +547,7 @@
       ],
       "name": "Safety Certified Hero",
       "settings": {
-        "height": "adapt",
+        "height": "700",
         "height_mobile": "1000",
         "content_mobile": "split",
         "overlay_opacity": 45,
