@@ -487,8 +487,8 @@
         "slide_DPeF8m": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/1920x800_063799cf-5114-4f58-9db5-edc83a6a6115.jpg",
-            "image_mobile": "shopify://shop_images/1920x800M_4b5c6d71-0f4b-4e04-935a-cdca10e91751.jpg",
+            "video": "shopify://files/videos/AOTOS_Homepage_Desktop.mp4",
+            "video_mobile": "shopify://files/videos/AOTOS_Homepage_Mobile.mp4",
             "image_alt": "",
             "show_accent": false,
             "accent_color": "theme",
