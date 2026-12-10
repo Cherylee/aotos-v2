@@ -192,7 +192,7 @@
             "video": "shopify://files/videos/0409.mp4",
             "video_mobile": "shopify://files/videos/006.mp4",
             "image_alt": "",
-            "show_accent": false,
+            "show_accent": true,
             "accent_color": "theme",
             "eyebrow": "RIDER FAVORITE · FLUX X26 SERIES",
             "eyebrow_weight": "400",
@@ -205,8 +205,8 @@
             "subtitle_color": "white",
             "subtitle_color_mobile": "white",
             "eyebrow_size": 12,
-            "eyebrow_gap": 10,
-            "title_size": 32,
+            "eyebrow_gap": 16,
+            "title_size": 38,
             "title_gap": 16,
             "subtitle_size": 12,
             "subtitle_gap": 0,
@@ -369,7 +369,8 @@
         "slide_ceJe8k"
       ],
       "custom_css": [
-        "@media (max-width: 749px) {.sc-hero__slide:has(source[srcset*=\"bb_1.webp\"]) .sc-hero__inner {transform: translateY(-65px); }}"
+        "@media (max-width: 749px) {.sc-hero__slide:has(source[srcset*=\"bb_1.webp\"]) .sc-hero__inner {transform: translateY(-65px); }}",
+        "@media (max-width: 768px) {.sc-hero__slide:has(a[href$=\"/products/flux-x26-pro\"]) .sc-hero__accent {display: none; }}"
       ],
       "name": "Safety Certified Hero",
       "settings": {
