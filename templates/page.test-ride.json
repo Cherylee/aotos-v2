@@ -12,6 +12,8 @@
     "hero": {
       "type": "aotos-test-ride-hero",
       "settings": {
+        "image": "shopify://shop_images/84ba5cc5dcdd180ffac5ea3531175d0f.jpg",
+        "image_mobile": "shopify://shop_images/84ba5cc5dcdd180ffac5ea3531175d0f.jpg",
         "overlay_opacity": 60,
         "height": 360,
         "height_mobile": 720,

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "compare_main": {
@@ -10,6 +19,8 @@
             "price": "$1,399",
             "compare_price": "$2,199",
             "title": "FLUX T26",
+            "title_accent": "",
+            "title_suffix": "",
             "tagline": "Lightest 84 lb smart city entry with NFC tap unlock.",
             "image": "shopify://shop_images/aotos-flux-x26-series-ebike-3076278.jpg",
             "price_note": "Includes free under-frame storage bag",
@@ -29,6 +40,7 @@
             "compare_price": "$2,699",
             "title": "FLUX T26",
             "title_accent": "Pro",
+            "title_suffix": "",
             "tagline": "2,000W peak burst, 100 Nm torque, and wheelie assist.",
             "image": "shopify://shop_images/aotos-flux-x26-series-ebike-9938586.png",
             "price_note": "$100 off on product page",
@@ -50,7 +62,6 @@
             "title_accent": "Pro",
             "title_suffix": "+ Drone",
             "tagline": "Complete T26 Pro paired with follow-me aerial drone kit.",
-            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-1240641.jpg",
             "price_note": "Includes Mini Drone creator kit",
             "cockpit_image": "shopify://shop_images/aotos-flux-x26-series-ebike-5573634.jpg",
             "cockpit_title": "1.9\" Auto-Bright TFT + Smart App",
@@ -67,6 +78,8 @@
             "price": "$1,699",
             "compare_price": "$2,399",
             "title": "FLUX X26",
+            "title_accent": "",
+            "title_suffix": "",
             "tagline": "Heavy-duty 330 lb frame with 5.5-inch smart cockpit.",
             "image": "shopify://shop_images/aotos-flux-x26-series-ebike-1380611.jpg",
             "price_note": "$200 off on product page",
@@ -86,6 +99,7 @@
             "compare_price": "$3,299",
             "title": "FLUX X26",
             "title_accent": "Pro",
+            "title_suffix": "",
             "tagline": "Flagship 70-mile range with 4G GPS, TPMS & 330 lb frame.",
             "image": "shopify://shop_images/aotos-flux-x26-series-ebike-3064040.jpg",
             "price_note": "$200 off on product page",
@@ -411,13 +425,42 @@
         "preset_4"
       ],
       "settings": {
+        "heading": "Compare FLUX eBikes",
+        "description": "Compare all five AOTOS FLUX models side by side — real cockpit hardware, riding setups, live US pricing, and full technical specifications.",
+        "presets_aria": "Quick model matchups",
         "show_diff": false,
+        "diff_label": "Differences only",
         "show_units": false,
+        "units_aria": "Measurement units",
+        "unit_us": "US",
+        "unit_metric": "Metric",
         "show_cols": false,
+        "cols_aria": "Columns",
+        "cols_2": "2 Bikes",
+        "cols_3": "3 Bikes",
+        "axis_kicker": "Models",
+        "axis_text": "Select any model from the T26 or X26 series to compare live specs.",
+        "select_aria": "Select a model to compare",
+        "shop_label": "Shop Now",
+        "learn_label": "Learn More",
+        "sticky_label": "Comparing models",
+        "sticky_shop_label": "Shop",
+        "show_visual": true,
+        "visual_heading": "See the Difference",
+        "visual_subheading": "Real cockpit displays and riding capabilities across your selected models.",
+        "row_1_title": "Cockpit & Unlock",
+        "row_1_text": "Compare T26's 1.9\" NFC dash with X26's 5.5\" navigation screen.",
+        "row_2_title": "Riding Focus",
+        "row_2_text": "Where each model shines on city streets, hills, and trails.",
+        "spec_heading": "Technical Specifications",
+        "spec_subheading": "Core decision specs side by side. Toggle full technical details below.",
+        "spec_label_head": "Model",
+        "expand_label": "Show all specifications (+[count])",
+        "collapse_label": "Show fewer specifications",
         "padding_top": 48,
-        "padding_bottom": 64,
+        "padding_bottom": 0,
         "padding_top_mobile": 64,
-        "padding_bottom_mobile": 88
+        "padding_bottom_mobile": 0
       }
     },
     "compare_hardware": {
@@ -462,7 +505,15 @@
         "item_3",
         "item_4"
       ],
-      "settings": {}
+      "settings": {
+        "background": "#f5f5f5",
+        "heading": "Standard Across Every FLUX",
+        "subheading": "Core mechanical engineering shared across both the T26 and X26 series.",
+        "padding_top": 0,
+        "padding_bottom": 80,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 88
+      }
     },
     "compare_picks": {
       "type": "aotos-compare-picks",
@@ -475,6 +526,7 @@
             "image": "shopify://shop_images/PC.jpg",
             "kicker": "Everyday City",
             "title": "FLUX T26",
+            "title_accent": "",
             "text": "Our lightest 84 lb frame with 750W peak power, up to 40 miles range, NFC tap unlock, and a complimentary storage bag."
           }
         },
@@ -486,8 +538,8 @@
             "image": "shopify://shop_images/pro05.jpg",
             "kicker": "Performance & Thrills",
             "title": "FLUX T26",
-            "text": "2,000W peak surge, 100 Nm torque, up to 55 miles range, app-enabled wheelie assist, and optional Mini Drone bundle.",
-            "title_accent": "Pro"
+            "title_accent": "Pro",
+            "text": "2,000W peak surge, 100 Nm torque, up to 55 miles range, app-enabled wheelie assist, and optional Mini Drone bundle."
           }
         },
         "pick_3": {
@@ -498,8 +550,8 @@
             "image": "shopify://shop_images/flux26_slide4.jpg",
             "kicker": "Max Range Flagship",
             "title": "FLUX X26",
-            "text": "Up to 70 miles range, 5.5-inch smart display, 4G GPS anti-theft tracking, live TPMS, and a 330 lb load rating.",
-            "title_accent": "Pro"
+            "title_accent": "Pro",
+            "text": "Up to 70 miles range, 5.5-inch smart display, 4G GPS anti-theft tracking, live TPMS, and a 330 lb load rating."
           }
         }
       },
@@ -509,7 +561,12 @@
         "pick_3"
       ],
       "settings": {
+        "heading": "Find Your FLUX",
+        "subheading": "Choose the model matched to your daily commute or weekend adventure.",
+        "link_label": "Shop Now",
+        "padding_top": 80,
         "padding_bottom": 48,
+        "padding_top_mobile": 88,
         "padding_bottom_mobile": 64
       }
     },
@@ -591,9 +648,11 @@
         "note_5"
       ],
       "settings": {
+        "notes_summary": "Specification notes, test conditions & warranty details",
         "padding_top": 0,
+        "padding_bottom": 64,
         "padding_top_mobile": 0,
-        "padding_bottom": 64
+        "padding_bottom_mobile": 88
       }
     }
   },

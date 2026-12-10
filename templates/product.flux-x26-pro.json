@@ -51,9 +51,10 @@
         "product_discount_code_PXAcQb": {
           "type": "product_discount_code",
           "name": "Discount code",
+          "disabled": true,
           "settings": {
             "code": "X26BF200",
-            "default_checked": true,
+            "default_checked": false,
             "checkbox_color": "#ff6501"
           }
         },
@@ -74,14 +75,6 @@
           "settings": {
             "font_size": 15,
             "letter_spacing": 0
-          }
-        },
-        "variant_picker_KEdmji": {
-          "type": "variant_picker",
-          "disabled": true,
-          "settings": {
-            "picker_title": "Choose your model:",
-            "show_size_guide": false
           }
         },
         "product_switch": {
@@ -107,6 +100,15 @@
             "name_4": "",
             "description_4": "",
             "badge_4": ""
+          }
+        },
+        "variant_picker_KEdmji": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "picker_title": "Choose your model:",
+            "show_size_guide": false,
+            "size_guide_text": "Size & Fit"
           }
         },
         "buy_buttons": {
@@ -300,7 +302,8 @@
         "padding_bottom": 0,
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0,
-        "image_height": "large"
+        "image_height": "large",
+        "height_pc": 0
       }
     },
     "flux_features": {
@@ -1013,6 +1016,7 @@
         "bg_color": "#f5f5f5",
         "geometry_image": "shopify://shop_images/e68160140fed42559d7070c6299792f5.png",
         "box_layout": "list",
+        "show_box_tabs": false,
         "box_tab_1": "FLUX X26 Pro",
         "box_tab_2": "FLUX X26",
         "card_background": "#ffffff",
@@ -1367,7 +1371,12 @@
         "judge_me_reviews_review_widget_jedQtp"
       ],
       "settings": {
-        "include_margins": true
+        "include_margins": true,
+        "bg_color": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
       }
     }
   },

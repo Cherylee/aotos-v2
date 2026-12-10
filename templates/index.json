@@ -14,6 +14,7 @@
       "blocks": {
         "slide_eGyjY8": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/bb_2.webp",
             "image_mobile": "shopify://shop_images/bb_1.webp",
@@ -187,7 +188,6 @@
         },
         "slide_8qyhAe": {
           "type": "slide",
-          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/0409.mp4",
             "video_mobile": "shopify://files/videos/006.mp4",
@@ -487,8 +487,8 @@
         "slide_DPeF8m": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/1920x800_063799cf-5114-4f58-9db5-edc83a6a6115.jpg",
-            "image_mobile": "shopify://shop_images/1920x800M_4b5c6d71-0f4b-4e04-935a-cdca10e91751.jpg",
+            "video": "shopify://files/videos/AOTOS_Homepage_Desktop.mp4",
+            "video_mobile": "shopify://files/videos/AOTOS_Homepage_Mobile.mp4",
             "image_alt": "",
             "show_accent": false,
             "accent_color": "theme",
@@ -500,7 +500,7 @@
             "title_color": "theme",
             "subtitle": "Take the ride further with the optional Mini Drone bundle.",
             "subtitle_weight": "500",
-            "subtitle_color": "black",
+            "subtitle_color": "white",
             "subtitle_color_mobile": "white",
             "eyebrow_size": 12,
             "eyebrow_gap": 6,
@@ -547,8 +547,8 @@
       ],
       "name": "Safety Certified Hero",
       "settings": {
-        "height": "adapt",
-        "height_mobile": "adapt",
+        "height": "700",
+        "height_mobile": "1000",
         "content_mobile": "split",
         "overlay_opacity": 45,
         "image_position": "center center",

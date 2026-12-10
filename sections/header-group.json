@@ -368,8 +368,9 @@
         },
         "nav-flux": {
           "type": "nav_link",
+          "disabled": true,
           "settings": {
-            "title": "BFCM DEAL",
+            "title": "BFCW DEAL",
             "link": "shopify://pages/deal",
             "badge_text": "Deal",
             "badge_bg_color": "#ff0101",
