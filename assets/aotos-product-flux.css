@@ -764,7 +764,7 @@ body.velotric-lightbox-open {
 }
 
 #ProductBlockXcotton:has(~ .velotric-product__buy-buttons .essential-upsell-addon-container) {
-  margin-bottom: 0;
+  margin-bottom: calc(24 * var(--rem));
 }
 
 #ProductBlockXcotton:has(~ .velotric-product__buy-buttons .essential-upsell-addon-container) .xcotton-productProtection-detail-warp {
@@ -784,6 +784,7 @@ body.velotric-lightbox-open {
 .velotric-product__buy-buttons form > .xcotton-productProtection-detail-warp {
   order: -1;
   padding-bottom: 0;
+  margin-bottom: calc(24 * var(--rem));
 }
 
 .velotric-product__buy-buttons [data-essential-upsell-element="container"]:has(> [data-essential-upsell-element="header"]) {
@@ -2206,6 +2207,10 @@ body.size-fit-drawer-open {
   .velotric-product__buy-buttons .product-form__buttons {
     order: 1;
     padding-bottom: calc(40 * var(--rem));
+  }
+
+  .velotric-product__buy-buttons form > .xcotton-productProtection-detail-warp {
+    margin-bottom: calc(32 * var(--rem));
   }
 
   .velotric-product__buy-buttons .product-form__submit {
