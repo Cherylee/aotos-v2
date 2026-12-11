@@ -43,6 +43,7 @@
         "event_right_kicker": "US Warehouse In-Stock",
         "event_right_title": "3–8 Days Delivered",
         "event_right_meta": "UL 2849 · 2-Yr Warranty · Affirm",
+        "show_pills": false,
         "perk_1_image": "shopify://shop_images/pro_eb03.png",
         "perk_1_eyebrow": "FLUX X26 Pro",
         "perk_1_title": "Save $1,200",
@@ -154,6 +155,7 @@
     },
     "xmas_difference": {
       "type": "xmas-difference",
+      "disabled": true,
       "settings": {
         "diff_1_image": "shopify://shop_images/aotos-flux-x26-series-ebike-7999477.jpg",
         "diff_2_image": "shopify://shop_images/aotos-flux-x26-series-ebike-5573634.jpg",
