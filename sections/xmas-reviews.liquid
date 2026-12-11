@@ -1,8 +1,8 @@
 {% render 'xmas-section-padding', top: 76, bottom: 84, top_mobile: 96, bottom_mobile: 104 %}
 {%- liquid
-  assign yt_ids = 'uQiikbQcuns,Cf0BztTmPVU,HFi_j91FbRo,JuEXj_BQlEo,g1qNIk6Y-TQ,2nj7mjSkE9E' | split: ','
-  assign yt_authors = 'Hangin’ with Nardo~EASYHEIMER~Android Tech~TailHappyTV~Raspy Rides~Fooligan' | split: '~'
-  assign yt_titles = '400+ Miles Later: Let’s Talk About the AOTOS Flux X26 Pro~This E-Bike Is INSANE! Aotos Flux X26 Review~Aotos Flux X26 Review – The Best Futuristic E-Bike of 2026?~AOTOS Flux X26 Pro is NOT a “Normal” Ebike~The Most Futuristic Ebike of 2026!? | Aotos Flux X26 Pro~This e-bike has a 50mi range... | Exploring on the AOTOS Flux X26' | split: '~'
+  assign yt_ids = 'uQiikbQcuns,Cf0BztTmPVU,HFi_j91FbRo,JuEXj_BQlEo,g1qNIk6Y-TQ,2nj7mjSkE9E,hnMsSMe82uc,Gruc9gNpI4M,zIaT1OUkqek' | split: ','
+  assign yt_authors = 'Hangin’ with Nardo~EASYHEIMER~Android Tech~TailHappyTV~Raspy Rides~Fooligan~Baba Jimmy & family~Rick Bonilla~Trent In The Sip' | split: '~'
+  assign yt_titles = '400+ Miles Later: Let’s Talk About the AOTOS Flux X26 Pro~This E-Bike Is INSANE! Aotos Flux X26 Review~Aotos Flux X26 Review – The Best Futuristic E-Bike of 2026?~AOTOS Flux X26 Pro is NOT a “Normal” Ebike~The Most Futuristic Ebike of 2026!? | Aotos Flux X26 Pro~This e-bike has a 50mi range... | Exploring on the AOTOS Flux X26~I went for a ride in the cold - testing the Aotos Flux T26~AOTOS FLUX T26 E-bike This is different!~Is This Electric Bike Worth It? AOTOS Flux T26 Electric Bike Review' | split: '~'
 -%}
 <section id="xmas-reviews" class="xmas-sec xmas-reviews xmas-pad xmas-anchor" tabindex="-1">
   <div class="xmas-shell">
@@ -38,7 +38,7 @@
           <div class="xmas-yt__body">
             <h3 class="xmas-yt__title">{{ yt_title }}</h3>
             <div class="xmas-yt__meta">
-              <span class="xmas-yt__author">{{ yt_author }}</span>
+              <span class="xmas-yt__author">{{ yt_author | escape }}</span>
               <a class="xmas-yt__ext" href="https://www.youtube.com/watch?v={{ yt_id }}" target="_blank" rel="noopener">YouTube ↗</a>
             </div>
           </div>
@@ -76,6 +76,9 @@
     { "type": "image_picker", "id": "review_4_image", "label": "TailHappyTV poster" },
     { "type": "image_picker", "id": "review_5_image", "label": "Raspy Rides poster" },
     { "type": "image_picker", "id": "review_6_image", "label": "Fooligan poster" },
+    { "type": "image_picker", "id": "review_7_image", "label": "Baba Jimmy poster" },
+    { "type": "image_picker", "id": "review_8_image", "label": "Rick Bonilla poster" },
+    { "type": "image_picker", "id": "review_9_image", "label": "Trent In The Sip poster" },
     { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 76 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 84 },
     { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 96 },
