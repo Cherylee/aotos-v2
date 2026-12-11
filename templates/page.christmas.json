@@ -62,7 +62,7 @@
     "xmas_flagship": {
       "type": "xmas-flagship",
       "settings": {
-        "x26_image": "shopify://shop_images/UL_68.jpg",
+        "x26_image": "shopify://shop_images/AOTOS_X26Pro_Xmas_Alpine_V2_Card_1340x1200_cce7c31c-eb70-4026-b739-639318db3762.webp",
         "drone_image": "shopify://shop_images/hover.webp",
         "t26_image": "shopify://shop_images/pro05_e130330d-578f-4c75-80d4-59f6bf8b1193.jpg",
         "padding_top": 8,
@@ -149,6 +149,7 @@
     },
     "xmas_terms": {
       "type": "xmas-terms",
+      "disabled": true,
       "settings": {
         "padding_top": 28,
         "padding_bottom": 28,
