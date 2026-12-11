@@ -37,6 +37,8 @@
         "event_left_title": "X26/T26 Pro: $1,200 Off + Win Drone",
         "event_left_meta": "Free DIY Blank Helmet · 20% Off Gear",
         "event_center_label": "SALE ENDS JAN 05 PST",
+        "countdown_end": "2027-01-05 23:59",
+        "countdown_ended_label": "CHRISTMAS SALE ENDED",
         "event_mobile_meta": "X26 Pro $1,200 Off + Win Mini Drone · Free DIY Helmet",
         "event_right_kicker": "US Warehouse In-Stock",
         "event_right_title": "3–8 Days Delivered",
@@ -195,6 +197,11 @@
     "xmas_subscribe": {
       "type": "xmas-subscribe",
       "settings": {
+        "eyebrow": "CHRISTMAS GIVEAWAY · 13 HOLIDAY PRIZES",
+        "title": "DON’T MISS THE NEXT RIDE.",
+        "subtitle": "Join through Jan 05 to enter a chance to win the mini drone.",
+        "placeholder": "Enter your email",
+        "success_message": "You’re in! Check your inbox for AOTOS Christmas Insider perks & giveaway updates.",
         "collage_1_image": "shopify://shop_images/aotos-flux-x26-series-ebike-7163013.jpg",
         "collage_2_image": "shopify://shop_images/aotos-flux-x26-series-ebike-5487683.jpg",
         "collage_3_image": "shopify://shop_images/flux26_slide4.jpg",
