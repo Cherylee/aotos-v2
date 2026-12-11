@@ -1,109 +1,147 @@
 {% render 'xmas-section-padding', top: 8, bottom: 48, top_mobile: 16, bottom_mobile: 96 %}
+{%- assign xmas_s = section.settings -%}
 <section id="xmas-deals" class="xmas-sec xmas-flagship xmas-pad xmas-anchor xmas-anchor--deep" tabindex="-1">
   <div class="xmas-shell xmas-flag-stack">
-    <article class="xmas-flag">
-      <div class="xmas-flag__info">
-        <span class="xmas-flag__tag xmas-flag__tag--crimson">HERO FLAGSHIP · SAVE $1,200</span>
-        <h2 class="xmas-flag__title">AOTOS FLUX X26 Pro</h2>
-        <p class="xmas-flag__sub">All-Terrain Flagship · Dual Suspension &amp; 4G GPS</p>
-        <div class="xmas-spec">
-          <div class="xmas-spec__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-3"/></svg>
-            <strong>28 MPH</strong><span>Top Speed*</span>
-          </div>
-          <div class="xmas-spec__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            <strong>2,000W</strong><span>Peak Boost*</span>
-          </div>
-          <div class="xmas-spec__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19l4-14h8l4 14M12 5v14"/></svg>
-            <strong>70 MI</strong><span>Max Range*</span>
-          </div>
-          <div class="xmas-spec__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4"/></svg>
-            <strong>48V 21Ah</strong><span>Battery</span>
-          </div>
-        </div>
-        <div class="xmas-flag__price">
-          <span class="xmas-flag__now">$2,099</span>
-          <s class="xmas-flag__was">$3,299</s>
-        </div>
-        <div class="xmas-chips">
-          <span class="xmas-chip">Extra $200 Off · <strong>X26XMAS200</strong></span>
-          <span class="xmas-chip xmas-chip--pine">Chance to Win Mini Drone</span>
-          <span class="xmas-chip xmas-chip--accent">Free DIY Blank Helmet</span>
-        </div>
-        <p class="xmas-flag__notes">5.5" TFT · 4G GPS &amp; TPMS · Auto-entered into Mini Drone draw</p>
-        <div class="xmas-flag__ctas">
-          <a class="xmas-btn" href="/products/flux-x26-pro">Shop X26 Pro</a>
-          <button type="button" class="xmas-btn xmas-btn--outline" data-xmas-copy="X26XMAS200">X26XMAS200 · <span data-xmas-hint>Copy</span></button>
-        </div>
-      </div>
-      <div class="xmas-flag__media">
-        <span class="xmas-flag__price-tag">Holiday Price <strong>$2,099</strong></span>
-        {% render 'xmas-img', image: section.settings.x26_image, alt: 'Rider on a desert trail with AOTOS FLUX X26 Pro', width: 900, sizes: '(max-width: 768px) 92vw, 590px' %}
-      </div>
-    </article>
+    {%- assign xmas_prefixes = 'x26,t26' | split: ',' -%}
+    {%- for xmas_p in xmas_prefixes -%}
+      {%- liquid
+        assign k_image = xmas_p | append: '_image'
+        assign k_tag = xmas_p | append: '_tag'
+        assign k_title = xmas_p | append: '_title'
+        assign k_sub = xmas_p | append: '_sub'
+        assign k_now = xmas_p | append: '_price_now'
+        assign k_was = xmas_p | append: '_price_was'
+        assign k_chip1 = xmas_p | append: '_chip_1'
+        assign k_code = xmas_p | append: '_code'
+        assign k_chip2 = xmas_p | append: '_chip_2'
+        assign k_chip3 = xmas_p | append: '_chip_3'
+        assign k_notes = xmas_p | append: '_notes'
+        assign k_btn = xmas_p | append: '_button_label'
+        assign k_link = xmas_p | append: '_button_link'
+        assign k_tag_label = xmas_p | append: '_price_tag_label'
+        assign k_tag_price = xmas_p | append: '_price_tag_value'
+        assign f_image = xmas_s[k_image]
+        assign f_tag = xmas_s[k_tag]
+        assign f_title = xmas_s[k_title]
+        assign f_sub = xmas_s[k_sub]
+        assign f_now = xmas_s[k_now]
+        assign f_was = xmas_s[k_was]
+        assign f_chip1 = xmas_s[k_chip1]
+        assign f_code = xmas_s[k_code]
+        assign f_chip2 = xmas_s[k_chip2]
+        assign f_chip3 = xmas_s[k_chip3]
+        assign f_notes = xmas_s[k_notes]
+        assign f_btn = xmas_s[k_btn]
+        assign f_link = xmas_s[k_link]
+        assign f_tag_label = xmas_s[k_tag_label]
+        assign f_tag_price = xmas_s[k_tag_price]
+        if f_link == blank
+          assign f_link = '/products/flux-' | append: xmas_p | append: '-pro'
+        endif
+      -%}
 
-    <article id="xmas-drone-draw" class="xmas-drone xmas-anchor--deep" tabindex="-1">
-      <div class="xmas-drone__media">
-        {% render 'xmas-img', image: section.settings.drone_image, alt: 'Hover Mini Drone holiday prize', width: 300, sizes: '(max-width: 768px) 40vw, 136px' %}
-      </div>
-      <div>
-        <span class="xmas-drone__eyebrow">
-          <svg class="xmas-flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>X26 PRO SERIES BONUS DRAW
-        </span>
-        <h3 class="xmas-drone__title">Buy FLUX X26 Pro Series · Chance to Win a Mini Drone</h3>
-        <p class="xmas-drone__desc">Every FLUX X26 Pro or X26 order placed Dec 11–26 is automatically entered to win a Hover Mini Drone ($499 value).</p>
-      </div>
-      <div class="xmas-drone__cta">
-        <a class="xmas-btn" href="/products/flux-x26-pro">Shop X26 Pro →</a>
-        <span class="xmas-drone__note">Auto-entered at checkout</span>
-      </div>
-    </article>
+      {%- if forloop.index == 2 -%}
+        <article id="xmas-drone-draw" class="xmas-drone xmas-anchor--deep" tabindex="-1">
+          <div class="xmas-drone__media">
+            {% render 'xmas-img', image: xmas_s.drone_image, alt: 'Hover Mini Drone holiday prize', width: 300, sizes: '(max-width: 768px) 40vw, 136px' %}
+          </div>
+          <div>
+            {%- if xmas_s.drone_eyebrow != blank -%}
+              <span class="xmas-drone__eyebrow">
+                <svg class="xmas-flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>{{ xmas_s.drone_eyebrow | escape }}
+              </span>
+            {%- endif -%}
+            {%- if xmas_s.drone_title != blank -%}
+              <h3 class="xmas-drone__title">{{ xmas_s.drone_title | escape }}</h3>
+            {%- endif -%}
+            {%- if xmas_s.drone_desc != blank -%}
+              <p class="xmas-drone__desc">{{ xmas_s.drone_desc | escape }}</p>
+            {%- endif -%}
+          </div>
+          <div class="xmas-drone__cta">
+            {%- if xmas_s.drone_button_label != blank -%}
+              <a class="xmas-btn" href="{{ xmas_s.drone_button_link | default: '/products/flux-x26-pro' }}">{{ xmas_s.drone_button_label | escape }}</a>
+            {%- endif -%}
+            {%- if xmas_s.drone_note != blank -%}
+              <span class="xmas-drone__note">{{ xmas_s.drone_note | escape }}</span>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endif -%}
 
-    <article class="xmas-flag">
-      <div class="xmas-flag__info">
-        <span class="xmas-flag__tag">HOLIDAY DEAL · SAVE $900</span>
-        <h2 class="xmas-flag__title">AOTOS FLUX T26 Pro</h2>
-        <p class="xmas-flag__sub">Cyber Commuter · App Wheelie Assist</p>
-        <div class="xmas-spec">
-          <div class="xmas-spec__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-3"/></svg>
-            <strong>28 MPH</strong><span>Top Speed*</span>
+      <article class="xmas-flag">
+        <div class="xmas-flag__info">
+          {%- if f_tag != blank -%}
+            <span class="xmas-flag__tag{% if forloop.first %} xmas-flag__tag--crimson{% endif %}">{{ f_tag | escape }}</span>
+          {%- endif -%}
+          {%- if f_title != blank -%}
+            <h2 class="xmas-flag__title">{{ f_title | escape }}</h2>
+          {%- endif -%}
+          {%- if f_sub != blank -%}
+            <p class="xmas-flag__sub">{{ f_sub | escape }}</p>
+          {%- endif -%}
+          <div class="xmas-spec">
+            {%- for n in (1..4) -%}
+              {%- liquid
+                assign k_val = xmas_p | append: '_spec_' | append: n | append: '_value'
+                assign k_lbl = xmas_p | append: '_spec_' | append: n | append: '_label'
+                assign f_val = xmas_s[k_val]
+                assign f_lbl = xmas_s[k_lbl]
+              -%}
+              <div class="xmas-spec__item">
+                {%- case n -%}
+                  {%- when 1 -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-3"/></svg>
+                  {%- when 2 -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  {%- when 3 -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19l4-14h8l4 14M12 5v14"/></svg>
+                  {%- when 4 -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4"/></svg>
+                {%- endcase -%}
+                <strong>{{ f_val | escape }}</strong><span>{{ f_lbl | escape }}</span>
+              </div>
+            {%- endfor -%}
           </div>
-          <div class="xmas-spec__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            <strong>2,000W</strong><span>Peak Boost*</span>
+          <div class="xmas-flag__price">
+            <span class="xmas-flag__now">{{ f_now | escape }}</span>
+            {%- if f_was != blank -%}
+              <s class="xmas-flag__was">{{ f_was | escape }}</s>
+            {%- endif -%}
           </div>
-          <div class="xmas-spec__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19l4-14h8l4 14M12 5v14"/></svg>
-            <strong>55 MI</strong><span>Max Range*</span>
-          </div>
-          <div class="xmas-spec__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4"/></svg>
-            <strong>48V 19Ah</strong><span>Battery</span>
+          {%- if f_chip1 != blank or f_chip2 != blank or f_chip3 != blank -%}
+            <div class="xmas-chips">
+              {%- if f_chip1 != blank or f_code != blank -%}
+                <span class="xmas-chip">{{ f_chip1 | escape }}{% if f_chip1 != blank and f_code != blank %} · {% endif %}{% if f_code != blank %}<strong>{{ f_code | escape }}</strong>{% endif %}</span>
+              {%- endif -%}
+              {%- if f_chip2 != blank -%}
+                <span class="xmas-chip xmas-chip--pine">{{ f_chip2 | escape }}</span>
+              {%- endif -%}
+              {%- if f_chip3 != blank -%}
+                <span class="xmas-chip xmas-chip--accent">{{ f_chip3 | escape }}</span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if f_notes != blank -%}
+            <p class="xmas-flag__notes">{{ f_notes | escape }}</p>
+          {%- endif -%}
+          <div class="xmas-flag__ctas">
+            {%- if f_btn != blank -%}
+              <a class="xmas-btn" href="{{ f_link }}">{{ f_btn | escape }}</a>
+            {%- endif -%}
+            {%- if f_code != blank -%}
+              <button type="button" class="xmas-btn xmas-btn--outline" data-xmas-copy="{{ f_code | escape }}">{{ f_code | escape }} · <span data-xmas-hint>Copy</span></button>
+            {%- endif -%}
           </div>
         </div>
-        <div class="xmas-flag__price">
-          <span class="xmas-flag__now">$1,799</span>
-          <s class="xmas-flag__was">$2,699</s>
+        <div class="xmas-flag__media">
+          {%- if f_tag_price != blank -%}
+            <span class="xmas-flag__price-tag">{{ f_tag_label | escape }} <strong>{{ f_tag_price | escape }}</strong></span>
+          {%- endif -%}
+          {% render 'xmas-img', image: f_image, alt: f_title, width: 900, sizes: '(max-width: 768px) 92vw, 590px' %}
         </div>
-        <div class="xmas-chips">
-          <span class="xmas-chip">Extra $100 Off · <strong>XMAS100</strong></span>
-          <span class="xmas-chip xmas-chip--accent">Free DIY Blank Helmet</span>
-        </div>
-        <p class="xmas-flag__notes">100 Nm torque · Blank matte helmet ready for holiday doodles</p>
-        <div class="xmas-flag__ctas">
-          <a class="xmas-btn" href="/products/flux-t26-pro">Shop T26 Pro</a>
-          <button type="button" class="xmas-btn xmas-btn--outline" data-xmas-copy="XMAS100">XMAS100 · <span data-xmas-hint>Copy</span></button>
-        </div>
-      </div>
-      <div class="xmas-flag__media">
-        <span class="xmas-flag__price-tag">Holiday Price <strong>$1,799</strong></span>
-        {% render 'xmas-img', image: section.settings.t26_image, alt: 'Rider performing app-enabled wheelie assist on AOTOS FLUX T26 Pro', width: 900, sizes: '(max-width: 768px) 92vw, 590px' %}
-      </div>
-    </article>
+      </article>
+    {%- endfor -%}
   </div>
 </section>
 
@@ -116,9 +154,66 @@
     "templates": ["page"]
   },
   "settings": [
-    { "type": "image_picker", "id": "x26_image", "label": "FLUX X26 Pro image" },
+    { "type": "header", "content": "X26 Pro card" },
+    { "type": "image_picker", "id": "x26_image", "label": "Image" },
+    { "type": "text", "id": "x26_tag", "label": "Tag", "default": "HERO FLAGSHIP · SAVE $1,200" },
+    { "type": "text", "id": "x26_title", "label": "Title", "default": "AOTOS FLUX X26 Pro" },
+    { "type": "text", "id": "x26_sub", "label": "Subtitle", "default": "All-Terrain Flagship · Dual Suspension & 4G GPS" },
+    { "type": "text", "id": "x26_spec_1_value", "label": "Spec 1 value", "default": "28 MPH" },
+    { "type": "text", "id": "x26_spec_1_label", "label": "Spec 1 label", "default": "Top Speed*" },
+    { "type": "text", "id": "x26_spec_2_value", "label": "Spec 2 value", "default": "2,000W" },
+    { "type": "text", "id": "x26_spec_2_label", "label": "Spec 2 label", "default": "Peak Boost*" },
+    { "type": "text", "id": "x26_spec_3_value", "label": "Spec 3 value", "default": "70 MI" },
+    { "type": "text", "id": "x26_spec_3_label", "label": "Spec 3 label", "default": "Max Range*" },
+    { "type": "text", "id": "x26_spec_4_value", "label": "Spec 4 value", "default": "48V 21Ah" },
+    { "type": "text", "id": "x26_spec_4_label", "label": "Spec 4 label", "default": "Battery" },
+    { "type": "text", "id": "x26_price_now", "label": "Price", "default": "$2,099" },
+    { "type": "text", "id": "x26_price_was", "label": "Original price", "info": "Leave empty to hide the struck-through price.", "default": "$3,299" },
+    { "type": "text", "id": "x26_chip_1", "label": "Coupon chip text", "info": "Shown before the coupon code.", "default": "Extra $200 Off" },
+    { "type": "text", "id": "x26_code", "label": "Coupon code", "info": "Used in the chip and the copy button. Leave empty to hide the copy button.", "default": "X26XMAS200" },
+    { "type": "text", "id": "x26_chip_2", "label": "Chip 2 (green)", "default": "Chance to Win Mini Drone" },
+    { "type": "text", "id": "x26_chip_3", "label": "Chip 3 (orange)", "default": "Free DIY Blank Helmet" },
+    { "type": "text", "id": "x26_notes", "label": "Notes", "default": "5.5\" TFT · 4G GPS & TPMS · Auto-entered into Mini Drone draw" },
+    { "type": "text", "id": "x26_button_label", "label": "Button label", "default": "Shop X26 Pro" },
+    { "type": "url", "id": "x26_button_link", "label": "Button link" },
+    { "type": "text", "id": "x26_price_tag_label", "label": "Image price tag label", "default": "Holiday Price" },
+    { "type": "text", "id": "x26_price_tag_value", "label": "Image price tag price", "info": "Leave empty to hide the tag on the image.", "default": "$2,099" },
+
+    { "type": "header", "content": "Mini drone strip" },
     { "type": "image_picker", "id": "drone_image", "label": "Mini drone image" },
-    { "type": "image_picker", "id": "t26_image", "label": "FLUX T26 Pro image" },
+    { "type": "text", "id": "drone_eyebrow", "label": "Eyebrow", "default": "X26 PRO SERIES BONUS DRAW" },
+    { "type": "text", "id": "drone_title", "label": "Title", "default": "Buy FLUX X26 Pro Series · Chance to Win a Mini Drone" },
+    { "type": "textarea", "id": "drone_desc", "label": "Description", "default": "Every FLUX X26 Pro or X26 order placed Dec 11–26 is automatically entered to win a Hover Mini Drone ($499 value)." },
+    { "type": "text", "id": "drone_button_label", "label": "Button label", "default": "Shop X26 Pro →" },
+    { "type": "url", "id": "drone_button_link", "label": "Button link" },
+    { "type": "text", "id": "drone_note", "label": "Note under button", "default": "Auto-entered at checkout" },
+
+    { "type": "header", "content": "T26 Pro card" },
+    { "type": "image_picker", "id": "t26_image", "label": "Image" },
+    { "type": "text", "id": "t26_tag", "label": "Tag", "default": "HOLIDAY DEAL · SAVE $900" },
+    { "type": "text", "id": "t26_title", "label": "Title", "default": "AOTOS FLUX T26 Pro" },
+    { "type": "text", "id": "t26_sub", "label": "Subtitle", "default": "Cyber Commuter · App Wheelie Assist" },
+    { "type": "text", "id": "t26_spec_1_value", "label": "Spec 1 value", "default": "28 MPH" },
+    { "type": "text", "id": "t26_spec_1_label", "label": "Spec 1 label", "default": "Top Speed*" },
+    { "type": "text", "id": "t26_spec_2_value", "label": "Spec 2 value", "default": "2,000W" },
+    { "type": "text", "id": "t26_spec_2_label", "label": "Spec 2 label", "default": "Peak Boost*" },
+    { "type": "text", "id": "t26_spec_3_value", "label": "Spec 3 value", "default": "55 MI" },
+    { "type": "text", "id": "t26_spec_3_label", "label": "Spec 3 label", "default": "Max Range*" },
+    { "type": "text", "id": "t26_spec_4_value", "label": "Spec 4 value", "default": "48V 19Ah" },
+    { "type": "text", "id": "t26_spec_4_label", "label": "Spec 4 label", "default": "Battery" },
+    { "type": "text", "id": "t26_price_now", "label": "Price", "default": "$1,799" },
+    { "type": "text", "id": "t26_price_was", "label": "Original price", "info": "Leave empty to hide the struck-through price.", "default": "$2,699" },
+    { "type": "text", "id": "t26_chip_1", "label": "Coupon chip text", "info": "Shown before the coupon code.", "default": "Extra $100 Off" },
+    { "type": "text", "id": "t26_code", "label": "Coupon code", "info": "Used in the chip and the copy button. Leave empty to hide the copy button.", "default": "XMAS100" },
+    { "type": "text", "id": "t26_chip_2", "label": "Chip 2 (green)" },
+    { "type": "text", "id": "t26_chip_3", "label": "Chip 3 (orange)", "default": "Free DIY Blank Helmet" },
+    { "type": "text", "id": "t26_notes", "label": "Notes", "default": "100 Nm torque · Blank matte helmet ready for holiday doodles" },
+    { "type": "text", "id": "t26_button_label", "label": "Button label", "default": "Shop T26 Pro" },
+    { "type": "url", "id": "t26_button_link", "label": "Button link" },
+    { "type": "text", "id": "t26_price_tag_label", "label": "Image price tag label", "default": "Holiday Price" },
+    { "type": "text", "id": "t26_price_tag_value", "label": "Image price tag price", "info": "Leave empty to hide the tag on the image.", "default": "$1,799" },
+
+    { "type": "header", "content": "Spacing" },
     { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 8 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 48 },
     { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 16 },
