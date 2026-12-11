@@ -14,9 +14,8 @@
       "blocks": {
         "slide_eGyjY8": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/AOTOS_Xmas_Family_T26Pro_HoverDrone_PC_2060x773_322c02ab-8e6c-4989-a2fc-9f3165ccc63f.webp",
+            "image": "shopify://shop_images/AOTOS_Xmas_Family_T26Pro_HoverDrone_Bow_PC_2060x773_372b47fe-cd4d-4df2-8058-7f02229f7b60.webp",
             "image_mobile": "shopify://shop_images/AOTOS_Xmas_Family_T26Pro_HoverDrone_Bow_Mobile_750x1000_2d94c4c9-1c5b-4d07-8a63-70b5e5466f5c.webp",
             "image_alt": "",
             "badge": "shopify://shop_images/oui.webp",
@@ -553,6 +552,7 @@
         "height_mobile": "1000",
         "content_mobile": "center",
         "overlay_opacity": 45,
+        "text_scrim": 0,
         "image_position": "center center",
         "image_alt": "",
         "padding_top": 80,
