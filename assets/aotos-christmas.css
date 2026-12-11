@@ -9,7 +9,7 @@ body.template-christmas {
 
 @media screen and (max-width: 768px) {
   body.template-christmas {
-    --u: calc(var(--rem) * 2);
+    --u: calc(var(--rem) * 1.75);
   }
 }
 
@@ -1830,7 +1830,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .xmas-tile__eyebrow {
-    font-size: calc(10 * var(--u));
+    font-size: calc(10.8 * var(--u));
   }
 
   .xmas-tile__big {
@@ -1857,7 +1857,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   .xmas-flag__media {
     order: -1;
     min-height: 0;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
   }
 
   .xmas-flag__info {
@@ -1893,7 +1893,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .xmas-spec__item span {
-    font-size: calc(9.6 * var(--u));
+    font-size: calc(10.6 * var(--u));
   }
 
   .xmas-flag__ctas {
@@ -1937,7 +1937,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 
   .xmas-diff-cards {
     display: grid;
-    grid-auto-columns: 78%;
+    grid-auto-columns: 74%;
     grid-auto-flow: column;
     gap: calc(14 * var(--u));
     padding-bottom: calc(4 * var(--u));
@@ -1964,11 +1964,11 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 
   .xmas-vcard p {
-    font-size: calc(11.2 * var(--u));
+    font-size: calc(12 * var(--u));
   }
 
   .xmas-yt-track {
-    grid-auto-columns: 84%;
+    grid-auto-columns: 78%;
     gap: calc(14 * var(--u));
   }
 
