@@ -32,6 +32,8 @@
   var nav = document.querySelector('[data-xmas-quick]');
   if (nav) {
     var host = nav.closest('.shopify-section') || nav;
+    var wrap = nav.closest('.xmas-quick-wrap') || nav;
+    var hero = document.querySelector('.xmas-hero');
     var items = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'))
       .map(function (link) { return { link: link, target: document.querySelector(link.getAttribute('href')) }; })
       .filter(function (item) { return item.target; });
@@ -53,7 +55,8 @@
     };
     var update = function () {
       ticking = false;
-      var line = host.getBoundingClientRect().bottom + window.innerHeight * 0.25;
+      wrap.classList.toggle('is-visible', !hero || hero.getBoundingClientRect().bottom <= 0);
+      var line = host.getBoundingClientRect().top + wrap.offsetHeight + window.innerHeight * 0.25;
       var current = items[0];
       items.forEach(function (item) {
         if (item.target.getBoundingClientRect().top <= line) current = item;
@@ -65,6 +68,7 @@
       ticking = true;
       window.requestAnimationFrame(update);
     }, { passive: true });
+    update();
   }
 
   var end = Date.parse('2026-12-26T23:59:59-08:00');

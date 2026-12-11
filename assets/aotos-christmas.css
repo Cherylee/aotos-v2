@@ -277,11 +277,40 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   top: var(--header-height, 0px);
 }
 
+/* 导航默认隐藏且不占位；banner 完全移出屏幕后由 JS 加 .is-visible 显示 */
+.xmas-nav-host {
+  height: 0;
+}
+
 .xmas-quick-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
   padding-block: calc(11 * var(--u));
   border-bottom: 1px solid #ececec;
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.xmas-quick-wrap.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-quick-wrap,
+  .xmas-quick-wrap.is-visible {
+    transition: none;
+  }
 }
 
 .xmas-quick {
