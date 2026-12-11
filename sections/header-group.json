@@ -367,23 +367,10 @@
             "item_4_more_url": "/collections/accessories"
           }
         },
-        "nav-sale": {
-          "type": "nav_link",
-          "disabled": true,
-          "settings": {
-            "title": "Sale",
-            "link": "/pages/christmas",
-            "show_xmas_icon": false,
-            "badge_text": "",
-            "badge_bg_color": "#ff6501",
-            "badge_text_color": "#ffffff"
-          }
-        },
         "nav_link_3dLW4H": {
           "type": "nav_link",
-          "disabled": true,
           "settings": {
-            "title": "Sales",
+            "title": "Sale",
             "link": "shopify://pages/christmas-sale",
             "show_xmas_icon": true,
             "badge_text": "",
@@ -441,7 +428,6 @@
       "block_order": [
         "nav-home",
         "nav-products",
-        "nav-sale",
         "nav_link_3dLW4H",
         "nav-flux",
         "nav-dealer",
