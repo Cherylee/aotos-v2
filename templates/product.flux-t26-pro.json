@@ -52,7 +52,7 @@
           "type": "product_discount_code",
           "name": "Discount code",
           "settings": {
-            "code": "T26PRO100",
+            "code": "T26PROXMAX100",
             "default_checked": true,
             "checkbox_color": "#ff6501"
           }
