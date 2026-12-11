@@ -203,7 +203,8 @@
           "type": "nav_link",
           "settings": {
             "title": "Home",
-            "link": "/",
+            "link": "",
+            "show_xmas_icon": false,
             "badge_text": "",
             "badge_bg_color": "#ff6501",
             "badge_text_color": "#ffffff"
@@ -372,8 +373,20 @@
           "settings": {
             "title": "Sale",
             "link": "/pages/christmas",
+            "show_xmas_icon": false,
             "badge_text": "",
+            "badge_bg_color": "#ff6501",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        "nav_link_3dLW4H": {
+          "type": "nav_link",
+          "disabled": true,
+          "settings": {
+            "title": "Sales",
+            "link": "shopify://pages/christmas-sale",
             "show_xmas_icon": true,
+            "badge_text": "",
             "badge_bg_color": "#ff6501",
             "badge_text_color": "#ffffff"
           }
@@ -384,6 +397,7 @@
           "settings": {
             "title": "BFCW DEAL",
             "link": "shopify://pages/deal",
+            "show_xmas_icon": false,
             "badge_text": "Deal",
             "badge_bg_color": "#ff0101",
             "badge_text_color": "#ffffff"
@@ -394,6 +408,7 @@
           "settings": {
             "title": "Dealer Locator",
             "link": "shopify://pages/find-a-dealer",
+            "show_xmas_icon": false,
             "badge_text": "",
             "badge_bg_color": "#ff6501",
             "badge_text_color": "#ffffff"
@@ -427,6 +442,7 @@
         "nav-home",
         "nav-products",
         "nav-sale",
+        "nav_link_3dLW4H",
         "nav-flux",
         "nav-dealer",
         "nav-about"

@@ -51,9 +51,8 @@
         "product_discount_code_PXAcQb": {
           "type": "product_discount_code",
           "name": "Discount code",
-          "disabled": true,
           "settings": {
-            "code": "X26BF200",
+            "code": "X26XMAS200",
             "default_checked": false,
             "checkbox_color": "#ff6501"
           }
