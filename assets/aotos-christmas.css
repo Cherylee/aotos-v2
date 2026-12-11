@@ -554,12 +554,20 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 }
 
 /* 素材四周留白不一，按位置放大补齐视觉大小 */
+.xmas-tile:nth-child(1) .xmas-tile__media img {
+  transform: scale(0.945);
+}
+
 .xmas-tile:nth-child(2) .xmas-tile__media img {
-  transform: scale(1.3);
+  transform: scale(1.06);
+}
+
+.xmas-tile:nth-child(3) .xmas-tile__media img {
+  transform: scale(0.984);
 }
 
 .xmas-tile:nth-child(4) .xmas-tile__media img {
-  transform: scale(1.7);
+  transform: scale(1.169);
 }
 
 .xmas-tile__media img {
