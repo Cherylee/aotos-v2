@@ -1,0 +1,65 @@
+{% render 'xmas-section-padding', top: 68, bottom: 76, top_mobile: 96, bottom_mobile: 104 %}
+<section class="xmas-sec xmas-std xmas-pad" aria-label="Standard across every FLUX">
+  <div class="xmas-shell">
+    <div class="xmas-head">
+      <h2 class="xmas-title">Standard Across Every FLUX</h2>
+      <p class="xmas-sub">Core mechanical engineering shared across both the T26 and X26 series.</p>
+    </div>
+    <div class="xmas-std-grid">
+      <article class="xmas-vcard">
+        <div class="xmas-vcard__media">
+          {% render 'xmas-img', image: section.settings.std_1_image, alt: 'High-torque hub drive', width: 500, sizes: '(max-width: 768px) 44vw, 270px' %}
+        </div>
+        <h4>High-Torque Hub Drive</h4>
+        <p>10-second BOOST power delivery for steep climbs and rapid starts.</p>
+      </article>
+      <article class="xmas-vcard">
+        <div class="xmas-vcard__media">
+          {% render 'xmas-img', image: section.settings.std_2_image, alt: 'Front fork and fat tires', width: 500, sizes: '(max-width: 768px) 44vw, 270px' %}
+        </div>
+        <h4>Front Fork &amp; Fat Tires</h4>
+        <p>Front hydraulic suspension fork paired with 20"×4.0" all-terrain fat tires.</p>
+      </article>
+      <article class="xmas-vcard">
+        <div class="xmas-vcard__media">
+          {% render 'xmas-img', image: section.settings.std_3_image, alt: 'Hydraulic disc brakes', width: 500, sizes: '(max-width: 768px) 44vw, 270px' %}
+        </div>
+        <h4>Hydraulic Disc Brakes</h4>
+        <p>Front and rear hydraulic braking engineered for wet and dry stops.</p>
+      </article>
+      <article class="xmas-vcard">
+        <div class="xmas-vcard__media">
+          {% render 'xmas-img', image: section.settings.std_4_image, alt: 'Integrated LED and smart app', width: 500, sizes: '(max-width: 768px) 44vw, 270px' %}
+        </div>
+        <h4>Integrated LED &amp; Smart App</h4>
+        <p>AOTOS Mobility App control with OTA updates and UL safety certification.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Christmas standards",
+  "tag": "div",
+  "class": "xmas-standards-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "image_picker", "id": "std_1_image", "label": "Hub drive image" },
+    { "type": "image_picker", "id": "std_2_image", "label": "Fork and tires image" },
+    { "type": "image_picker", "id": "std_3_image", "label": "Disc brakes image" },
+    { "type": "image_picker", "id": "std_4_image", "label": "LED and app image" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 68 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 76 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 96 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 104 }
+  ],
+  "presets": [
+    {
+      "name": "Christmas standards"
+    }
+  ]
+}
+{% endschema %}

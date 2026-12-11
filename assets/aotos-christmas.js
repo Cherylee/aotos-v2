@@ -1,0 +1,198 @@
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var toast = document.querySelector('[data-xmas-toast]');
+  var toastTimer = null;
+  var showToast = function (message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.classList.remove('is-visible'); }, 2200);
+  };
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-xmas-copy]');
+    if (!button) return;
+    var code = button.getAttribute('data-xmas-copy');
+    var hint = button.querySelector('[data-xmas-hint]');
+    var previous = hint ? hint.textContent : '';
+    var done = function () {
+      if (hint) hint.textContent = '✓ Copied';
+      showToast('Code ' + code + ' copied!');
+      window.setTimeout(function () { if (hint) hint.textContent = previous; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, done);
+    } else {
+      done();
+    }
+  });
+
+  var nav = document.querySelector('[data-xmas-quick]');
+  if (nav) {
+    var host = nav.closest('.shopify-section') || nav;
+    var items = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'))
+      .map(function (link) { return { link: link, target: document.querySelector(link.getAttribute('href')) }; })
+      .filter(function (item) { return item.target; });
+    var active = items.length ? items[0].link : null;
+    var ticking = false;
+    var setActive = function (link) {
+      if (!link || link === active) return;
+      if (active) {
+        active.classList.remove('is-current');
+        active.removeAttribute('aria-current');
+      }
+      active = link;
+      link.classList.add('is-current');
+      link.setAttribute('aria-current', 'true');
+      if (nav.scrollWidth > nav.clientWidth) {
+        var left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+        nav.scrollTo({ left: Math.max(0, left), behavior: reduced ? 'auto' : 'smooth' });
+      }
+    };
+    var update = function () {
+      ticking = false;
+      var line = host.getBoundingClientRect().bottom + window.innerHeight * 0.25;
+      var current = items[0];
+      items.forEach(function (item) {
+        if (item.target.getBoundingClientRect().top <= line) current = item;
+      });
+      if (current) setActive(current.link);
+    };
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }, { passive: true });
+  }
+
+  var end = Date.parse('2026-12-26T23:59:59-08:00');
+  var days = document.getElementById('xmasDays');
+  var hours = document.getElementById('xmasHours');
+  var mins = document.getElementById('xmasMins');
+  var secs = document.getElementById('xmasSecs');
+  var label = document.getElementById('xmasCountdownLabel');
+  if (days && hours && mins && secs) {
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var timer = null;
+    var tick = function () {
+      var left = end - Date.now();
+      if (left <= 0) {
+        days.textContent = '00';
+        hours.textContent = '00';
+        mins.textContent = '00';
+        secs.textContent = '00';
+        if (label) label.textContent = 'CHRISTMAS SALE ENDED';
+        window.clearInterval(timer);
+        return;
+      }
+      var total = Math.floor(left / 1000);
+      days.textContent = pad(Math.floor(total / 86400));
+      hours.textContent = pad(Math.floor((total % 86400) / 3600));
+      mins.textContent = pad(Math.floor((total % 3600) / 60));
+      secs.textContent = pad(total % 60);
+    };
+    tick();
+    timer = window.setInterval(tick, 1000);
+  }
+
+  var track = document.querySelector('[data-xmas-reviews]');
+  if (track) {
+    var step = function (dir) {
+      var card = track.querySelector('.xmas-yt');
+      var width = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 360;
+      track.scrollBy({ left: dir * width, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    var prev = document.querySelector('[data-xmas-reviews-prev]');
+    var next = document.querySelector('[data-xmas-reviews-next]');
+    if (prev) prev.addEventListener('click', function () { step(-1); });
+    if (next) next.addEventListener('click', function () { step(1); });
+  }
+
+  var dialog = document.querySelector('[data-xmas-dialog]');
+  var frame = dialog ? dialog.querySelector('iframe') : null;
+  if (dialog && frame) {
+    document.addEventListener('click', function (event) {
+      var thumb = event.target.closest('[data-xmas-yt]');
+      if (!thumb) return;
+      var id = thumb.getAttribute('data-xmas-yt');
+      var heading = dialog.querySelector('[data-xmas-dialog-title]');
+      var external = dialog.querySelector('[data-xmas-dialog-link]');
+      if (heading) heading.textContent = thumb.getAttribute('data-xmas-title') || 'Rider Review';
+      if (external) external.href = 'https://www.youtube.com/watch?v=' + id;
+      frame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+    });
+    var closeDialog = function () {
+      frame.src = '';
+      if (dialog.open) dialog.close();
+    };
+    var closeButton = dialog.querySelector('[data-xmas-dialog-close]');
+    if (closeButton) closeButton.addEventListener('click', closeDialog);
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) closeDialog();
+    });
+    dialog.addEventListener('close', function () { frame.src = ''; });
+  }
+
+  var form = document.getElementById('xmasSubscribeForm');
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var input = form.querySelector('input[type="email"]');
+      var message = document.querySelector('[data-xmas-sub-msg]');
+      var button = form.querySelector('button[type="submit"]');
+      var email = input ? input.value.trim() : '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (message) message.textContent = 'Please enter a valid email address.';
+        if (input) input.focus();
+        return;
+      }
+      var companyId = form.getAttribute('data-klaviyo-company');
+      var listId = form.getAttribute('data-klaviyo-list');
+      if (button) button.disabled = true;
+      if (message) message.textContent = 'Subscribing to AOTOS Xmas list...';
+      fetch('https://a.klaviyo.com/client/subscriptions?company_id=' + encodeURIComponent(companyId), {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/vnd.api+json',
+          revision: '2024-10-15'
+        },
+        body: JSON.stringify({
+          data: {
+            type: 'subscription',
+            attributes: {
+              custom_source: 'AOTOS Christmas 2026 Sale Insider',
+              profile: {
+                data: {
+                  type: 'profile',
+                  attributes: {
+                    email: email,
+                    properties: {
+                      xmas_campaign: 'AOTOS Christmas 2026',
+                      xmas_entered_at: new Date().toISOString()
+                    }
+                  }
+                }
+              }
+            },
+            relationships: { list: { data: { type: 'list', id: listId } } }
+          }
+        })
+      }).then(function (res) {
+        if (res.ok || res.status === 202) {
+          if (message) message.textContent = 'You’re in! Check your inbox for AOTOS Christmas Insider perks & giveaway updates.';
+          if (input) input.value = '';
+          showToast('Subscribed to AOTOS Xmas list!');
+        } else if (message) {
+          message.textContent = 'Subscription error (' + res.status + '). Please try again.';
+        }
+      }).catch(function () {
+        if (message) message.textContent = 'Network error connecting to Klaviyo. Please try again.';
+      }).finally(function () {
+        if (button) button.disabled = false;
+      });
+    });
+  }
+})();

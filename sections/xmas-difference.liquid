@@ -1,0 +1,98 @@
+{% render 'xmas-section-padding', top: 76, bottom: 76, top_mobile: 96, bottom_mobile: 104 %}
+<section id="xmas-highlights" class="xmas-sec xmas-diff xmas-pad xmas-anchor" tabindex="-1">
+  <div class="xmas-shell">
+    <div class="xmas-head">
+      <h2 class="xmas-title">See the Difference</h2>
+      <p class="xmas-sub">Real cockpit displays and riding capabilities across the FLUX lineup.</p>
+    </div>
+    <div class="xmas-diff-rows">
+      <div class="xmas-diff-row">
+        <div class="xmas-diff-label">
+          <h3>Cockpit &amp; Unlock</h3>
+          <p>Compare T26’s 1.9" NFC dash with X26’s 5.5" navigation screen.</p>
+        </div>
+        <div class="xmas-diff-cards">
+          <article class="xmas-vcard">
+            <div class="xmas-vcard__media">
+              {% render 'xmas-img', image: section.settings.diff_1_image, alt: '1.9-inch TFT with NFC tap unlock', width: 560, sizes: '(max-width: 768px) 72vw, 300px' %}
+            </div>
+            <h4>1.9" TFT + NFC Tap Unlock</h4>
+            <p>Card tap, phone proximity, or passcode unlock.</p>
+          </article>
+          <article class="xmas-vcard">
+            <div class="xmas-vcard__media">
+              {% render 'xmas-img', image: section.settings.diff_2_image, alt: '1.9-inch auto-bright TFT and smart app', width: 560, sizes: '(max-width: 768px) 72vw, 300px' %}
+            </div>
+            <h4>1.9" Auto-Bright TFT + Smart App</h4>
+            <p>Navigation mirroring, NFC unlock, ambient light &amp; USB-C.</p>
+          </article>
+          <article class="xmas-vcard">
+            <div class="xmas-vcard__media">
+              {% render 'xmas-img', image: section.settings.diff_3_image, alt: '5.5-inch TFT with 4G GPS and TPMS', width: 560, sizes: '(max-width: 768px) 72vw, 300px' %}
+            </div>
+            <h4>5.5" TFT + 4G GPS + TPMS</h4>
+            <p>Live tire pressure, navigation &amp; 4G anti-theft tracking.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="xmas-diff-row">
+        <div class="xmas-diff-label">
+          <h3>Riding Focus</h3>
+          <p>Where each model shines on city streets, hills, and trails.</p>
+        </div>
+        <div class="xmas-diff-cards">
+          <article class="xmas-vcard">
+            <div class="xmas-vcard__media">
+              {% render 'xmas-img', image: section.settings.diff_4_image, alt: 'Agile city commuting on FLUX T26', width: 560, sizes: '(max-width: 768px) 72vw, 300px' %}
+            </div>
+            <h4>Agile City Commuting</h4>
+            <p>Lightweight 84 lb frame with 750W peak boost for daily streets.</p>
+          </article>
+          <article class="xmas-vcard">
+            <div class="xmas-vcard__media">
+              {% render 'xmas-img', image: section.settings.diff_5_image, alt: 'App-enabled wheelie assist on FLUX T26 Pro', width: 560, sizes: '(max-width: 768px) 72vw, 300px' %}
+            </div>
+            <h4>App-Enabled Wheelie Assist</h4>
+            <p>2,000W peak surge, 100 Nm torque &amp; controlled wheelie assist.</p>
+          </article>
+          <article class="xmas-vcard">
+            <div class="xmas-vcard__media">
+              {% render 'xmas-img', image: section.settings.diff_6_image, alt: 'Flagship 70-mile off-road on FLUX X26 Pro', width: 560, sizes: '(max-width: 768px) 72vw, 300px' %}
+            </div>
+            <h4>Flagship 70-Mile Off-Road</h4>
+            <p>Dual hydraulic suspension &amp; 48V 21Ah long-range capability.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Christmas difference",
+  "tag": "div",
+  "class": "xmas-difference-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "image_picker", "id": "diff_1_image", "label": "1.9 inch TFT image" },
+    { "type": "image_picker", "id": "diff_2_image", "label": "Auto-bright TFT image" },
+    { "type": "image_picker", "id": "diff_3_image", "label": "5.5 inch TFT image" },
+    { "type": "image_picker", "id": "diff_4_image", "label": "City commuting image" },
+    { "type": "image_picker", "id": "diff_5_image", "label": "Wheelie assist image" },
+    { "type": "image_picker", "id": "diff_6_image", "label": "Off-road image" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 76 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 76 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 96 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 104 }
+  ],
+  "presets": [
+    {
+      "name": "Christmas difference"
+    }
+  ]
+}
+{% endschema %}

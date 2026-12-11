@@ -1,0 +1,100 @@
+{% render 'xmas-section-padding', top: 8, bottom: 72, top_mobile: 16, bottom_mobile: 144 %}
+<section class="xmas-sec xmas-lineup xmas-pad" aria-label="Full holiday lineup and accessories">
+  <div class="xmas-shell">
+    <div class="xmas-lineup-grid">
+      <article class="xmas-line">
+        <div class="xmas-line__media">
+          <span class="xmas-line__badge xmas-line__badge--crimson">SAVE $800</span>
+          {% render 'xmas-img', image: section.settings.t26_image, alt: 'AOTOS FLUX T26', width: 600, sizes: '(max-width: 768px) 82vw, 330px' %}
+        </div>
+        <div class="xmas-line__body">
+          <h3 class="xmas-line__title">AOTOS FLUX T26</h3>
+          <p class="xmas-line__desc">84 lb city bike + Free DIY Blank Helmet &amp; T26 Bag.</p>
+          <div class="xmas-line__price"><strong>$1,399</strong><s>$2,199</s></div>
+          <p class="xmas-line__finance"><strong>Affirm</strong> available · US stock</p>
+          <div class="xmas-mini-specs">
+            <div><strong>750W</strong><span>Boost</span></div>
+            <div><strong>14.5Ah</strong><span>48V Batt</span></div>
+            <div><strong>25 mph</strong><span>Speed</span></div>
+            <div><strong>40 mi</strong><span>Range</span></div>
+          </div>
+          <div class="xmas-line__actions">
+            <a class="xmas-icon-btn" href="/products/flux-t26" aria-label="Shop FLUX T26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
+            <a class="xmas-line__more" href="/products/flux-t26">View FLUX T26</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="xmas-line">
+        <div class="xmas-line__media">
+          <span class="xmas-line__badge">SAVE $900</span>
+          {% render 'xmas-img', image: section.settings.x26_image, alt: 'AOTOS FLUX X26', width: 600, sizes: '(max-width: 768px) 82vw, 330px' %}
+        </div>
+        <div class="xmas-line__body">
+          <h3 class="xmas-line__title">AOTOS FLUX X26</h3>
+          <p class="xmas-line__desc">Dual suspension + Free DIY Helmet · Mini Drone draw entry.</p>
+          <div class="xmas-line__price"><strong>$1,499</strong><s>$2,399</s></div>
+          <p class="xmas-line__finance">Code <strong>X26XMAS200</strong> · <strong>Affirm</strong> available</p>
+          <div class="xmas-mini-specs">
+            <div><strong>1,200W</strong><span>Boost</span></div>
+            <div><strong>18Ah</strong><span>48V Batt</span></div>
+            <div><strong>28 mph</strong><span>Speed</span></div>
+            <div><strong>50 mi</strong><span>Range</span></div>
+          </div>
+          <div class="xmas-line__actions">
+            <button type="button" class="xmas-icon-btn" data-xmas-copy="X26XMAS200" aria-label="Copy code X26XMAS200"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            <a class="xmas-line__more" href="/products/flux-x26">View FLUX X26</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="xmas-line">
+        <div class="xmas-line__media">
+          <span class="xmas-line__badge">20% OFF GEAR</span>
+          {% render 'xmas-img', image: section.settings.gear_image, alt: 'AOTOS official riding accessories', width: 600, sizes: '(max-width: 768px) 82vw, 330px' %}
+        </div>
+        <div class="xmas-line__body">
+          <h3 class="xmas-line__title">Riding Accessories</h3>
+          <p class="xmas-line__desc">Helmets, 48V batteries, folding locks &amp; LED turn signals.</p>
+          <div class="xmas-line__price"><strong>20% OFF</strong><span>Sitewide</span></div>
+          <p class="xmas-line__finance">Code <strong>XMASACCESS20</strong> at checkout</p>
+          <div class="xmas-mini-specs">
+            <div><strong>$63.20</strong><span>Helmet</span></div>
+            <div><strong>48V</strong><span>Battery</span></div>
+            <div><strong>LED</strong><span>Signals</span></div>
+            <div><strong>Lock</strong><span>Security</span></div>
+          </div>
+          <div class="xmas-line__actions">
+            <button type="button" class="xmas-icon-btn" data-xmas-copy="XMASACCESS20" aria-label="Copy code XMASACCESS20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            <a class="xmas-line__more" href="/collections/accessories">Shop All Gear</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Christmas lineup",
+  "tag": "div",
+  "class": "xmas-lineup-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "image_picker", "id": "t26_image", "label": "FLUX T26 image" },
+    { "type": "image_picker", "id": "x26_image", "label": "FLUX X26 image" },
+    { "type": "image_picker", "id": "gear_image", "label": "Accessories image" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 8 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 72 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 16 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 144 }
+  ],
+  "presets": [
+    {
+      "name": "Christmas lineup"
+    }
+  ]
+}
+{% endschema %}

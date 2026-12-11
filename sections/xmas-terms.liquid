@@ -1,0 +1,29 @@
+{% render 'xmas-section-padding', top: 28, bottom: 28, top_mobile: 56, bottom_mobile: 56 %}
+<section class="xmas-sec xmas-terms xmas-pad" aria-label="Holiday terms">
+  <div class="xmas-shell">
+    <p><strong>Holiday Terms:</strong> Valid Dec 11 (15:00 PST) – Dec 26, 2026 (11:59 PM PST) on aotos.com. Savings up to $1,200 off compare-at MSRP (FLUX X26 Pro: $3,299 → $2,099 with code X26XMAS200). Every FLUX X26 / X26 Pro order placed Dec 11–26 is automatically entered for a chance to win a Hover Mini Drone ($499 value); winners notified by email after Dec 26. Every FLUX e-bike includes one complimentary blank matte DIY helmet (unprinted shell for custom holiday doodles); FLUX T26 also includes a complimentary T26 Frame Bag. Codes cannot be combined. *Speed &amp; range vary by mode, load, and terrain.</p>
+  </div>
+  <div class="xmas-toast" data-xmas-toast role="status" aria-live="polite"></div>
+</section>
+
+{% schema %}
+{
+  "name": "Christmas terms",
+  "tag": "div",
+  "class": "xmas-terms-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 28 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 28 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 56 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 56 }
+  ],
+  "presets": [
+    {
+      "name": "Christmas terms"
+    }
+  ]
+}
+{% endschema %}
