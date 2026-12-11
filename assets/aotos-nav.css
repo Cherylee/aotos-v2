@@ -104,6 +104,21 @@
   align-items: center;
 }
 
+.aotos-nav__xmas {
+  display: inline-block;
+  flex: none;
+  width: 4.2em;
+  height: 2.1em;
+  margin-right: -0.15em;
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .aotos-nav__link:hover .aotos-nav__xmas {
+    transform: translateY(-2px);
+  }
+}
+
 .aotos-nav__badge {
   position: absolute;
   left: 100%;

@@ -45,7 +45,12 @@
               aria-current="page"
             {% endif %}
           >
-            <span class="aotos-nav__label">{{ block.settings.title | escape }}{{ badge_markup }}</span>
+            <span class="aotos-nav__label">
+              {%- if block.settings.show_xmas_icon -%}
+                {%- render 'aotos-nav-xmas-icon' -%}
+              {%- endif -%}
+              {{ block.settings.title | escape }}{{ badge_markup }}
+            </span>
           </a>
         </li>
       {%- elsif block.type == 'nav_dropdown' or block.type == 'nav_mega' -%}
