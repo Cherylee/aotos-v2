@@ -43,6 +43,7 @@
         "event_right_kicker": "US Warehouse In-Stock",
         "event_right_title": "3–8 Days Delivered",
         "event_right_meta": "UL 2849 · 2-Yr Warranty · Affirm",
+        "show_pills": false,
         "perk_1_image": "shopify://shop_images/pro_eb03.png",
         "perk_1_eyebrow": "FLUX X26 Pro",
         "perk_1_title": "Save $1,200",
@@ -101,7 +102,7 @@
         "drone_desc": "Every FLUX X26 Pro or X26 order placed Dec 11–Jan 05 is automatically entered to win a Mini Drone ($499 value).",
         "drone_button_label": "Shop Bikes →",
         "drone_button_link": "shopify://collections/smart-electric-bicycle",
-        "drone_note": "Auto-entered at checkout",
+        "drone_note": "",
         "t26_image": "shopify://shop_images/pro05_e130330d-578f-4c75-80d4-59f6bf8b1193.jpg",
         "t26_tag": "HOLIDAY DEAL · SAVE $900",
         "t26_title": "AOTOS FLUX T26 Pro",
@@ -154,6 +155,7 @@
     },
     "xmas_difference": {
       "type": "xmas-difference",
+      "disabled": true,
       "settings": {
         "diff_1_image": "shopify://shop_images/aotos-flux-x26-series-ebike-7999477.jpg",
         "diff_2_image": "shopify://shop_images/aotos-flux-x26-series-ebike-5573634.jpg",
