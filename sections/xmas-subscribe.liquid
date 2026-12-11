@@ -16,12 +16,23 @@
     {%- if section.settings.subtitle != blank -%}
       <p class="xmas-collage__sub">{{ section.settings.subtitle | escape }}</p>
     {%- endif -%}
-    <form id="xmasSubscribeForm" class="xmas-form" data-klaviyo-company="RepsEv" data-klaviyo-list="QNvQXz" data-xmas-success="{{ section.settings.success_message | escape }}" novalidate>
+    {%- form 'customer', id: 'ContactXmas', class: 'xmas-form' -%}
+      {%- assign xmas_posted = form.posted_successfully? -%}
+      {%- if form.errors -%}
+        {%- capture xmas_error -%}{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}{%- endcapture -%}
+      {%- endif -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
       <label class="xmas-sr" for="xmasEmail">{{ section.settings.placeholder | default: 'Enter your email' | escape }}</label>
-      <input id="xmasEmail" type="email" name="email" autocomplete="email" placeholder="{{ section.settings.placeholder | escape }}" required>
+      <input id="xmasEmail" type="email" name="contact[email]" value="{{ form.email }}" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="{{ section.settings.placeholder | escape }}" required>
       <button class="xmas-form__submit" type="submit" aria-label="{{ section.settings.title | default: 'Join the Christmas giveaway' | escape }}">→</button>
-    </form>
-    <p class="xmas-form__msg" data-xmas-sub-msg role="status" aria-live="polite"></p>
+    {%- endform -%}
+    <p class="xmas-form__msg" role="status" aria-live="polite">
+      {%- if xmas_posted -%}
+        {{- section.settings.success_message | escape -}}
+      {%- elsif xmas_error != blank -%}
+        {{- xmas_error | strip | escape -}}
+      {%- endif -%}
+    </p>
   </div>
 </section>
 
