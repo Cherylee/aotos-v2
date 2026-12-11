@@ -1649,6 +1649,32 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   }
 }
 
+.xmas-form__consent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  max-width: calc(460 * var(--u));
+  margin: calc(12 * var(--u)) auto 0;
+  color: #d4d4d8;
+  font-size: calc(12 * var(--u));
+  line-height: 1.4;
+  text-align: left;
+}
+
+.xmas-form__consent input {
+  flex: none;
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  margin: 0;
+  accent-color: var(--xmas-orange);
+}
+
+.xmas-form__consent a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .xmas-form__msg {
   min-height: calc(22 * var(--u));
   max-width: 52ch;
