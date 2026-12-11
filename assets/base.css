@@ -3584,3 +3584,17 @@ details[open] > .header__icon--menu .icon-hamburger {
   }
 }
 
+
+/* Shopify chat 悬浮按钮：手机端只显示图标并移到左下角 */
+@media screen and (max-width: 768px) {
+  shopify-chat::part(activator) {
+    gap: 0;
+    width: calc(72 * var(--rem));
+    min-width: 0;
+    height: calc(72 * var(--rem));
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+    transform: translateX(calc(-100vw + 100% + 20px + 40 * var(--rem)));
+  }
+}

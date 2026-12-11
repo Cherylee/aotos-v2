@@ -86,7 +86,7 @@
           <div class="xmas-tile__media">
             {% render 'xmas-img', image: tile_image, alt: tile_title, width: 400, sizes: '(max-width: 768px) 40vw, 230px' %}
           </div>
-          {%- if tile_pill != blank -%}
+          {%- if tile_pill != blank and section.settings.show_pills -%}
             <span class="xmas-tile__pill">{{ tile_pill | escape }}</span>
           {%- endif -%}
         </a>
@@ -116,6 +116,8 @@
     { "type": "text", "id": "event_right_kicker", "label": "Kicker", "default": "US Warehouse In-Stock" },
     { "type": "text", "id": "event_right_title", "label": "Title", "default": "2–5 Days Dispatch" },
     { "type": "text", "id": "event_right_meta", "label": "Subtext", "default": "UL 2849 · 2-Yr Warranty · Affirm" },
+    { "type": "header", "content": "Cards" },
+    { "type": "checkbox", "id": "show_pills", "label": "Show bottom button bar on cards", "info": "Tick to show the bar at the bottom of all four cards. A card's bar is also hidden when its button text is empty.", "default": false },
     { "type": "header", "content": "Card 1" },
     { "type": "image_picker", "id": "perk_1_image", "label": "Image" },
     { "type": "text", "id": "perk_1_eyebrow", "label": "Eyebrow", "default": "FLUX X26 Pro" },
