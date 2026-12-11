@@ -381,6 +381,7 @@
         },
         "nav_link_3dLW4H": {
           "type": "nav_link",
+          "disabled": true,
           "settings": {
             "title": "Sales",
             "link": "shopify://pages/christmas-sale",
