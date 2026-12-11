@@ -12,7 +12,7 @@
     "xmas_hero": {
       "type": "xmas-hero",
       "settings": {
-        "image": "shopify://shop_images/bb_2.webp",
+        "image": "shopify://shop_images/AOTOS_Xmas_Family_T26Pro_HoverDrone_Bow_PC_2060x773_372b47fe-cd4d-4df2-8058-7f02229f7b60.webp",
         "padding_top": 68,
         "padding_bottom": 76,
         "padding_top_mobile": 0,
@@ -40,8 +40,8 @@
       "type": "xmas-flagship",
       "settings": {
         "x26_image": "shopify://shop_images/UL_68.jpg",
-        "drone_image": "shopify://shop_images/aotos-flux-x26-series-ebike-4758736.png",
-        "t26_image": "shopify://shop_images/4K_1_9def644b-69c5-40ae-ac38-6cc2684d8d46.png",
+        "drone_image": "shopify://shop_images/hover.webp",
+        "t26_image": "shopify://shop_images/pro05_e130330d-578f-4c75-80d4-59f6bf8b1193.jpg",
         "padding_top": 8,
         "padding_bottom": 48,
         "padding_top_mobile": 16,
