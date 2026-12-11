@@ -52,7 +52,7 @@
           "type": "product_discount_code",
           "name": "Discount code",
           "settings": {
-            "code": "X26BF200",
+            "code": "X26XMAS200",
             "default_checked": false,
             "checkbox_color": "#ff6501"
           }
