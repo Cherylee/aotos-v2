@@ -383,7 +383,7 @@
           "type": "nav_link",
           "disabled": true,
           "settings": {
-            "title": "Sales",
+            "title": "Sale",
             "link": "shopify://pages/christmas-sale",
             "show_xmas_icon": true,
             "badge_text": "",
