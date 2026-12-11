@@ -145,6 +145,10 @@ body.template-christmas {
   color: #fff;
 }
 
+.xmas-hero__picture {
+  display: contents;
+}
+
 .xmas-hero__bg {
   position: absolute;
   inset: 0;

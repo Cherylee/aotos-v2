@@ -1,28 +1,57 @@
 {% render 'xmas-section-padding', top: 68, bottom: 76, top_mobile: 0, bottom_mobile: 64 %}
 <section class="xmas-sec xmas-hero xmas-pad" aria-label="Christmas sale">
-  {% render 'xmas-img',
-    image: section.settings.image,
-    alt: 'AOTOS FLUX T26 Pro and X26 Pro Christmas living room showcase',
-    width: 1600,
-    loading: 'eager',
-    fetchpriority: 'high',
-    class: 'xmas-hero__bg',
-    sizes: '100vw'
-  %}
+  {%- if section.settings.image_mobile != blank and section.settings.image != blank -%}
+    <picture class="xmas-hero__picture">
+      <source
+        media="(max-width: 768px)"
+        srcset="{{ section.settings.image_mobile | image_url: width: 375 }} 375w, {{ section.settings.image_mobile | image_url: width: 750 }} 750w, {{ section.settings.image_mobile | image_url: width: 1100 }} 1100w"
+        sizes="100vw"
+      >
+      {% render 'xmas-img',
+        image: section.settings.image,
+        alt: 'AOTOS FLUX T26 Pro and X26 Pro Christmas living room showcase',
+        width: 1600,
+        loading: 'eager',
+        fetchpriority: 'high',
+        class: 'xmas-hero__bg',
+        sizes: '100vw'
+      %}
+    </picture>
+  {%- else -%}
+    {% render 'xmas-img',
+      image: section.settings.image,
+      alt: 'AOTOS FLUX T26 Pro and X26 Pro Christmas living room showcase',
+      width: 1600,
+      loading: 'eager',
+      fetchpriority: 'high',
+      class: 'xmas-hero__bg',
+      sizes: '100vw'
+    %}
+  {%- endif -%}
   <div class="xmas-hero__snow" aria-hidden="true"></div>
   <div class="xmas-shell">
     <div class="xmas-hero__content">
-      <p class="xmas-hero__kicker">
-        <svg class="xmas-flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>CHRISTMAS SALE · DEC 11–26 PST
-      </p>
-      <h1 class="xmas-hero__title">SAVE UP TO $1,200<br>ON FLUX X26 PRO</h1>
-      <p class="xmas-hero__sub">Order FLUX X26 Pro for a chance to win a Mini Drone — plus a free DIY blank helmet for holiday doodles.</p>
+      {%- if section.settings.kicker != blank -%}
+        <p class="xmas-hero__kicker">
+          <svg class="xmas-flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>{{ section.settings.kicker | escape }}
+        </p>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h1 class="xmas-hero__title">{{ section.settings.title | escape | newline_to_br }}</h1>
+      {%- endif -%}
+      {%- if section.settings.subtitle != blank -%}
+        <p class="xmas-hero__sub">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
       <div class="xmas-hero__actions">
-        <a class="xmas-btn" href="#xmas-deals">Shop X26 Pro →</a>
-        <span class="xmas-hero__pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          Dec 11–26 PST · US In-Stock
-        </span>
+        {%- if section.settings.button_label != blank -%}
+          <a class="xmas-btn" href="{{ section.settings.button_link | default: '#xmas-deals' }}">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.pill_text != blank -%}
+          <span class="xmas-hero__pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            {{ section.settings.pill_text | escape }}
+          </span>
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -41,6 +70,58 @@
       "type": "image_picker",
       "id": "image",
       "label": "Hero image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Hero image mobile",
+      "info": "Optional. Shown at 768px and below; falls back to Hero image when empty."
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "CHRISTMAS SALE · DEC 11–26 PST"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Heading",
+      "info": "Press Enter for a line break.",
+      "default": "SAVE UP TO $1,200\nON FLUX X26 PRO"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Order FLUX X26 Pro for a chance to win a Mini Drone — plus a free DIY blank helmet for holiday doodles."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop X26 Pro →"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Anchor (#xmas-deals) or URL.",
+      "default": "#xmas-deals"
+    },
+    {
+      "type": "text",
+      "id": "pill_text",
+      "label": "Shipping note",
+      "default": "Dec 11–26 PST · US In-Stock"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
     },
     {
       "type": "range",

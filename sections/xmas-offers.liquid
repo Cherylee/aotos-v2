@@ -32,51 +32,44 @@
     </div>
 
     <div class="xmas-offers-grid">
-      <a class="xmas-tile" href="#xmas-deals">
-        <div>
-          <span class="xmas-tile__eyebrow">FLUX X26 Pro</span>
-          <h3 class="xmas-tile__big">Save $1,200</h3>
-        </div>
-        <div class="xmas-tile__media">
-          {% render 'xmas-img', image: section.settings.perk_1_image, alt: 'AOTOS FLUX X26 Pro Save $1,200', width: 400, sizes: '(max-width: 768px) 40vw, 230px' %}
-        </div>
-        <span class="xmas-tile__pill">Shop X26 Pro</span>
-      </a>
-
-      <a class="xmas-tile" href="#xmas-deals">
-        <div>
-          <span class="xmas-tile__eyebrow xmas-tile__eyebrow--crimson">Buy X26 Pro Series</span>
-          <h3 class="xmas-tile__big">Win Mini Drone</h3>
-        </div>
-        <div class="xmas-tile__media">
-          {% render 'xmas-img', image: section.settings.perk_2_image, alt: 'Chance to win a Hover Mini Drone with FLUX X26 Pro Series order', width: 400, sizes: '(max-width: 768px) 40vw, 230px' %}
-        </div>
-        <span class="xmas-tile__pill">Auto-Entered</span>
-      </a>
-
-      <a class="xmas-tile" href="#xmas-deals">
-        <div>
-          <span class="xmas-tile__eyebrow">Free With Every Bike</span>
-          <h3 class="xmas-tile__big">DIY Blank Helmet</h3>
-        </div>
-        <div class="xmas-tile__media">
-          {% render 'xmas-img', image: section.settings.perk_3_image, alt: 'Free blank matte black DIY helmet', width: 400, sizes: '(max-width: 768px) 40vw, 230px' %}
-        </div>
-        <span class="xmas-tile__pill">Doodle Holiday Art</span>
-      </a>
-
-      <a class="xmas-tile" href="#xmas-lineup">
-        <div>
-          <span class="xmas-tile__eyebrow">FLUX T26 Bonus</span>
-          <h3 class="xmas-tile__big">Free T26 Bag</h3>
-        </div>
-        <div class="xmas-tile__media">
-          {% render 'xmas-img', image: section.settings.perk_4_image, alt: 'Free AOTOS CYBERTECH FLUX T26 frame bag', width: 400, sizes: '(max-width: 768px) 40vw, 230px' %}
-        </div>
-        <span class="xmas-tile__pill">Included With T26</span>
-      </a>
-    </div>
-  </div>
+      {%- for n in (1..4) -%}
+        {%- liquid
+          assign key_image = 'perk_' | append: n | append: '_image'
+          assign key_eyebrow = 'perk_' | append: n | append: '_eyebrow'
+          assign key_title = 'perk_' | append: n | append: '_title'
+          assign key_pill = 'perk_' | append: n | append: '_pill'
+          assign key_link = 'perk_' | append: n | append: '_link'
+          assign tile_image = section.settings[key_image]
+          assign tile_eyebrow = section.settings[key_eyebrow]
+          assign tile_title = section.settings[key_title]
+          assign tile_pill = section.settings[key_pill]
+          assign tile_link = section.settings[key_link]
+          if tile_link == blank
+            if n == 4
+              assign tile_link = '#xmas-lineup'
+            else
+              assign tile_link = '#xmas-deals'
+            endif
+          endif
+        -%}
+        <a class="xmas-tile" href="{{ tile_link }}">
+          <div>
+            {%- if tile_eyebrow != blank -%}
+              <span class="xmas-tile__eyebrow{% if n == 2 %} xmas-tile__eyebrow--crimson{% endif %}">{{ tile_eyebrow | escape }}</span>
+            {%- endif -%}
+            {%- if tile_title != blank -%}
+              <h3 class="xmas-tile__big">{{ tile_title | escape }}</h3>
+            {%- endif -%}
+          </div>
+          <div class="xmas-tile__media">
+            {% render 'xmas-img', image: tile_image, alt: tile_title, width: 400, sizes: '(max-width: 768px) 40vw, 230px' %}
+          </div>
+          {%- if tile_pill != blank -%}
+            <span class="xmas-tile__pill">{{ tile_pill | escape }}</span>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>  </div>
 </section>
 
 {% schema %}
@@ -88,10 +81,31 @@
     "templates": ["page"]
   },
   "settings": [
-    { "type": "image_picker", "id": "perk_1_image", "label": "Save $1,200 image" },
-    { "type": "image_picker", "id": "perk_2_image", "label": "Mini drone image" },
-    { "type": "image_picker", "id": "perk_3_image", "label": "DIY helmet image" },
-    { "type": "image_picker", "id": "perk_4_image", "label": "T26 bag image" },
+    { "type": "header", "content": "Card 1" },
+    { "type": "image_picker", "id": "perk_1_image", "label": "Image" },
+    { "type": "text", "id": "perk_1_eyebrow", "label": "Eyebrow", "default": "FLUX X26 Pro" },
+    { "type": "text", "id": "perk_1_title", "label": "Title", "default": "Save $1,200" },
+    { "type": "text", "id": "perk_1_pill", "label": "Button text", "default": "Shop X26 Pro" },
+    { "type": "text", "id": "perk_1_link", "label": "Link", "info": "Anchor or URL.", "default": "#xmas-deals" },
+    { "type": "header", "content": "Card 2" },
+    { "type": "image_picker", "id": "perk_2_image", "label": "Image" },
+    { "type": "text", "id": "perk_2_eyebrow", "label": "Eyebrow", "default": "Buy X26 Pro Series" },
+    { "type": "text", "id": "perk_2_title", "label": "Title", "default": "Win Mini Drone" },
+    { "type": "text", "id": "perk_2_pill", "label": "Button text", "default": "Auto-Entered" },
+    { "type": "text", "id": "perk_2_link", "label": "Link", "info": "Anchor or URL.", "default": "#xmas-deals" },
+    { "type": "header", "content": "Card 3" },
+    { "type": "image_picker", "id": "perk_3_image", "label": "Image" },
+    { "type": "text", "id": "perk_3_eyebrow", "label": "Eyebrow", "default": "Free With Every Bike" },
+    { "type": "text", "id": "perk_3_title", "label": "Title", "default": "DIY Blank Helmet" },
+    { "type": "text", "id": "perk_3_pill", "label": "Button text", "default": "Doodle Holiday Art" },
+    { "type": "text", "id": "perk_3_link", "label": "Link", "info": "Anchor or URL.", "default": "#xmas-deals" },
+    { "type": "header", "content": "Card 4" },
+    { "type": "image_picker", "id": "perk_4_image", "label": "Image" },
+    { "type": "text", "id": "perk_4_eyebrow", "label": "Eyebrow", "default": "FLUX T26 Bonus" },
+    { "type": "text", "id": "perk_4_title", "label": "Title", "default": "Free T26 Bag" },
+    { "type": "text", "id": "perk_4_pill", "label": "Button text", "default": "Included With T26" },
+    { "type": "text", "id": "perk_4_link", "label": "Link", "info": "Anchor or URL.", "default": "#xmas-lineup" },
+    { "type": "header", "content": "Spacing" },
     { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 24 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 44 },
     { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 32 },
