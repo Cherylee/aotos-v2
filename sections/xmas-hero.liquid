@@ -1,0 +1,92 @@
+{% render 'xmas-section-padding', top: 68, bottom: 76, top_mobile: 0, bottom_mobile: 64 %}
+<section class="xmas-sec xmas-hero xmas-pad" aria-label="Christmas sale">
+  {% render 'xmas-img',
+    image: section.settings.image,
+    alt: 'AOTOS FLUX T26 Pro and X26 Pro Christmas living room showcase',
+    width: 1600,
+    loading: 'eager',
+    fetchpriority: 'high',
+    class: 'xmas-hero__bg',
+    sizes: '100vw'
+  %}
+  <div class="xmas-hero__snow" aria-hidden="true"></div>
+  <div class="xmas-shell">
+    <div class="xmas-hero__content">
+      <p class="xmas-hero__kicker">
+        <svg class="xmas-flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>CHRISTMAS SALE · DEC 11–26 PST
+      </p>
+      <h1 class="xmas-hero__title">SAVE UP TO $1,200<br>ON FLUX X26 PRO</h1>
+      <p class="xmas-hero__sub">Order FLUX X26 Pro for a chance to win a Mini Drone — plus a free DIY blank helmet for holiday doodles.</p>
+      <div class="xmas-hero__actions">
+        <a class="xmas-btn" href="#xmas-deals">Shop X26 Pro →</a>
+        <span class="xmas-hero__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Dec 11–26 PST · US In-Stock
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Christmas hero",
+  "tag": "div",
+  "class": "xmas-hero-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 76
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom mobile",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas hero"
+    }
+  ]
+}
+{% endschema %}

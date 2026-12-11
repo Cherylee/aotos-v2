@@ -1,0 +1,19 @@
+{%- liquid
+  assign pad_top = section.settings.padding_top | default: top, allow_false: true
+  assign pad_bottom = section.settings.padding_bottom | default: bottom, allow_false: true
+  assign pad_top_mobile = section.settings.padding_top_mobile | default: top_mobile, allow_false: true
+  assign pad_bottom_mobile = section.settings.padding_bottom_mobile | default: bottom_mobile, allow_false: true
+-%}
+<style>
+  #shopify-section-{{ section.id }} .xmas-pad {
+    padding-top: calc({{ pad_top }} * var(--rem));
+    padding-bottom: calc({{ pad_bottom }} * var(--rem));
+  }
+
+  @media screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} .xmas-pad {
+      padding-top: calc({{ pad_top_mobile }} * var(--rem));
+      padding-bottom: calc({{ pad_bottom_mobile }} * var(--rem));
+    }
+  }
+</style>

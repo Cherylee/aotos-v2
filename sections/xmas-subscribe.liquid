@@ -1,0 +1,46 @@
+{% render 'xmas-section-padding', top: 76, bottom: 76, top_mobile: 104, bottom_mobile: 104 %}
+<section id="xmas-subscribe" class="xmas-sec xmas-collage xmas-anchor" tabindex="-1" aria-label="Christmas giveaway">
+  <div class="xmas-collage__bg" aria-hidden="true">
+    {% render 'xmas-img', image: section.settings.collage_1_image, alt: '', width: 480, sizes: '(max-width: 768px) 50vw, 25vw' %}
+    {% render 'xmas-img', image: section.settings.collage_2_image, alt: '', width: 480, sizes: '(max-width: 768px) 50vw, 25vw' %}
+    {% render 'xmas-img', image: section.settings.collage_3_image, alt: '', width: 480, sizes: '(max-width: 768px) 50vw, 25vw' %}
+    {% render 'xmas-img', image: section.settings.collage_4_image, alt: '', width: 480, sizes: '(max-width: 768px) 50vw, 25vw' %}
+  </div>
+  <div class="xmas-shell xmas-collage__inner xmas-pad">
+    <p class="xmas-collage__eyebrow">CHRISTMAS GIVEAWAY · 13 HOLIDAY PRIZES</p>
+    <h2 class="xmas-collage__title">DON’T MISS THE NEXT RIDE.</h2>
+    <p class="xmas-collage__sub">Join through Dec 26 to enter: $100 codes (3), $50 codes (5), or 2 helmets (5).</p>
+    <form id="xmasSubscribeForm" class="xmas-form" data-klaviyo-company="RepsEv" data-klaviyo-list="QNvQXz" novalidate>
+      <label class="xmas-sr" for="xmasEmail">Enter your email for the AOTOS Christmas giveaway</label>
+      <input id="xmasEmail" type="email" name="email" autocomplete="email" placeholder="Enter your email" required>
+      <button class="xmas-form__submit" type="submit" aria-label="Join the Christmas giveaway">→</button>
+    </form>
+    <p class="xmas-form__msg" data-xmas-sub-msg role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Christmas giveaway",
+  "tag": "div",
+  "class": "xmas-subscribe-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "image_picker", "id": "collage_1_image", "label": "Collage image 1" },
+    { "type": "image_picker", "id": "collage_2_image", "label": "Collage image 2" },
+    { "type": "image_picker", "id": "collage_3_image", "label": "Collage image 3" },
+    { "type": "image_picker", "id": "collage_4_image", "label": "Collage image 4" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 76 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 76 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 104 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 104 }
+  ],
+  "presets": [
+    {
+      "name": "Christmas giveaway"
+    }
+  ]
+}
+{% endschema %}

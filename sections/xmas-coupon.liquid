@@ -1,0 +1,41 @@
+{% render 'xmas-section-padding', top: 4, bottom: 32, top_mobile: 8, bottom_mobile: 64 %}
+<section id="xmas-lineup" class="xmas-sec xmas-coupon xmas-pad xmas-anchor" tabindex="-1">
+  <div class="xmas-shell">
+    <div class="xmas-coupon__inner">
+      <div class="xmas-coupon__copy">
+        <span class="xmas-coupon__eyebrow">HOLIDAY GEAR · 20% OFF</span>
+        <h2 class="xmas-coupon__title">20% Off All Riding Accessories</h2>
+        <p class="xmas-coupon__sub">Helmets, spare 48V batteries, folding locks &amp; LED turn signals.</p>
+      </div>
+      <button type="button" class="xmas-voucher" data-xmas-copy="XMASACCESS20" aria-label="Copy 20% off accessories code XMASACCESS20">
+        <span>
+          <span class="xmas-voucher__off">20% OFF</span>
+          <span class="xmas-voucher__code">XMASACCESS20</span>
+        </span>
+        <span class="xmas-voucher__cta" data-xmas-hint>Copy Code</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Christmas gear coupon",
+  "tag": "div",
+  "class": "xmas-coupon-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 4 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 32 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 8 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 64 }
+  ],
+  "presets": [
+    {
+      "name": "Christmas gear coupon"
+    }
+  ]
+}
+{% endschema %}

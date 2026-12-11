@@ -1,0 +1,99 @@
+{
+  "sections": {
+    "xmas_hero": {
+      "type": "xmas-hero",
+      "settings": {
+        "image": "shopify://shop_images/bb_2.webp"
+      }
+    },
+    "xmas_quick_nav": {
+      "type": "xmas-quick-nav",
+      "settings": {}
+    },
+    "xmas_offers": {
+      "type": "xmas-offers",
+      "settings": {
+        "perk_1_image": "shopify://shop_images/pro_eb03.png",
+        "perk_2_image": "shopify://shop_images/aotos-flux-x26-series-ebike-4758736.png",
+        "perk_3_image": "shopify://shop_images/c9c5111c5d8b3a1089bceb65088d4ccd32537d347ecb1f40c2c4cf35aeddf447.png",
+        "perk_4_image": "shopify://shop_images/aotos.webp"
+      }
+    },
+    "xmas_flagship": {
+      "type": "xmas-flagship",
+      "settings": {
+        "x26_image": "shopify://shop_images/UL_68.jpg",
+        "drone_image": "shopify://shop_images/aotos-flux-x26-series-ebike-4758736.png",
+        "t26_image": "shopify://shop_images/4K_1_9def644b-69c5-40ae-ac38-6cc2684d8d46.png"
+      }
+    },
+    "xmas_coupon": {
+      "type": "xmas-coupon",
+      "settings": {}
+    },
+    "xmas_lineup": {
+      "type": "xmas-lineup",
+      "settings": {
+        "t26_image": "shopify://shop_images/aotos-flux-x26-series-ebike-3076278.jpg",
+        "x26_image": "shopify://shop_images/aotos-flux-x26-series-ebike-1380611.jpg",
+        "gear_image": "shopify://shop_images/2_1.webp"
+      }
+    },
+    "xmas_difference": {
+      "type": "xmas-difference",
+      "settings": {
+        "diff_1_image": "shopify://shop_images/aotos-flux-x26-series-ebike-7999477.jpg",
+        "diff_2_image": "shopify://shop_images/aotos-flux-x26-series-ebike-5573634.jpg",
+        "diff_3_image": "shopify://shop_images/aotos-flux-x26-series-ebike-7300881.png",
+        "diff_4_image": "shopify://shop_images/PC.jpg",
+        "diff_5_image": "shopify://shop_images/aotos-flux-x26-series-ebike-5487683.jpg",
+        "diff_6_image": "shopify://shop_images/flux26_slide4.jpg"
+      }
+    },
+    "xmas_standards": {
+      "type": "xmas-standards",
+      "settings": {
+        "std_1_image": "shopify://shop_images/aotos-flux-x26-series-ebike-7980078.jpg",
+        "std_2_image": "shopify://shop_images/aotos-flux-x26-series-ebike-8119615.jpg",
+        "std_3_image": "shopify://shop_images/aotos-flux-x26-series-ebike-9744681.jpg",
+        "std_4_image": "shopify://shop_images/aotos-flux-x26-series-ebike-4447142.jpg"
+      }
+    },
+    "xmas_reviews": {
+      "type": "xmas-reviews",
+      "settings": {
+        "review_1_image": "shopify://shop_images/hqdefault_10.webp",
+        "review_3_image": "shopify://shop_images/hqdefault.jpg",
+        "review_4_image": "shopify://shop_images/hqdefault_6_6ef44d24-8a57-460d-872d-ec891be255b5.webp",
+        "review_5_image": "shopify://shop_images/hqdefault_8_75891f35-feb3-4659-baab-bd745f92d648.webp",
+        "review_6_image": "shopify://shop_images/hqdefault_2_d7009dc5-6217-44b5-a346-49b67a05ad43.webp"
+      }
+    },
+    "xmas_subscribe": {
+      "type": "xmas-subscribe",
+      "settings": {
+        "collage_1_image": "shopify://shop_images/aotos-flux-x26-series-ebike-7163013.jpg",
+        "collage_2_image": "shopify://shop_images/aotos-flux-x26-series-ebike-5487683.jpg",
+        "collage_3_image": "shopify://shop_images/flux26_slide4.jpg",
+        "collage_4_image": "shopify://shop_images/84ba5cc5dcdd180ffac5ea3531175d0f.jpg"
+      }
+    },
+    "xmas_terms": {
+      "type": "xmas-terms",
+      "settings": {}
+    }
+  },
+  "order": [
+    "xmas_hero",
+    "xmas_quick_nav",
+    "xmas_offers",
+    "xmas_flagship",
+    "xmas_coupon",
+    "xmas_lineup",
+    "xmas_difference",
+    "xmas_standards",
+    "xmas_reviews",
+    "xmas_subscribe",
+    "xmas_terms"
+  ]
+}

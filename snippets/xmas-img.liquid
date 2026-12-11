@@ -1,0 +1,27 @@
+{%- if image != blank -%}
+  {%- liquid
+    assign xmas_w = width | default: 800
+    assign xmas_sm = xmas_w | divided_by: 2
+    assign xmas_lg = xmas_w | times: 2
+    if xmas_lg > 2000
+      assign xmas_lg = 2000
+    endif
+    assign xmas_h = xmas_w | divided_by: image.aspect_ratio | round
+    assign xmas_alt = alt | default: image.alt
+    assign xmas_loading = loading | default: 'lazy'
+    assign xmas_sizes = sizes | default: '100vw'
+    assign xmas_class = class | default: 'xmas-img'
+  -%}
+  <img
+    class="{{ xmas_class }}"
+    src="{{ image | image_url: width: xmas_w }}"
+    srcset="{{ image | image_url: width: xmas_sm }} {{ xmas_sm }}w, {{ image | image_url: width: xmas_w }} {{ xmas_w }}w, {{ image | image_url: width: xmas_lg }} {{ xmas_lg }}w"
+    sizes="{{ xmas_sizes }}"
+    alt="{{ xmas_alt | escape }}"
+    width="{{ xmas_w }}"
+    height="{{ xmas_h }}"
+    loading="{{ xmas_loading }}"
+    {% if fetchpriority != blank %}fetchpriority="{{ fetchpriority }}"{% endif %}
+    decoding="async"
+  >
+{%- endif -%}

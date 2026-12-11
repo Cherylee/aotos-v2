@@ -58,6 +58,10 @@
     {%- endif -%}
 
     {{ content_for_header }}
+    {%- if template.suffix == 'christmas' -%}
+      {{ 'aotos-christmas.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'aotos-christmas.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
     {%- comment -%} 样式表未到之前，图片和视频按自身宽度撑开页面 {%- endcomment -%}
     <style>
       img,
@@ -410,7 +414,7 @@
     </script>
   </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}{% if template.suffix == 'christmas' %} template-christmas{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
