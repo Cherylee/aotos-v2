@@ -172,6 +172,15 @@
     pointer-events: none;
   }
 
+  {%- if section.settings.text_scrim > 0 -%}
+    @media screen and (max-width: 768px) {
+      #sc-hero-{{ section.id }} .sc-hero__overlay {
+        display: block;
+        background: linear-gradient(90deg, rgb(0 0 0 / {{ section.settings.text_scrim }}%) 0%, rgb(0 0 0 / {{ section.settings.text_scrim }}%) 25%, rgb(0 0 0 / 0) 60%);
+      }
+    }
+  {%- endif -%}
+
   #sc-hero-{{ section.id }} .sc-hero__inner {
     position: relative;
     z-index: 3;
@@ -1308,6 +1317,17 @@
       "unit": "%",
       "label": "遮罩透明度",
       "default": 45
+    },
+    {
+      "type": "range",
+      "id": "text_scrim",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "label": "手机端额外加深",
+      "info": "仅手机端（≤768px）显示，只覆盖左半边（从左向右渐变消失），桌面端不受影响。0 为关闭。",
+      "default": 0
     },
     {
       "type": "select",

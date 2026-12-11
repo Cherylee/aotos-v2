@@ -5,13 +5,19 @@
       <svg class="xmas-event__wm xmas-event__wm--l" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M32 4v56M4 32h56M12 12l40 40M52 12L12 52M24 10l8 8 8-8M24 54l8-8 8 8M10 24l8 8-8 8M54 24l-8 8 8 8"/></svg>
       <svg class="xmas-event__wm xmas-event__wm--r" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M32 4v56M4 32h56M12 12l40 40M52 12L12 52M24 10l8 8 8-8M24 54l8-8 8 8M10 24l8 8-8 8M54 24l-8 8 8 8"/></svg>
       <div class="xmas-event__side xmas-event__side--left">
-        <span class="xmas-event__kicker">Christmas Sale · Dec 11–26</span>
-        <strong class="xmas-event__title">X26 Pro: $1,200 Off + Win Drone</strong>
-        <span class="xmas-event__meta">Free DIY Blank Helmet · 20% Off Gear</span>
+        {%- if section.settings.event_left_kicker != blank -%}
+          <span class="xmas-event__kicker">{{ section.settings.event_left_kicker | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.event_left_title != blank -%}
+          <strong class="xmas-event__title">{{ section.settings.event_left_title | escape }}</strong>
+        {%- endif -%}
+        {%- if section.settings.event_left_meta != blank -%}
+          <span class="xmas-event__meta">{{ section.settings.event_left_meta | escape }}</span>
+        {%- endif -%}
       </div>
 
       <div class="xmas-event__center">
-        <span class="xmas-cd__heading" id="xmasCountdownLabel">SALE ENDS DEC 26 PST</span>
+        <span class="xmas-cd__heading" id="xmasCountdownLabel">{{ section.settings.event_center_label | escape }}</span>
         <div class="xmas-cd">
           <div class="xmas-cd__box"><span class="xmas-cd__num" id="xmasDays">--</span><span class="xmas-cd__lbl">Days</span></div>
           <span class="xmas-cd__colon" aria-hidden="true">:</span>
@@ -21,13 +27,21 @@
           <span class="xmas-cd__colon" aria-hidden="true">:</span>
           <div class="xmas-cd__box"><span class="xmas-cd__num" id="xmasSecs">--</span><span class="xmas-cd__lbl">Sec</span></div>
         </div>
-        <p class="xmas-event__mobile-meta">X26 Pro $1,200 Off + Win Mini Drone · Free DIY Helmet</p>
+        {%- if section.settings.event_mobile_meta != blank -%}
+          <p class="xmas-event__mobile-meta">{{ section.settings.event_mobile_meta | escape }}</p>
+        {%- endif -%}
       </div>
 
       <div class="xmas-event__side xmas-event__side--right">
-        <span class="xmas-event__kicker">US Warehouse In-Stock</span>
-        <strong class="xmas-event__title">2–5 Days Dispatch</strong>
-        <span class="xmas-event__meta">UL 2849 · 2-Yr Warranty · Affirm</span>
+        {%- if section.settings.event_right_kicker != blank -%}
+          <span class="xmas-event__kicker">{{ section.settings.event_right_kicker | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.event_right_title != blank -%}
+          <strong class="xmas-event__title">{{ section.settings.event_right_title | escape }}</strong>
+        {%- endif -%}
+        {%- if section.settings.event_right_meta != blank -%}
+          <span class="xmas-event__meta">{{ section.settings.event_right_meta | escape }}</span>
+        {%- endif -%}
       </div>
     </div>
 
@@ -81,6 +95,17 @@
     "templates": ["page"]
   },
   "settings": [
+    { "type": "header", "content": "Sale bar (left)" },
+    { "type": "text", "id": "event_left_kicker", "label": "Kicker", "default": "Christmas Sale · Dec 11–26" },
+    { "type": "text", "id": "event_left_title", "label": "Title", "default": "X26 Pro: $1,200 Off + Win Drone" },
+    { "type": "text", "id": "event_left_meta", "label": "Subtext", "default": "Free DIY Blank Helmet · 20% Off Gear" },
+    { "type": "header", "content": "Sale bar (countdown)" },
+    { "type": "text", "id": "event_center_label", "label": "Countdown heading", "default": "SALE ENDS DEC 26 PST" },
+    { "type": "text", "id": "event_mobile_meta", "label": "Mobile subtext", "info": "Shown under the countdown on mobile only.", "default": "X26 Pro $1,200 Off + Win Mini Drone · Free DIY Helmet" },
+    { "type": "header", "content": "Sale bar (right)" },
+    { "type": "text", "id": "event_right_kicker", "label": "Kicker", "default": "US Warehouse In-Stock" },
+    { "type": "text", "id": "event_right_title", "label": "Title", "default": "2–5 Days Dispatch" },
+    { "type": "text", "id": "event_right_meta", "label": "Subtext", "default": "UL 2849 · 2-Yr Warranty · Affirm" },
     { "type": "header", "content": "Card 1" },
     { "type": "image_picker", "id": "perk_1_image", "label": "Image" },
     { "type": "text", "id": "perk_1_eyebrow", "label": "Eyebrow", "default": "FLUX X26 Pro" },

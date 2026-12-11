@@ -378,6 +378,7 @@
         "height_mobile": "adapt",
         "content_mobile": "center",
         "overlay_opacity": 45,
+        "text_scrim": 40,
         "image_position": "center center",
         "image_alt": "",
         "padding_top": 80,
