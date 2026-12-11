@@ -7,13 +7,19 @@
     {% render 'xmas-img', image: section.settings.collage_4_image, alt: '', width: 480, sizes: '(max-width: 768px) 50vw, 25vw' %}
   </div>
   <div class="xmas-shell xmas-collage__inner xmas-pad">
-    <p class="xmas-collage__eyebrow">CHRISTMAS GIVEAWAY · 13 HOLIDAY PRIZES</p>
-    <h2 class="xmas-collage__title">DON’T MISS THE NEXT RIDE.</h2>
-    <p class="xmas-collage__sub">Join through Dec 26 to enter: $100 codes (3), $50 codes (5), or 2 helmets (5).</p>
-    <form id="xmasSubscribeForm" class="xmas-form" data-klaviyo-company="RepsEv" data-klaviyo-list="QNvQXz" novalidate>
-      <label class="xmas-sr" for="xmasEmail">Enter your email for the AOTOS Christmas giveaway</label>
-      <input id="xmasEmail" type="email" name="email" autocomplete="email" placeholder="Enter your email" required>
-      <button class="xmas-form__submit" type="submit" aria-label="Join the Christmas giveaway">→</button>
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="xmas-collage__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="xmas-collage__title">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subtitle != blank -%}
+      <p class="xmas-collage__sub">{{ section.settings.subtitle | escape }}</p>
+    {%- endif -%}
+    <form id="xmasSubscribeForm" class="xmas-form" data-klaviyo-company="RepsEv" data-klaviyo-list="QNvQXz" data-xmas-success="{{ section.settings.success_message | escape }}" novalidate>
+      <label class="xmas-sr" for="xmasEmail">{{ section.settings.placeholder | default: 'Enter your email' | escape }}</label>
+      <input id="xmasEmail" type="email" name="email" autocomplete="email" placeholder="{{ section.settings.placeholder | escape }}" required>
+      <button class="xmas-form__submit" type="submit" aria-label="{{ section.settings.title | default: 'Join the Christmas giveaway' | escape }}">→</button>
     </form>
     <p class="xmas-form__msg" data-xmas-sub-msg role="status" aria-live="polite"></p>
   </div>
@@ -28,10 +34,18 @@
     "templates": ["page"]
   },
   "settings": [
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "CHRISTMAS GIVEAWAY · 13 HOLIDAY PRIZES" },
+    { "type": "text", "id": "title", "label": "Title", "default": "DON’T MISS THE NEXT RIDE." },
+    { "type": "textarea", "id": "subtitle", "label": "Description", "default": "Join through Dec 26 to enter: $100 codes (3), $50 codes (5), or 2 helmets (5)." },
+    { "type": "text", "id": "placeholder", "label": "Email field placeholder", "default": "Enter your email" },
+    { "type": "textarea", "id": "success_message", "label": "Success message", "info": "Shown under the form after a successful signup.", "default": "You’re in! Check your inbox for AOTOS Christmas Insider perks & giveaway updates." },
+    { "type": "header", "content": "Background images" },
     { "type": "image_picker", "id": "collage_1_image", "label": "Collage image 1" },
     { "type": "image_picker", "id": "collage_2_image", "label": "Collage image 2" },
     { "type": "image_picker", "id": "collage_3_image", "label": "Collage image 3" },
     { "type": "image_picker", "id": "collage_4_image", "label": "Collage image 4" },
+    { "type": "header", "content": "Spacing" },
     { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 76 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 76 },
     { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 104 },

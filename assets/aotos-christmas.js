@@ -71,7 +71,9 @@
     update();
   }
 
-  var end = Date.parse('2026-12-26T23:59:59-08:00');
+  var cdWrap = document.querySelector('[data-xmas-end]');
+  var end = Date.parse(cdWrap ? cdWrap.getAttribute('data-xmas-end') : '');
+  if (isNaN(end)) end = Date.parse('2027-01-05T23:59:00-08:00');
   var days = document.getElementById('xmasDays');
   var hours = document.getElementById('xmasHours');
   var mins = document.getElementById('xmasMins');
@@ -87,7 +89,7 @@
         hours.textContent = '00';
         mins.textContent = '00';
         secs.textContent = '00';
-        if (label) label.textContent = 'CHRISTMAS SALE ENDED';
+        if (label) label.textContent = (cdWrap && cdWrap.getAttribute('data-xmas-ended-label')) || 'CHRISTMAS SALE ENDED';
         window.clearInterval(timer);
         return;
       }
@@ -186,7 +188,7 @@
         })
       }).then(function (res) {
         if (res.ok || res.status === 202) {
-          if (message) message.textContent = 'You’re in! Check your inbox for AOTOS Christmas Insider perks & giveaway updates.';
+          if (message) message.textContent = form.getAttribute('data-xmas-success') || 'You’re in! Check your inbox for AOTOS Christmas Insider perks & giveaway updates.';
           if (input) input.value = '';
           showToast('Subscribed to AOTOS Xmas list!');
         } else if (message) {
