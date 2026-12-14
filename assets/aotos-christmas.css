@@ -1684,6 +1684,196 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   font-weight: 600;
 }
 
+/* L2 suitcase card — from christmas-sale-with-l2.html */
+.xmas-l2-wrap {
+  margin-top: calc(22 * var(--u));
+}
+
+.xmas-l2-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
+  overflow: hidden;
+  border: 1px solid #eaeaea;
+  border-radius: calc(16 * var(--u));
+  background: #fff;
+}
+
+.xmas-l2__media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(14 * var(--u));
+  padding: calc(28 * var(--u)) calc(24 * var(--u)) calc(20 * var(--u));
+  border-right: 1px solid #f2f2f2;
+  background: #fff;
+}
+
+.xmas-l2__media img,
+.xmas-l2__img {
+  display: block;
+  width: min(82%, calc(290 * var(--u)));
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.05) contrast(1.03);
+  transition: opacity 0.18s ease;
+}
+
+.xmas-l2__swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  border: 1px solid #ececec;
+  border-radius: 999px;
+  background: #fafafa;
+}
+
+.xmas-l2__swatch {
+  position: relative;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #d4d4d8;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.xmas-l2__swatch[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px #000;
+  transform: scale(1.08);
+}
+
+.xmas-l2__swatch[disabled] {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.xmas-l2__swatch[disabled]::after {
+  content: '';
+  position: absolute;
+  inset: 50% -2px auto -2px;
+  height: 1.5px;
+  background: #52525b;
+  transform: rotate(-45deg);
+}
+
+.xmas-l2__swatch-name {
+  margin-left: calc(4 * var(--u));
+  color: #52525b;
+  font-size: calc(11 * var(--u));
+  font-weight: 600;
+}
+
+.xmas-l2__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(26 * var(--u)) calc(30 * var(--u));
+}
+
+.xmas-l2__eyebrow {
+  display: block;
+  margin: 0 0 calc(6 * var(--u));
+  color: var(--xmas-orange);
+  font-size: calc(11 * var(--u));
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.xmas-l2__title {
+  margin: 0 0 calc(8 * var(--u));
+  color: #000;
+  font-size: calc(24 * var(--u));
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.xmas-l2__desc {
+  max-width: 54ch;
+  margin: 0 0 calc(16 * var(--u));
+  color: var(--xmas-muted);
+  font-size: calc(14 * var(--u));
+  line-height: 1.5;
+}
+
+.xmas-l2__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(10 * var(--u));
+  margin-bottom: calc(6 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+.xmas-l2__price-row strong {
+  color: var(--xmas-orange);
+  font-size: calc(26 * var(--u));
+  font-weight: 900;
+}
+
+.xmas-l2__price-row s {
+  color: #9ca3af;
+  font-size: calc(15 * var(--u));
+}
+
+.xmas-l2__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(4 * var(--u)) calc(10 * var(--u));
+  border-radius: 999px;
+  background: #fff4ec;
+  color: #c2410c;
+  font-size: calc(11 * var(--u));
+  font-weight: 700;
+}
+
+.xmas-l2__note {
+  margin: 0 0 calc(16 * var(--u));
+  color: #52525b;
+  font-size: calc(12 * var(--u));
+}
+
+.xmas-l2__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+.xmas-l2__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(42 * var(--u));
+  padding: 0 calc(24 * var(--u));
+  border: 1.5px solid #18181b;
+  border-radius: calc(10 * var(--u));
+  background: #fff;
+  color: #000;
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .xmas-l2__cta:hover {
+    background: #000;
+    color: #fff;
+  }
+}
+
+.xmas-l2__airline {
+  color: var(--xmas-muted);
+  font-size: calc(12 * var(--u));
+}
+
 /* Terms */
 .xmas-terms {
   border-top: 1px solid #1e2026;
@@ -2019,5 +2209,23 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 
   .xmas-form input {
     font-size: max(16px, calc(14 * var(--u)));
+  }
+
+  .xmas-l2-card {
+    grid-template-columns: 1fr;
+  }
+
+  .xmas-l2__media {
+    border-right: 0;
+    border-bottom: 1px solid #f2f2f2;
+    padding: calc(26 * var(--u)) calc(20 * var(--u)) calc(16 * var(--u));
+  }
+
+  .xmas-l2__body {
+    padding: calc(20 * var(--u)) calc(22 * var(--u)) calc(22 * var(--u));
+  }
+
+  .xmas-l2__cta {
+    width: 100%;
   }
 }

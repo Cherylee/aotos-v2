@@ -1,0 +1,235 @@
+{% render 'xmas-section-padding', top: 24, bottom: 48, top_mobile: 32, bottom_mobile: 72 %}
+{%- liquid
+  assign l2 = section.settings.product
+  if l2 == blank
+    assign l2 = all_products['l2-smart-rideable-suitcase']
+  endif
+  assign l2_base = '/products/l2-smart-rideable-suitcase'
+  if l2 != blank
+    assign l2_base = l2.url
+  endif
+  assign l2_link = section.settings.button_link
+  if l2_link == blank
+    assign l2_link = l2_base
+  endif
+  assign l2_image = section.settings.image
+  if l2_image == blank and l2 != blank
+    assign l2_image = l2.featured_media.preview_image
+  endif
+  assign color_option = blank
+  if l2 != blank
+    for option in l2.options_with_values
+      assign option_key = option.name | downcase
+      if option_key == 'color' or option_key == 'colour'
+        assign color_option = option
+        break
+      endif
+    endfor
+  endif
+  assign default_color = section.settings.default_color | strip
+  if default_color == blank
+    assign default_color = 'Silver'
+  endif
+  assign active_variant = blank
+  if l2 != blank and color_option != blank
+    for variant in l2.variants
+      if variant.available
+        if variant.option1 == default_color or variant.option2 == default_color or variant.option3 == default_color
+          assign active_variant = variant
+          if variant.featured_media != blank
+            assign l2_image = variant.featured_media.preview_image
+          endif
+          break
+        endif
+      endif
+    endfor
+    if active_variant == blank
+      for variant in l2.variants
+        if variant.available
+          assign active_variant = variant
+          assign default_color = variant.option1
+          if variant.featured_media != blank
+            assign l2_image = variant.featured_media.preview_image
+          endif
+          break
+        endif
+      endfor
+    endif
+  endif
+  if section.settings.button_link == blank and active_variant != blank
+    assign l2_link = l2_base | append: '?variant=' | append: active_variant.id
+  endif
+  assign l2_alt = section.settings.title | append: ' in ' | append: default_color
+-%}
+<section id="xmas-l2" class="xmas-sec xmas-l2 xmas-pad xmas-anchor" tabindex="-1" aria-label="{{ section.settings.title | default: 'AOTOS L2 Smart Rideable Suitcase' | escape }}">
+  <div class="xmas-shell">
+    <div class="xmas-l2-wrap">
+      <article class="xmas-l2-card" data-xmas-l2 aria-label="{{ section.settings.title | default: 'AOTOS L2 Smart Rideable Suitcase' | escape }} Holiday Offer">
+        <div class="xmas-l2__media">
+          {%- if section.settings.badge != blank -%}
+            <span class="xmas-line__badge">{{ section.settings.badge | escape }}</span>
+          {%- endif -%}
+          {% render 'xmas-img', image: l2_image, alt: l2_alt, width: 900, sizes: '(max-width: 768px) 70vw, 290px', class: 'xmas-l2__img' %}
+          {%- if color_option != blank -%}
+            <div class="xmas-l2__swatches" role="group" aria-label="L2 color variants">
+              {%- for value in color_option.values -%}
+                {%- liquid
+                  assign variant_for_color = blank
+                  for variant in l2.variants
+                    if variant.option1 == value or variant.option2 == value or variant.option3 == value
+                      assign variant_for_color = variant
+                      break
+                    endif
+                  endfor
+                  assign swatch_image = l2_image
+                  if variant_for_color != blank and variant_for_color.featured_media != blank
+                    assign swatch_image = variant_for_color.featured_media.preview_image
+                  endif
+                  assign swatch_hex = '#d4d4d8'
+                  assign value_key = value | downcase
+                  if value_key contains 'blue'
+                    assign swatch_hex = '#2b6cb0'
+                  elsif value_key contains 'gunmetal' or value_key contains 'grey' or value_key contains 'gray'
+                    assign swatch_hex = '#4b5563'
+                  elsif value_key contains 'pink'
+                    assign swatch_hex = '#f4a9b8'
+                  elsif value_key contains 'silver'
+                    assign swatch_hex = '#d4d4d8'
+                  endif
+                  assign is_sold_out = false
+                  if variant_for_color == blank or variant_for_color.available == false
+                    assign is_sold_out = true
+                  endif
+                  assign is_current = false
+                  if is_sold_out == false and value == default_color
+                    assign is_current = true
+                  endif
+                -%}
+                <button
+                  type="button"
+                  class="xmas-l2__swatch"
+                  style="background: {{ swatch_hex }};"
+                  aria-pressed="{% if is_current %}true{% else %}false{% endif %}"
+                  title="{{ value | escape }}{% if is_sold_out %} (Out of Stock){% endif %}"
+                  {% if is_sold_out %}
+                    disabled
+                  {% else %}
+                    data-xmas-l2-swatch
+                    data-l2-color="{{ value | escape }}"
+                    data-l2-variant="{{ variant_for_color.id }}"
+                    data-l2-img="{{ swatch_image | image_url: width: 1200 }}"
+                    data-src="{{ swatch_image | image_url: width: 900 }}"
+                    data-srcset="{{ swatch_image | image_url: width: 450 }} 450w, {{ swatch_image | image_url: width: 900 }} 900w, {{ swatch_image | image_url: width: 1200 }} 1200w"
+                  {% endif %}
+                ></button>
+              {%- endfor -%}
+              <span class="xmas-l2__swatch-name" data-xmas-l2-label>{{ default_color | escape }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="xmas-l2__body">
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="xmas-l2__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.title != blank -%}
+            <h3 class="xmas-l2__title">{{ section.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if section.settings.subtitle != blank -%}
+            <p class="xmas-l2__desc">{{ section.settings.subtitle | escape }}</p>
+          {%- endif -%}
+
+          <div class="xmas-l2__price-row">
+            {%- if section.settings.price_now != blank -%}
+              <strong>{{ section.settings.price_now | escape }}</strong>
+            {%- endif -%}
+            {%- if section.settings.price_was != blank -%}
+              <s>{{ section.settings.price_was | escape }}</s>
+            {%- endif -%}
+            {%- if section.settings.price_chip != blank -%}
+              <span class="xmas-l2__tag">{{ section.settings.price_chip | escape }}</span>
+            {%- endif -%}
+          </div>
+          {%- if section.settings.finance_text != blank -%}
+            <p class="xmas-l2__note">{{ section.settings.finance_text | escape }}</p>
+          {%- endif -%}
+
+          <div class="xmas-mini-specs">
+            {%- for n in (1..4) -%}
+              {%- liquid
+                assign k_val = 'spec_' | append: n | append: '_value'
+                assign k_lbl = 'spec_' | append: n | append: '_label'
+                assign s_val = section.settings[k_val]
+                assign s_lbl = section.settings[k_lbl]
+              -%}
+              {%- if s_val != blank or s_lbl != blank -%}
+                <div>
+                  <strong>{{ s_val | escape }}</strong>
+                  <span>{{ s_lbl | escape }}</span>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          <div class="xmas-l2__actions">
+            {%- if section.settings.button_label != blank -%}
+              <a class="xmas-l2__cta" href="{{ l2_link }}" data-xmas-l2-cta data-l2-base="{{ l2_base | escape }}">{{ section.settings.button_label | escape }}</a>
+            {%- endif -%}
+            {%- if section.settings.note != blank -%}
+              <span class="xmas-l2__airline">{{ section.settings.note | escape }}</span>
+            {%- endif -%}
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Christmas L2 suitcase",
+  "tag": "div",
+  "class": "xmas-l2-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "header", "content": "Product" },
+    { "type": "product", "id": "product", "label": "L2 product", "info": "Used for color swatches, images, and the button link when link is empty." },
+    { "type": "image_picker", "id": "image", "label": "Fallback image", "info": "Used when the product has no media. Color swatches still swap to variant images when available." },
+    { "type": "text", "id": "default_color", "label": "Default selected color", "default": "Silver" },
+    { "type": "text", "id": "badge", "label": "Image badge", "default": "AUTO $100 OFF" },
+    { "type": "header", "content": "Copy" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "HOLIDAY TRAVEL GIFT · SMART CARRY-ON" },
+    { "type": "text", "id": "title", "label": "Title", "default": "AOTOS L2 Smart Rideable Suitcase" },
+    { "type": "textarea", "id": "subtitle", "label": "Description", "default": "20\" motorized carry-on with intelligent app control, ambient LED logo & removable 37V battery — built for holiday airport runs." },
+    { "type": "text", "id": "price_now", "label": "Price", "default": "$399" },
+    { "type": "text", "id": "price_was", "label": "Compare-at price", "default": "$499" },
+    { "type": "text", "id": "price_chip", "label": "Price chip", "default": "$100 Off Auto-Applied in Cart" },
+    { "type": "text", "id": "finance_text", "label": "Finance / review line", "default": "Or from $124.75 today with PayPal Pay in 4 · 4.95★ (66 reviews)", "info": "HTML not allowed. Use plain text." },
+    { "type": "header", "content": "Specs" },
+    { "type": "text", "id": "spec_1_value", "label": "Spec 1 value", "default": "31 L" },
+    { "type": "text", "id": "spec_1_label", "label": "Spec 1 label", "default": "Capacity" },
+    { "type": "text", "id": "spec_2_value", "label": "Spec 2 value", "default": "200W" },
+    { "type": "text", "id": "spec_2_label", "label": "Spec 2 label", "default": "Hub Motor" },
+    { "type": "text", "id": "spec_3_value", "label": "Spec 3 value", "default": "6.2 mph" },
+    { "type": "text", "id": "spec_3_label", "label": "Spec 3 label", "default": "6.2 mi Range" },
+    { "type": "text", "id": "spec_4_value", "label": "Spec 4 value", "default": "17.3 lbs" },
+    { "type": "text", "id": "spec_4_label", "label": "Spec 4 label", "default": "242 lbs Load" },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop L2 Suitcase" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "note", "label": "Note beside button", "default": "Removable battery · Check airline policy before flying" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 48 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 32 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 72 }
+  ],
+  "presets": [
+    {
+      "name": "Christmas L2 suitcase"
+    }
+  ]
+}
+{% endschema %}

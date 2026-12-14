@@ -201,4 +201,35 @@
       });
     });
   }
+
+  var l2Card = document.querySelector('[data-xmas-l2]');
+  if (l2Card) {
+    var l2Img = l2Card.querySelector('.xmas-l2__img, .xmas-l2__media img');
+    var l2Label = l2Card.querySelector('[data-xmas-l2-label]');
+    var l2Cta = l2Card.querySelector('[data-xmas-l2-cta]');
+    var l2Base = l2Cta ? (l2Cta.getAttribute('data-l2-base') || l2Cta.getAttribute('href') || '') : '';
+    var l2Swatches = Array.prototype.slice.call(l2Card.querySelectorAll('[data-xmas-l2-swatch]'));
+    l2Swatches.forEach(function (swatch) {
+      swatch.addEventListener('click', function () {
+        if (swatch.disabled) return;
+        l2Swatches.forEach(function (item) {
+          item.setAttribute('aria-pressed', item === swatch ? 'true' : 'false');
+        });
+        var color = swatch.getAttribute('data-l2-color') || '';
+        if (l2Label) l2Label.textContent = color;
+        if (l2Img) {
+          var src = swatch.getAttribute('data-src') || swatch.getAttribute('data-l2-img');
+          var srcset = swatch.getAttribute('data-srcset');
+          if (src) l2Img.src = src;
+          if (srcset) l2Img.setAttribute('srcset', srcset);
+          else l2Img.removeAttribute('srcset');
+          if (color) l2Img.alt = 'AOTOS L2 Smart Rideable Suitcase in ' + color;
+        }
+        if (l2Cta) {
+          var variantId = swatch.getAttribute('data-l2-variant');
+          if (variantId && l2Base) l2Cta.href = l2Base + (l2Base.indexOf('?') >= 0 ? '&' : '?') + 'variant=' + variantId;
+        }
+      });
+    });
+  }
 })();

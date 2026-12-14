@@ -169,6 +169,36 @@
         "padding_bottom_mobile": 104
       }
     },
+    "xmas_l2": {
+      "type": "xmas-l2",
+      "disabled": true,
+      "settings": {
+        "product": "l2-smart-rideable-suitcase",
+        "default_color": "Silver",
+        "badge": "AUTO $100 OFF",
+        "eyebrow": "HOLIDAY TRAVEL GIFT · SMART CARRY-ON",
+        "title": "AOTOS L2 Smart Rideable Suitcase",
+        "subtitle": "20\" motorized carry-on with intelligent app control, ambient LED logo & removable 37V battery — built for holiday airport runs.",
+        "price_now": "$399",
+        "price_was": "$499",
+        "price_chip": "$100 Off Auto-Applied in Cart",
+        "finance_text": "Or from $124.75 today with PayPal Pay in 4 · 4.95★ (66 reviews)",
+        "spec_1_value": "31 L",
+        "spec_1_label": "Capacity",
+        "spec_2_value": "200W",
+        "spec_2_label": "Hub Motor",
+        "spec_3_value": "6.2 mph",
+        "spec_3_label": "6.2 mi Range",
+        "spec_4_value": "17.3 lbs",
+        "spec_4_label": "242 lbs Load",
+        "button_label": "Shop L2 Suitcase",
+        "note": "Removable battery · Check airline policy before flying",
+        "padding_top": 24,
+        "padding_bottom": 48,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 72
+      }
+    },
     "xmas_standards": {
       "type": "xmas-standards",
       "settings": {
@@ -233,6 +263,7 @@
     "xmas_coupon",
     "xmas_lineup",
     "xmas_difference",
+    "xmas_l2",
     "xmas_standards",
     "xmas_reviews",
     "xmas_subscribe",
