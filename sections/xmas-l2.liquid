@@ -74,9 +74,10 @@
             <div class="xmas-l2__swatches" role="group" aria-label="L2 color variants">
               {%- for value in color_option.values -%}
                 {%- liquid
+                  assign color_name = value.name | default: value
                   assign variant_for_color = blank
                   for variant in l2.variants
-                    if variant.option1 == value or variant.option2 == value or variant.option3 == value
+                    if variant.option1 == color_name or variant.option2 == color_name or variant.option3 == color_name
                       assign variant_for_color = variant
                       break
                     endif
@@ -85,37 +86,46 @@
                   if variant_for_color != blank and variant_for_color.featured_media != blank
                     assign swatch_image = variant_for_color.featured_media.preview_image
                   endif
-                  assign swatch_hex = '#d4d4d8'
-                  assign value_key = value | downcase
-                  if value_key contains 'blue'
-                    assign swatch_hex = '#2b6cb0'
-                  elsif value_key contains 'gunmetal' or value_key contains 'grey' or value_key contains 'gray'
-                    assign swatch_hex = '#4b5563'
-                  elsif value_key contains 'pink'
-                    assign swatch_hex = '#f4a9b8'
-                  elsif value_key contains 'silver'
-                    assign swatch_hex = '#d4d4d8'
+                  assign swatch_bg = blank
+                  if value.swatch.image
+                    assign swatch_image_url = value.swatch.image | image_url: width: 50
+                    assign swatch_bg = 'url(' | append: swatch_image_url | append: ') center / cover'
+                  elsif value.swatch.color
+                    assign swatch_bg = 'rgb(' | append: value.swatch.color.rgb | append: ')'
+                  else
+                    assign value_key = color_name | downcase
+                    if value_key contains 'blue'
+                      assign swatch_bg = '#71c7e1'
+                    elsif value_key contains 'gunmetal' or value_key contains 'grey' or value_key contains 'gray'
+                      assign swatch_bg = '#55535a'
+                    elsif value_key contains 'pink'
+                      assign swatch_bg = '#ffc0cb'
+                    else
+                      assign swatch_bg = '#d3d3d3'
+                    endif
                   endif
                   assign is_sold_out = false
-                  if variant_for_color == blank or variant_for_color.available == false
+                  if value.available == false
+                    assign is_sold_out = true
+                  elsif variant_for_color == blank or variant_for_color.available == false
                     assign is_sold_out = true
                   endif
                   assign is_current = false
-                  if is_sold_out == false and value == default_color
+                  if is_sold_out == false and color_name == default_color
                     assign is_current = true
                   endif
                 -%}
                 <button
                   type="button"
                   class="xmas-l2__swatch"
-                  style="background: {{ swatch_hex }};"
+                  style="background: {{ swatch_bg }};"
                   aria-pressed="{% if is_current %}true{% else %}false{% endif %}"
-                  title="{{ value | escape }}{% if is_sold_out %} (Out of Stock){% endif %}"
+                  title="{{ color_name | escape }}{% if is_sold_out %} (Out of Stock){% endif %}"
                   {% if is_sold_out %}
                     disabled
                   {% else %}
                     data-xmas-l2-swatch
-                    data-l2-color="{{ value | escape }}"
+                    data-l2-color="{{ color_name | escape }}"
                     data-l2-variant="{{ variant_for_color.id }}"
                     data-l2-img="{{ swatch_image | image_url: width: 1200 }}"
                     data-src="{{ swatch_image | image_url: width: 900 }}"

@@ -1733,13 +1733,15 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
 
 .xmas-l2__swatch {
   position: relative;
-  width: calc(20 * var(--u));
-  height: calc(20 * var(--u));
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
   padding: 0;
   border: 2px solid #fff;
   border-radius: 50%;
   box-shadow: 0 0 0 1px #d4d4d8;
   cursor: pointer;
+  background-size: cover;
+  background-position: center;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
