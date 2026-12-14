@@ -171,6 +171,7 @@
     },
     "xmas_l2": {
       "type": "xmas-l2",
+      "disabled": true,
       "settings": {
         "product": "l2-smart-rideable-suitcase",
         "default_color": "Silver",
