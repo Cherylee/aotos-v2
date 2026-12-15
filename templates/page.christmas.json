@@ -227,6 +227,17 @@
         "padding_bottom_mobile": 104
       }
     },
+    "xmas_faq": {
+      "type": "xmas-faq",
+      "settings": {
+        "title": "Christmas Sale FAQ",
+        "subtitle": "Everything you need to know about the 10 Mini Drones giveaway, free gifts, codes, and US shipping.",
+        "padding_top": 60,
+        "padding_bottom": 68,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 52
+      }
+    },
     "xmas_subscribe": {
       "type": "xmas-subscribe",
       "settings": {
@@ -267,6 +278,7 @@
     "xmas_l2",
     "xmas_standards",
     "xmas_reviews",
+    "xmas_faq",
     "xmas_subscribe",
     "xmas_terms"
   ]
