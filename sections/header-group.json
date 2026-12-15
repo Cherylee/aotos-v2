@@ -203,7 +203,7 @@
           "type": "nav_link",
           "settings": {
             "title": "Home",
-            "link": "",
+            "link": "/",
             "show_xmas_icon": false,
             "badge_text": "",
             "badge_bg_color": "#ff6501",
