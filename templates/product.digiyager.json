@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -18,10 +27,10 @@
         "l2_intro": {
           "type": "l2_buy_notes",
           "settings": {
-            "promo_title": "$399 USD after $100 off",
-            "promo_sub": "Discount applied automatically in cart. Final total shown at checkout.",
+            "promo_title": "Unlock Exclusive VIP Holiday Offer",
+            "promo_sub": "",
             "promo_usd_only": true,
-            "chip_1": "Auto $100 Off",
+            "chip_1": "",
             "chip_2": "31 L Capacity",
             "chip_3": "Smart Control",
             "chip_4": "Sleek Tech Look",
@@ -139,7 +148,12 @@
           }
         }
       },
-      "block_order": ["item_space", "item_durable", "item_speed", "item_energy"],
+      "block_order": [
+        "item_space",
+        "item_durable",
+        "item_speed",
+        "item_energy"
+      ],
       "settings": {}
     },
     "l2_highlights": {
@@ -170,7 +184,11 @@
           }
         }
       },
-      "block_order": ["item_design", "item_light", "item_handle"],
+      "block_order": [
+        "item_design",
+        "item_light",
+        "item_handle"
+      ],
       "settings": {}
     },
     "l2_app": {
@@ -217,7 +235,12 @@
           }
         }
       },
-      "block_order": ["card_overview", "card_records", "card_lighting", "card_control"],
+      "block_order": [
+        "card_overview",
+        "card_records",
+        "card_lighting",
+        "card_control"
+      ],
       "settings": {
         "title": "Unlock Smarter<br>Travel with the App",
         "text": "Control your journey with the AOTOS app, enhancing your experience with smart connectivity and key features—smart travel controls at your fingertips",
@@ -230,20 +253,104 @@
     "l2_specs": {
       "type": "l2-specs",
       "blocks": {
-        "spec_size": { "type": "spec", "settings": { "title": "Size", "value": "14.2 x 9.9 x 21.7 in" } },
-        "spec_volume": { "type": "spec", "settings": { "title": "Volume", "value": "31 L" } },
-        "spec_battery": { "type": "spec", "settings": { "title": "Battery", "value": "37V, 2.5Ah" } },
-        "spec_motor": { "type": "spec", "settings": { "title": "Motor", "value": "200W" } },
-        "spec_charge": { "type": "spec", "settings": { "title": "Charging Time", "value": "3-4 hours" } },
-        "spec_weight": { "type": "spec", "settings": { "title": "Weight", "value": "17.3 lbs" } },
-        "spec_brake": { "type": "spec", "settings": { "title": "Brake", "value": "Electric Brake" } },
-        "spec_speed": { "type": "spec", "settings": { "title": "Max Speed", "value": "6.2 mph" } },
-        "spec_range": { "type": "spec", "settings": { "title": "Max Range", "value": "6.2 miles" } },
-        "spec_load": { "type": "spec", "settings": { "title": "Max Load", "value": "242 lbs" } },
-        "spec_tire_size": { "type": "spec", "settings": { "title": "Tire Size", "value": "4-inch" } },
-        "spec_ip": { "type": "spec", "settings": { "title": "IP Rating", "value": "IPX4" } },
-        "spec_tire": { "type": "spec", "settings": { "title": "Tire", "value": "4-inch solid tire" } },
-        "spec_material": { "type": "spec", "settings": { "title": "Material", "value": "ABS+PC" } }
+        "spec_size": {
+          "type": "spec",
+          "settings": {
+            "title": "Size",
+            "value": "14.2 x 9.9 x 21.7 in"
+          }
+        },
+        "spec_volume": {
+          "type": "spec",
+          "settings": {
+            "title": "Volume",
+            "value": "31 L"
+          }
+        },
+        "spec_battery": {
+          "type": "spec",
+          "settings": {
+            "title": "Battery",
+            "value": "37V, 2.5Ah"
+          }
+        },
+        "spec_motor": {
+          "type": "spec",
+          "settings": {
+            "title": "Motor",
+            "value": "200W"
+          }
+        },
+        "spec_charge": {
+          "type": "spec",
+          "settings": {
+            "title": "Charging Time",
+            "value": "3-4 hours"
+          }
+        },
+        "spec_weight": {
+          "type": "spec",
+          "settings": {
+            "title": "Weight",
+            "value": "17.3 lbs"
+          }
+        },
+        "spec_brake": {
+          "type": "spec",
+          "settings": {
+            "title": "Brake",
+            "value": "Electric Brake"
+          }
+        },
+        "spec_speed": {
+          "type": "spec",
+          "settings": {
+            "title": "Max Speed",
+            "value": "6.2 mph"
+          }
+        },
+        "spec_range": {
+          "type": "spec",
+          "settings": {
+            "title": "Max Range",
+            "value": "6.2 miles"
+          }
+        },
+        "spec_load": {
+          "type": "spec",
+          "settings": {
+            "title": "Max Load",
+            "value": "242 lbs"
+          }
+        },
+        "spec_tire_size": {
+          "type": "spec",
+          "settings": {
+            "title": "Tire Size",
+            "value": "4-inch"
+          }
+        },
+        "spec_ip": {
+          "type": "spec",
+          "settings": {
+            "title": "IP Rating",
+            "value": "IPX4"
+          }
+        },
+        "spec_tire": {
+          "type": "spec",
+          "settings": {
+            "title": "Tire",
+            "value": "4-inch solid tire"
+          }
+        },
+        "spec_material": {
+          "type": "spec",
+          "settings": {
+            "title": "Material",
+            "value": "ABS+PC"
+          }
+        }
       },
       "block_order": [
         "spec_size",
@@ -287,9 +394,16 @@
           }
         }
       },
-      "block_order": ["judge_me_reviews_review_widget"],
+      "block_order": [
+        "judge_me_reviews_review_widget"
+      ],
       "settings": {
-        "include_margins": true
+        "include_margins": true,
+        "bg_color": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
       }
     }
   },
