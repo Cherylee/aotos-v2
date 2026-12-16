@@ -1,0 +1,314 @@
+{{ 'support-maintenance-tips.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'support-maintenance-tips.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign err_count = 0
+  for block in section.blocks
+    if block.type == 'error_code' and block.settings.code != blank
+      assign err_count = err_count | plus: 1
+    endif
+  endfor
+  assign all_pill_label = section.settings.filter_all_label | default: 'All Codes'
+  if all_pill_label contains '('
+    assign all_pill_text = all_pill_label
+  else
+    assign all_pill_text = all_pill_label | append: ' (' | append: err_count | append: ')'
+  endif
+-%}
+
+<section
+  id="smtips-{{ section.id }}"
+  class="smtips-root"
+  data-smtips-root
+  style="--smtips-pt: {{ section.settings.padding_top | default: 48, allow_false: true }}; --smtips-pb: {{ section.settings.padding_bottom | default: 56, allow_false: true }}; --smtips-pt-m: {{ section.settings.padding_top_mobile | default: 72, allow_false: true }}; --smtips-pb-m: {{ section.settings.padding_bottom_mobile | default: 84, allow_false: true }};"
+>
+  <div class="smtips__shell">
+    <div class="smtips__head">
+      <div>
+        {%- if section.settings.title != blank -%}
+          <h2 class="smtips__title aotos-section-title">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtitle != blank -%}
+          <p class="smtips__subtitle">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="smtips__tabs" role="tablist" aria-label="{{ section.settings.title | default: 'Maintenance Tips' | escape }}">
+      <button
+        type="button"
+        class="smtips__tab is-active"
+        id="smtips-tab-battery-{{ section.id }}"
+        role="tab"
+        aria-selected="true"
+        aria-controls="smtips-panel-battery-{{ section.id }}"
+        data-smtips-tab="battery"
+      >
+        <span class="smtips__tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 44 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="35" height="22" rx="3" stroke="#8E8E93" stroke-width="2" fill="#FFFFFF"/>
+            <rect x="4.5" y="6.5" width="30" height="17" rx="1.5" stroke="#B8B8BE" stroke-width="1.2"/>
+            <path d="M37 11.5H39.5C40.6 11.5 41.5 12.4 41.5 13.5V16.5C41.5 17.6 40.6 18.5 39.5 18.5H37V11.5Z" stroke="#8E8E93" stroke-width="2" fill="#FFFFFF"/>
+            <path d="M10.5 10.5L15 15L10.5 19.5" stroke="#FF6501" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17.5 10.5L22 15L17.5 19.5" stroke="#FF6501" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24.5 10.5L29 15L24.5 19.5" stroke="#FF6501" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="smtips__tab-label">{{ section.settings.tab_battery_label | escape }}</span>
+        {%- if section.settings.tab_battery_badge != blank -%}
+          <span class="smtips__tab-badge">{{ section.settings.tab_battery_badge | escape }}</span>
+        {%- endif -%}
+      </button>
+
+      <button
+        type="button"
+        class="smtips__tab"
+        id="smtips-tab-errors-{{ section.id }}"
+        role="tab"
+        aria-selected="false"
+        aria-controls="smtips-panel-errors-{{ section.id }}"
+        data-smtips-tab="errors"
+      >
+        <span class="smtips__tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.4 4.2C16.5 2.2 19.5 2.2 20.6 4.2L31.4 23.6C32.5 25.6 31.1 28 28.8 28H7.2C4.9 28 3.5 25.6 4.6 23.6L15.4 4.2Z" stroke="#8E8E93" stroke-width="2.2" fill="#FFFFFF" stroke-linejoin="round"/>
+            <path d="M18 11.2V18.2" stroke="#FF6501" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="18" cy="22.8" r="1.5" fill="#FF6501"/>
+          </svg>
+        </span>
+        <span class="smtips__tab-label">{{ section.settings.tab_errors_label | escape }}</span>
+        {%- if section.settings.tab_errors_badge != blank -%}
+          <span class="smtips__tab-badge">{{ section.settings.tab_errors_badge | escape }}</span>
+        {%- endif -%}
+      </button>
+    </div>
+
+    <div
+      class="smtips__panel"
+      id="smtips-panel-battery-{{ section.id }}"
+      role="tabpanel"
+      aria-labelledby="smtips-tab-battery-{{ section.id }}"
+      data-smtips-panel="battery"
+    >
+      <div class="smtips__panel-top">
+        <div>
+          {%- if section.settings.battery_panel_title != blank -%}
+            <h3 class="smtips__panel-h3">{{ section.settings.battery_panel_title | escape }}</h3>
+          {%- endif -%}
+          {%- if section.settings.battery_panel_sub != blank -%}
+            <p class="smtips__panel-sub">{{ section.settings.battery_panel_sub | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="smtips__cards">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'battery_card' -%}
+            <div class="smtips__card" {{ block.shopify_attributes }}>
+              {%- if block.settings.kicker != blank -%}
+                <span class="smtips__card-kicker">{{ block.settings.kicker | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <h4>{{ block.settings.title | escape }}</h4>
+              {%- endif -%}
+              {%- if block.settings.body != blank -%}
+                {{ block.settings.body }}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if section.settings.callout_1 != blank or section.settings.callout_2 != blank -%}
+        <div class="smtips__callout">
+          {%- if section.settings.callout_1 != blank -%}
+            <div>{{ section.settings.callout_1 }}</div>
+          {%- endif -%}
+          {%- if section.settings.callout_2 != blank -%}
+            <div>{{ section.settings.callout_2 }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div
+      class="smtips__panel"
+      id="smtips-panel-errors-{{ section.id }}"
+      role="tabpanel"
+      aria-labelledby="smtips-tab-errors-{{ section.id }}"
+      data-smtips-panel="errors"
+      hidden
+    >
+      <div class="smtips__panel-top">
+        <div>
+          {%- if section.settings.errors_panel_title != blank -%}
+            <h3 class="smtips__panel-h3">{{ section.settings.errors_panel_title | escape }}</h3>
+          {%- endif -%}
+          {%- if section.settings.errors_panel_sub != blank -%}
+            <p class="smtips__panel-sub">{{ section.settings.errors_panel_sub | escape }}</p>
+          {%- endif -%}
+        </div>
+        <input
+          type="search"
+          class="smtips__search"
+          data-smtips-search
+          placeholder="{{ section.settings.search_placeholder | escape }}"
+          aria-label="{{ section.settings.search_placeholder | escape }}"
+        >
+      </div>
+
+      <div class="smtips__err-controls">
+        <div class="smtips__pills" role="group" aria-label="Filter error codes by category">
+          <button type="button" class="smtips__pill is-active" data-err-cat="all">{{ all_pill_text | escape }}</button>
+          {%- if section.settings.filter_battery_label != blank -%}
+            <button type="button" class="smtips__pill" data-err-cat="battery">{{ section.settings.filter_battery_label | escape }}</button>
+          {%- endif -%}
+          {%- if section.settings.filter_motor_label != blank -%}
+            <button type="button" class="smtips__pill" data-err-cat="motor">{{ section.settings.filter_motor_label | escape }}</button>
+          {%- endif -%}
+          {%- if section.settings.filter_controls_label != blank -%}
+            <button type="button" class="smtips__pill" data-err-cat="controls">{{ section.settings.filter_controls_label | escape }}</button>
+          {%- endif -%}
+          {%- if section.settings.filter_comms_label != blank -%}
+            <button type="button" class="smtips__pill" data-err-cat="comms">{{ section.settings.filter_comms_label | escape }}</button>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- assign has_quick = false -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'quick_tip' and block.settings.text != blank -%}
+          {%- assign has_quick = true -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if has_quick -%}
+        <div class="smtips__quickbar">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'quick_tip' and block.settings.text != blank -%}
+              <div class="smtips__quickchip" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="smtips__err-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'error_code' and block.settings.code != blank -%}
+            <article class="smtips__err-card" data-err-cat="{{ block.settings.category | default: 'battery' }}" {{ block.shopify_attributes }}>
+              <div class="smtips__err-top">
+                <span class="smtips__code">{{ block.settings.code | escape }}</span>
+                {%- if block.settings.name != blank -%}
+                  <span class="smtips__err-name">{{ block.settings.name | escape }}</span>
+                {%- endif -%}
+              </div>
+              {%- if block.settings.fix != blank -%}
+                <p class="smtips__err-fix">{{ block.settings.fix | escape }}</p>
+              {%- endif -%}
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <p class="smtips__empty" data-smtips-empty hidden>{{ section.settings.empty_text | escape }}</p>
+
+      {%- if section.settings.footer_note != blank or section.settings.footer_link_label != blank -%}
+        <div class="smtips__footer-note">
+          {%- if section.settings.footer_note != blank -%}
+            <span>{{ section.settings.footer_note | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.footer_link_label != blank -%}
+            <a href="{{ section.settings.footer_link | default: 'mailto:support@aotos.com' }}">{{ section.settings.footer_link_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Support maintenance tips",
+  "tag": "div",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Maintenance Tips" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Quick care, charging & fault diagnostics distilled from the FLUX T26 / T26 Pro & FLUX X26 / X26 Pro User Manuals." },
+    { "type": "header", "content": "Tabs" },
+    { "type": "text", "id": "tab_battery_label", "label": "Battery tab label", "default": "Batteries and Charging" },
+    { "type": "text", "id": "tab_battery_badge", "label": "Battery tab badge", "default": "Specs & Storage" },
+    { "type": "text", "id": "tab_errors_label", "label": "Errors tab label", "default": "Error Codes and Troubleshooting" },
+    { "type": "text", "id": "tab_errors_badge", "label": "Errors tab badge", "default": "E01 – E29" },
+    { "type": "header", "content": "Battery panel" },
+    { "type": "text", "id": "battery_panel_title", "label": "Battery panel title", "default": "Batteries and Charging Guide" },
+    { "type": "textarea", "id": "battery_panel_sub", "label": "Battery panel subtitle", "default": "Essential charging sequence, temperature limits, and storage care for FLUX e-bikes." },
+    { "type": "richtext", "id": "callout_1", "label": "Callout left", "default": "<p><strong>Use Original Charger &amp; Battery Only:</strong> Third-party chargers or modified voltage inputs can damage cells/BMS, void warranty, or pose a fire risk.</p>" },
+    { "type": "richtext", "id": "callout_2", "label": "Callout right", "default": "<p><strong>Stop Immediately If Damaged:</strong> Discontinue riding and charging right away if the battery shows visible casing damage, was dropped/crashed, leaks, or acts abnormally — never open the casing.</p>" },
+    { "type": "header", "content": "Errors panel" },
+    { "type": "text", "id": "errors_panel_title", "label": "Errors panel title", "default": "Display Error Codes & Troubleshooting" },
+    { "type": "textarea", "id": "errors_panel_sub", "label": "Errors panel subtitle", "default": "Look up fault codes shown on your AOTOS display and follow step-by-step checks before requesting service." },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search code or issue (e.g. E07, BMS)" },
+    { "type": "text", "id": "filter_all_label", "label": "Filter: All", "default": "All Codes" },
+    { "type": "text", "id": "filter_battery_label", "label": "Filter: Battery", "default": "Battery & Charging" },
+    { "type": "text", "id": "filter_motor_label", "label": "Filter: Motor", "default": "Motor & Controller" },
+    { "type": "text", "id": "filter_controls_label", "label": "Filter: Controls", "default": "Throttle & Brakes" },
+    { "type": "text", "id": "filter_comms_label", "label": "Filter: Comms", "default": "Comms & Sensors" },
+    { "type": "text", "id": "empty_text", "label": "Empty search text", "default": "No matching error code found. Try searching a code like E01, E07, E14 or clear filters." },
+    { "type": "text", "id": "footer_note", "label": "Footer note", "default": "Error code still showing after inspection? Share your fault code & frame SN with AOTOS Care." },
+    { "type": "text", "id": "footer_link_label", "label": "Footer link label", "default": "Contact Support (support@aotos.com · 888-330-3799)" },
+    { "type": "url", "id": "footer_link", "label": "Footer link" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 56 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 72 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 84 }
+  ],
+  "blocks": [
+    {
+      "type": "battery_card",
+      "name": "Battery card",
+      "settings": [
+        { "type": "text", "id": "kicker", "label": "Kicker", "default": "Step-by-Step Sequence" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Safe Charging & Unplugging Order" },
+        { "type": "richtext", "id": "body", "label": "Body", "default": "<ul><li>Switch the battery to <strong>OFF (O)</strong> before charging.</li></ul>" }
+      ]
+    },
+    {
+      "type": "quick_tip",
+      "name": "Quick tip",
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Tip text", "default": "<p><strong>Safety First:</strong> Power off the bike before checking connectors.</p>" }
+      ]
+    },
+    {
+      "type": "error_code",
+      "name": "Error code",
+      "settings": [
+        { "type": "text", "id": "code", "label": "Code", "default": "E01" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Cell / Total Overvoltage" },
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "options": [
+            { "value": "battery", "label": "Battery & Charging" },
+            { "value": "motor", "label": "Motor & Controller" },
+            { "value": "controls", "label": "Throttle & Brakes" },
+            { "value": "comms", "label": "Comms & Sensors" }
+          ],
+          "default": "battery"
+        },
+        { "type": "textarea", "id": "fix", "label": "Fix steps", "default": "1. Unplug the charger immediately and turn off the battery." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Support maintenance tips"
+    }
+  ]
+}
+{% endschema %}

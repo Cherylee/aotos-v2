@@ -8,225 +8,558 @@
  * ------------------------------------------------------------
  */
 {
-  "sections": {
-    "support_hero": {
-      "type": "blog-list-hero",
-      "settings": {
-        "image": "shopify://shop_images/06d1be0c-78c1-425f-9d03-366508268d4a.webp",
-        "image_fit": "adapt",
-        "image_mobile": "shopify://shop_images/2db3c888-5338-422c-b514-0e5ddb166523.webp",
-        "image_position": "center",
-        "image_alt": "AOTOS Support Center",
-        "content_align": "left",
-        "content_valign": "center",
-        "mobile_center": true,
-        "title": "AOTOS Support Center",
-        "title_size": 42,
-        "title_size_mobile": 56,
-        "title_weight": "700",
-        "title_color": "#ffffff",
-        "subtitle": "<p>Find expert advice, troubleshooting steps, and inspiration to get the most out of your AOTOS products.</p>",
-        "subtitle_color": "#ffffff",
-        "overlay": 20
-      }
-    },
-    "support_app": {
-      "type": "support-app-download",
-      "settings": {
-        "video_desktop": "shopify://files/videos/fh2q90pg.mp4",
-        "video_mobile": "shopify://files/videos/fh2q90pg.mp4",
-        "background_color": "#000000",
-        "overlay_opacity": 5,
-        "subheading": "Your ride connected",
-        "heading": "AOTOS APP",
-        "description": "Track your rides, adjust your settings, and stay connected—all in one place. The AOTOS app puts control in your hands.",
-        "links_label": "Download Here:",
-        "google_play_link": "https://play.google.com/store/apps/details?id=com.dt.smart.aotos&hl=ln",
-        "google_play_badge": "shopify://shop_images/store-googleplay.avif",
-        "app_store_link": "https://apps.apple.com/us/app/aotos/id6743829984",
-        "app_store_badge": "shopify://shop_images/store-apple.avif"
-      }
-    },
-    "support_filter": {
-      "type": "support-product-filter",
-      "settings": {
-        "show_all": true,
-        "padding_top": 80,
-        "padding_bottom": 0,
-        "padding_top_mobile": 88,
-        "padding_bottom_mobile": 0,
-        "default_filter": "all"
-      }
-    },
-    "support_manuals": {
-      "type": "support-manual",
-      "blocks": {
-        "manual_item_mDBjiE": {
-          "type": "manual_item",
-          "settings": {
-            "title": "FLUX T26 Series User Manual",
-            "description": "PDF (4.62 MB）",
-            "related_product": "",
-            "file_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/FLUX_T26_Series_User_Manual.pdf?v=1794884688"
-          }
-        },
-        "manual_1": {
-          "type": "manual_item",
-          "settings": {
-            "title": "FLUX X26 Series User Manual",
-            "description": "PDF (9.49 MB)",
-            "related_product": "flux-x26-pro",
-            "file_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/B010030973__compressed.pdf?v=1774277236"
-          }
-        },
-        "manual_2": {
-          "type": "manual_item",
-          "settings": {
-            "title": "AOTOS L2 User Manual",
-            "description": "PDF (1.39 MB)",
-            "related_product": "l2-smart-rideable-suitcase",
-            "file_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/AOTOS_L2_User_Manual.pdf?v=1743152039"
-          }
-        }
-      },
-      "block_order": [
-        "manual_item_mDBjiE",
-        "manual_1",
-        "manual_2"
-      ],
-      "settings": {
-        "title": "User Manuals & Guides",
-        "padding_top": 44,
-        "padding_bottom": 44,
-        "padding_top_mobile": 60,
-        "padding_bottom_mobile": 60
-      }
-    },
-    "support_faq": {
-      "type": "aotos-flux-faq",
-      "blocks": {
-        "faq_1": {
-          "type": "faq_item",
-          "settings": {
-            "question": "When will my order ship?",
-            "related_product": "",
-            "answer": "<p>Orders are typically processed within 1–2 business days. Once shipped, delivery usually takes 3–7 business days depending on your location.</p>"
-          }
-        },
-        "faq_2": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Do you ship within the United States?",
-            "related_product": "",
-            "answer": "<p>Yes, we currently ship within the U.S. from our local warehouses to ensure faster delivery and better service.</p>"
-          }
-        },
-        "faq_3": {
-          "type": "faq_item",
-          "settings": {
-            "question": "How can I track my order?",
-            "related_product": "",
-            "answer": "<p>Once your order ships, you will receive a confirmation email with a tracking number. You can use it to monitor your delivery status.</p>"
-          }
-        },
-        "faq_4": {
-          "type": "faq_item",
-          "settings": {
-            "question": "What is your return policy?",
-            "related_product": "",
-            "answer": "<p>We offer a 30-day return policy. Eligibility, return shipping, and applicable fees are detailed in our Return and Refund Policy. Please contact our support team before initiating a return.</p>"
-          }
-        },
-        "faq_5": {
-          "type": "faq_item",
-          "settings": {
-            "question": "What warranty do your products come with?",
-            "related_product": "",
-            "answer": "<p>FLUX X26, X26 Pro, and T26 eBike main parts are covered for 2 years. Other components and wear parts have different terms. Other products have model-specific coverage; see our Warranty Policy for details.</p>"
-          }
-        },
-        "faq_6": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Do your eBikes require assembly?",
-            "related_product": "",
-            "answer": "<p>Some minor assembly may be required (such as installing handlebars or pedals). Detailed instructions are included, and most setups take 15–30 minutes.</p>"
-          }
-        },
-        "faq_7": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Are your products street legal?",
-            "related_product": "",
-            "answer": "<p>Yes. Our eBikes ship in a Class 2 configuration with a 20 mph limit. Street and trail rules vary by location, so please check local regulations before riding or changing speed settings.</p>"
-          }
-        },
-        "faq_8": {
-          "type": "faq_item",
-          "settings": {
-            "question": "How do I unlock or connect my device?",
-            "related_product": "",
-            "answer": "<p>You can connect your AOTOS product via our mobile app for features like unlocking, tracking, and system updates. Instructions are included in the user manual.</p>"
-          }
-        },
-        "faq_9": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Can I update the system (OTA updates)?",
-            "related_product": "",
-            "answer": "<p>Yes, supported models receive over-the-air (OTA) updates through the AOTOS app, allowing continuous improvements and new features.</p>"
-          }
-        },
-        "faq_10": {
-          "type": "faq_item",
-          "settings": {
-            "question": "How can I contact customer support?",
-            "related_product": "",
-            "answer": "<p>You can reach our support team via email at support@aotos.com or call 888-330-3799. Please see the contact details on this page for current service hours.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "faq_1",
-        "faq_2",
-        "faq_3",
-        "faq_4",
-        "faq_5",
-        "faq_6",
-        "faq_7",
-        "faq_8",
-        "faq_9",
-        "faq_10"
-      ],
-      "settings": {
-        "faq_title": "Frequently Asked Questions",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
-      }
-    },
-    "support_contact": {
-      "type": "support-contact-features",
-      "settings": {
-        "title": "Customer Support",
-        "description": "We’re here to help with any questions about your order, products, or after-sales service.",
-        "email": "support@aotos.com",
-        "phone": "888-330-3799",
-        "hours": "Mon–Fri, 9:00 AM–6:00 PM ET",
-        "padding_top": 44,
-        "padding_bottom": 44,
-        "padding_top_mobile": 120,
-        "padding_bottom_mobile": 120
-      }
-    }
-  },
-  "order": [
-    "support_hero",
-    "support_app",
-    "support_filter",
-    "support_manuals",
-    "support_faq",
-    "support_contact"
-  ]
+    "sections":  {
+                     "support_hero":  {
+                                          "type":  "blog-list-hero",
+                                          "settings":  {
+                                                           "image":  "shopify://shop_images/06d1be0c-78c1-425f-9d03-366508268d4a.webp",
+                                                           "image_fit":  "adapt",
+                                                           "image_mobile":  "shopify://shop_images/2db3c888-5338-422c-b514-0e5ddb166523.webp",
+                                                           "image_position":  "center",
+                                                           "image_alt":  "AOTOS Support Center",
+                                                           "content_align":  "left",
+                                                           "content_valign":  "center",
+                                                           "mobile_center":  true,
+                                                           "title":  "AOTOS Support Center",
+                                                           "title_size":  42,
+                                                           "title_size_mobile":  56,
+                                                           "title_weight":  "700",
+                                                           "title_color":  "#ffffff",
+                                                           "subtitle":  "\u003cp\u003eFind expert advice, troubleshooting steps, and inspiration to get the most out of your AOTOS products.\u003c/p\u003e",
+                                                           "subtitle_color":  "#ffffff",
+                                                           "overlay":  20
+                                                       }
+                                      },
+                     "support_app":  {
+                                         "type":  "support-app-download",
+                                         "settings":  {
+                                                          "video_desktop":  "shopify://files/videos/fh2q90pg.mp4",
+                                                          "video_mobile":  "shopify://files/videos/fh2q90pg.mp4",
+                                                          "background_color":  "#000000",
+                                                          "overlay_opacity":  5,
+                                                          "subheading":  "Your ride connected",
+                                                          "heading":  "AOTOS APP",
+                                                          "description":  "Track your rides, adjust your settings, and stay connected—all in one place. The AOTOS app puts control in your hands.",
+                                                          "links_label":  "Download Here:",
+                                                          "google_play_link":  "https://play.google.com/store/apps/details?id=com.dt.smart.aotos\u0026hl=ln",
+                                                          "google_play_badge":  "shopify://shop_images/store-googleplay.avif",
+                                                          "app_store_link":  "https://apps.apple.com/us/app/aotos/id6743829984",
+                                                          "app_store_badge":  "shopify://shop_images/store-apple.avif"
+                                                      }
+                                     },
+                     "support_filter":  {
+                                            "type":  "support-product-filter",
+                                            "settings":  {
+                                                             "show_all":  true,
+                                                             "padding_top":  80,
+                                                             "padding_bottom":  0,
+                                                             "padding_top_mobile":  88,
+                                                             "padding_bottom_mobile":  0,
+                                                             "default_filter":  "all"
+                                                         }
+                                        },
+                     "support_manuals":  {
+                                             "type":  "support-manual",
+                                             "blocks":  {
+                                                            "manual_item_mDBjiE":  {
+                                                                                       "type":  "manual_item",
+                                                                                       "settings":  {
+                                                                                                        "title":  "FLUX T26 Series User Manual",
+                                                                                                        "description":  "PDF (4.62 MB）",
+                                                                                                        "related_product":  "",
+                                                                                                        "file_url":  "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/FLUX_T26_Series_User_Manual.pdf?v=1794884688"
+                                                                                                    }
+                                                                                   },
+                                                            "manual_1":  {
+                                                                             "type":  "manual_item",
+                                                                             "settings":  {
+                                                                                              "title":  "FLUX X26 Series User Manual",
+                                                                                              "description":  "PDF (9.49 MB)",
+                                                                                              "related_product":  "flux-x26-pro",
+                                                                                              "file_url":  "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/B010030973__compressed.pdf?v=1774277236"
+                                                                                          }
+                                                                         },
+                                                            "manual_2":  {
+                                                                             "type":  "manual_item",
+                                                                             "settings":  {
+                                                                                              "title":  "AOTOS L2 User Manual",
+                                                                                              "description":  "PDF (1.39 MB)",
+                                                                                              "related_product":  "l2-smart-rideable-suitcase",
+                                                                                              "file_url":  "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/AOTOS_L2_User_Manual.pdf?v=1743152039"
+                                                                                          }
+                                                                         }
+                                                        },
+                                             "block_order":  [
+                                                                 "manual_item_mDBjiE",
+                                                                 "manual_1",
+                                                                 "manual_2"
+                                                             ],
+                                             "settings":  {
+                                                              "title":  "User Manuals \u0026 Guides",
+                                                              "padding_top":  44,
+                                                              "padding_bottom":  44,
+                                                              "padding_top_mobile":  60,
+                                                              "padding_bottom_mobile":  60
+                                                          }
+                                         },
+                     "support_faq":  {
+                                         "type":  "aotos-flux-faq",
+                                         "blocks":  {
+                                                        "faq_1":  {
+                                                                      "type":  "faq_item",
+                                                                      "settings":  {
+                                                                                       "question":  "When will my order ship?",
+                                                                                       "related_product":  "",
+                                                                                       "answer":  "\u003cp\u003eOrders are typically processed within 1–2 business days. Once shipped, delivery usually takes 3–7 business days depending on your location.\u003c/p\u003e"
+                                                                                   }
+                                                                  },
+                                                        "faq_2":  {
+                                                                      "type":  "faq_item",
+                                                                      "settings":  {
+                                                                                       "question":  "Do you ship within the United States?",
+                                                                                       "related_product":  "",
+                                                                                       "answer":  "\u003cp\u003eYes, we currently ship within the U.S. from our local warehouses to ensure faster delivery and better service.\u003c/p\u003e"
+                                                                                   }
+                                                                  },
+                                                        "faq_3":  {
+                                                                      "type":  "faq_item",
+                                                                      "settings":  {
+                                                                                       "question":  "How can I track my order?",
+                                                                                       "related_product":  "",
+                                                                                       "answer":  "\u003cp\u003eOnce your order ships, you will receive a confirmation email with a tracking number. You can use it to monitor your delivery status.\u003c/p\u003e"
+                                                                                   }
+                                                                  },
+                                                        "faq_4":  {
+                                                                      "type":  "faq_item",
+                                                                      "settings":  {
+                                                                                       "question":  "What is your return policy?",
+                                                                                       "related_product":  "",
+                                                                                       "answer":  "\u003cp\u003eWe offer a 30-day return policy. Eligibility, return shipping, and applicable fees are detailed in our Return and Refund Policy. Please contact our support team before initiating a return.\u003c/p\u003e"
+                                                                                   }
+                                                                  },
+                                                        "faq_5":  {
+                                                                      "type":  "faq_item",
+                                                                      "settings":  {
+                                                                                       "question":  "What warranty do your products come with?",
+                                                                                       "related_product":  "",
+                                                                                       "answer":  "\u003cp\u003eFLUX X26, X26 Pro, and T26 eBike main parts are covered for 2 years. Other components and wear parts have different terms. Other products have model-specific coverage; see our Warranty Policy for details.\u003c/p\u003e"
+                                                                                   }
+                                                                  },
+                                                        "faq_6":  {
+                                                                      "type":  "faq_item",
+                                                                      "settings":  {
+                                                                                       "question":  "Do your eBikes require assembly?",
+                                                                                       "related_product":  "",
+                                                                                       "answer":  "\u003cp\u003eSome minor assembly may be required (such as installing handlebars or pedals). Detailed instructions are included, and most setups take 15–30 minutes.\u003c/p\u003e"
+                                                                                   }
+                                                                  },
+                                                        "faq_7":  {
+                                                                      "type":  "faq_item",
+                                                                      "settings":  {
+                                                                                       "question":  "Are your products street legal?",
+                                                                                       "related_product":  "",
+                                                                                       "answer":  "\u003cp\u003eYes. Our eBikes ship in a Class 2 configuration with a 20 mph limit. Street and trail rules vary by location, so please check local regulations before riding or changing speed settings.\u003c/p\u003e"
+                                                                                   }
+                                                                  },
+                                                        "faq_8":  {
+                                                                      "type":  "faq_item",
+                                                                      "settings":  {
+                                                                                       "question":  "How do I unlock or connect my device?",
+                                                                                       "related_product":  "",
+                                                                                       "answer":  "\u003cp\u003eYou can connect your AOTOS product via our mobile app for features like unlocking, tracking, and system updates. Instructions are included in the user manual.\u003c/p\u003e"
+                                                                                   }
+                                                                  },
+                                                        "faq_9":  {
+                                                                      "type":  "faq_item",
+                                                                      "settings":  {
+                                                                                       "question":  "Can I update the system (OTA updates)?",
+                                                                                       "related_product":  "",
+                                                                                       "answer":  "\u003cp\u003eYes, supported models receive over-the-air (OTA) updates through the AOTOS app, allowing continuous improvements and new features.\u003c/p\u003e"
+                                                                                   }
+                                                                  },
+                                                        "faq_10":  {
+                                                                       "type":  "faq_item",
+                                                                       "settings":  {
+                                                                                        "question":  "How can I contact customer support?",
+                                                                                        "related_product":  "",
+                                                                                        "answer":  "\u003cp\u003eYou can reach our support team via email at support@aotos.com or call 888-330-3799. Please see the contact details on this page for current service hours.\u003c/p\u003e"
+                                                                                    }
+                                                                   }
+                                                    },
+                                         "block_order":  [
+                                                             "faq_1",
+                                                             "faq_2",
+                                                             "faq_3",
+                                                             "faq_4",
+                                                             "faq_5",
+                                                             "faq_6",
+                                                             "faq_7",
+                                                             "faq_8",
+                                                             "faq_9",
+                                                             "faq_10"
+                                                         ],
+                                         "settings":  {
+                                                          "faq_title":  "Frequently Asked Questions",
+                                                          "padding_top":  40,
+                                                          "padding_bottom":  40,
+                                                          "padding_top_mobile":  48,
+                                                          "padding_bottom_mobile":  48
+                                                      }
+                                     },
+                     "support_contact":  {
+                                             "type":  "support-contact-features",
+                                             "settings":  {
+                                                              "title":  "Customer Support",
+                                                              "description":  "We’re here to help with any questions about your order, products, or after-sales service.",
+                                                              "email":  "support@aotos.com",
+                                                              "phone":  "888-330-3799",
+                                                              "hours":  "Mon–Fri, 9:00 AM–6:00 PM ET",
+                                                              "padding_top":  44,
+                                                              "padding_bottom":  44,
+                                                              "padding_top_mobile":  120,
+                                                              "padding_bottom_mobile":  120
+                                                          }
+                                         },
+                     "support_maintenance_tips":  {
+                                                      "type":  "support-maintenance-tips",
+                                                      "blocks":  {
+                                                                     "battery_bat_seq":  {
+                                                                                             "settings":  {
+                                                                                                              "kicker":  "Step-by-Step Sequence",
+                                                                                                              "title":  "Safe Charging \u0026 Unplugging Order",
+                                                                                                              "body":  "\u003cul\u003e\u003cli\u003eSwitch the battery to \u003cstrong\u003eOFF (O)\u003c/strong\u003e and turn off the display before charging, installing, or removing the pack to prevent terminal short circuits.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003ePlug in:\u003c/strong\u003e Connect charger to the \u003cstrong\u003ebattery port first\u003c/strong\u003e, then plug into the 100–240V AC wall outlet.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eUnplug:\u003c/strong\u003e Once the indicator turns \u003cstrong\u003egreen\u003c/strong\u003e, unplug from the \u003cstrong\u003ewall outlet first\u003c/strong\u003e, then disconnect from the battery.\u003c/li\u003e\u003cli\u003eCharge for at least 6 hours when empty, and \u003cstrong\u003edo not charge overnight\u003c/strong\u003e to avoid overheating.\u003c/li\u003e\u003c/ul\u003e"
+                                                                                                          },
+                                                                                             "type":  "battery_card"
+                                                                                         },
+                                                                     "battery_bat_env":  {
+                                                                                             "settings":  {
+                                                                                                              "kicker":  "Environment \u0026 Placement",
+                                                                                                              "title":  "Temperature Range \u0026 Charger Care",
+                                                                                                              "body":  "\u003cul\u003e\u003cli\u003e\u003cstrong\u003eCharging \u0026amp; riding window:\u003c/strong\u003e Ambient temperature must be between \u003cstrong\u003e4°C (39°F) and 40°C (104°F)\u003c/strong\u003e. Never charge outside this range.\u003c/li\u003e\u003cli\u003ePlace the charger indoors on a \u003cstrong\u003ehard, flat, dry, ventilated\u003c/strong\u003e surface — never cover it or use it upside down (keep indicator light facing up).\u003c/li\u003e\u003cli\u003eAlways pull by the plug housing rather than yanking cables. Stop immediately if the charger becomes too hot to touch or emits an odor.\u003c/li\u003e\u003c/ul\u003e"
+                                                                                                          },
+                                                                                             "type":  "battery_card"
+                                                                                         },
+                                                                     "battery_bat_store":  {
+                                                                                               "settings":  {
+                                                                                                                "kicker":  "Storage \u0026 Wake-Up",
+                                                                                                                "title":  "Short-Term vs. Long-Term Storage (\u003e 2 Weeks)",
+                                                                                                                "body":  "\u003cul\u003e\u003cli\u003e\u003cstrong\u003eUp to 2 weeks idle:\u003c/strong\u003e Keep the battery fully charged and ensure the bike switch and lights are turned off.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eOver 2 weeks idle:\u003c/strong\u003e Charge or discharge to ~\u003cstrong\u003e75% capacity\u003c/strong\u003e, store indoors in a dry space at \u003cstrong\u003e10°C – 25°C (50°F – 77°F)\u003c/strong\u003e, and check/top up to ~75% monthly.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eFLUX X26 / X26 Pro tip:\u003c/strong\u003e If stored without riding for \u003cstrong\u003emore than 5 days\u003c/strong\u003e, press the battery power button to wake it before powering on the bike.\u003c/li\u003e\u003c/ul\u003e"
+                                                                                                            },
+                                                                                               "type":  "battery_card"
+                                                                                           },
+                                                                     "battery_bat_mount":  {
+                                                                                               "settings":  {
+                                                                                                                "kicker":  "Mounting \u0026 Handling",
+                                                                                                                "title":  "Removal, Installation \u0026 Transport",
+                                                                                                                "body":  "\u003cul\u003e\u003cli\u003e\u003cstrong\u003eInstall cleanly:\u003c/strong\u003e Align battery with frame guide rails and push gently — never force it. Lift slightly with both hands to verify it is seated, then \u003cstrong\u003elock with the key\u003c/strong\u003e.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eProtect terminals:\u003c/strong\u003e When removed, never touch the bottom \u003cstrong\u003e+ / −\u003c/strong\u003e terminals and keep connectors clean and dust-free.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eRack transport:\u003c/strong\u003e Always remove the battery and carry it inside your vehicle; never transport the e-bike on an exterior rack in rain.\u003c/li\u003e\u003c/ul\u003e"
+                                                                                                            },
+                                                                                               "type":  "battery_card"
+                                                                                           },
+                                                                     "quick_tip_safety":  {
+                                                                                              "settings":  {
+                                                                                                               "text":  "\u003cp\u003e\u003cstrong\u003eSafety First:\u003c/strong\u003e Power off the bike before checking or reseating connectors — never hot-plug the display.\u003c/p\u003e"
+                                                                                                           },
+                                                                                              "type":  "quick_tip"
+                                                                                          },
+                                                                     "quick_tip_bms":  {
+                                                                                           "settings":  {
+                                                                                                            "text":  "\u003cp\u003e\u003cstrong\u003eNo Battery % Shown:\u003c/strong\u003e Press battery power button to wake BMS (if stored \u0026gt;5 days on X26) and inspect BMS pins.\u003c/p\u003e"
+                                                                                                        },
+                                                                                           "type":  "quick_tip"
+                                                                                       },
+                                                                     "quick_tip_tire":  {
+                                                                                            "settings":  {
+                                                                                                             "text":  "\u003cp\u003e\u003cstrong\u003eRed Tire Pressure Alert (X26):\u003c/strong\u003e Inflate tires to recommended 25–30 PSI (1.7–2.0 bar).\u003c/p\u003e"
+                                                                                                         },
+                                                                                            "type":  "quick_tip"
+                                                                                        },
+                                                                     "err_e01":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Unplug the charger immediately and turn off the battery. 2. If persistent, the battery pack requires factory inspection/replacement.",
+                                                                                                      "code":  "E01",
+                                                                                                      "name":  "Cell / Total Overvoltage",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e02":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Check controller for water ingress/damage. 2. Inspect motor-to-controller wiring. 3. Replace controller if hardware, current sampling, or temp circuit fails.",
+                                                                                                      "code":  "E02",
+                                                                                                      "name":  "Controller Failure",
+                                                                                                      "category":  "motor"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e03":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Stop riding and let the bike rest/cool to recover. 2. If unrecoverable, the controller temperature sensor or circuit needs replacement.",
+                                                                                                      "code":  "E03",
+                                                                                                      "name":  "Controller Overheat Protection (MOS)",
+                                                                                                      "category":  "motor"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e04":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Check display/instrument communication harness for loose plugs or damage. 2. Replace display or controller if communication circuit is damaged.",
+                                                                                                      "code":  "E04",
+                                                                                                      "name":  "MC Communication Failure (Display ↔ Controller)",
+                                                                                                      "category":  "comms"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e05":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Inspect motor Hall wiring harness for pin/cable damage. 2. Replace motor/Hall board or controller Hall terminal if damaged.",
+                                                                                                      "code":  "E05",
+                                                                                                      "name":  "Motor Hall Sensor Fault",
+                                                                                                      "category":  "motor"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e06":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Confirm throttle twist grip springs back freely and isn\u0027t stuck. 2. Inspect throttle cable harness. 3. Replace throttle assembly or instrument panel if faulty.",
+                                                                                                      "code":  "E06",
+                                                                                                      "name":  "Throttle Fault",
+                                                                                                      "category":  "controls"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e07":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Check both levers (left = front, right = rear) for sticking and restore position. 2. Inspect brake sensor wires. 3. Replace damaged brake lever or display circuit.",
+                                                                                                      "code":  "E07",
+                                                                                                      "name":  "Brake Lever Cut-Off Failure (Left / Right)",
+                                                                                                      "category":  "controls"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e08":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Verify you are using the original model-matched charger and check it for overcurrent. 2. Reduce excessive riding load/speed and let system stabilize.",
+                                                                                                      "code":  "E08",
+                                                                                                      "name":  "Overcurrent Charging",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e09":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Inspect the charging port and plug for dust, debris, or foreign objects before plugging in the original AOTOS charger.",
+                                                                                                      "code":  "E09",
+                                                                                                      "name":  "Charger / Charging Port Obstruction",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e10":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Power OFF battery and inspect communication harness/terminals. 2. Ensure an original AOTOS battery pack is fitted (replace any third-party pack). 3. Replace BMS/battery or controller if damaged.",
+                                                                                                      "code":  "E10",
+                                                                                                      "name":  "BMS Communication Failure",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e11":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Battery thermal sensor hardware fault detected — stop using/charging and contact AOTOS support for BMS or battery replacement.",
+                                                                                                      "code":  "E11",
+                                                                                                      "name":  "Battery Temperature Sensor Anomaly",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e14":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Move battery indoors to normal temperature (4°C – 40°C / 39°F – 104°F) to recover before charging. 2. Replace BMS/battery if fault persists at room temperature.",
+                                                                                                      "code":  "E14",
+                                                                                                      "name":  "Charging at Low Temperature",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e15":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Unplug charger immediately and let battery rest/cool in a ventilated area. 2. If unrecoverable, battery temp sensor or BMS requires replacement.",
+                                                                                                      "code":  "E15",
+                                                                                                      "name":  "Overcharge Overheating",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e17":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "1. Turn off power and let bike rest to recover. 2. If fault returns, BMS voltage/temp acquisition circuit or battery pack needs replacement.",
+                                                                                                      "code":  "E17",
+                                                                                                      "name":  "Overvoltage Discharge",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e18":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Battery voltage dropped below safe threshold — switch battery OFF, connect the original AOTOS charger indoors, and fully recharge.",
+                                                                                                      "code":  "E18",
+                                                                                                      "name":  "Low Voltage / Undervoltage Protection",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e19":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Close and restart the AOTOS App, or reset the vehicle\u0027s Bluetooth module and re-pair your device.",
+                                                                                                      "code":  "E19",
+                                                                                                      "name":  "Bluetooth Failure",
+                                                                                                      "category":  "comms"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e21":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Power off and inspect the torque/pedal sensor communication lines and connectors for looseness or pinched wires.",
+                                                                                                      "code":  "E21",
+                                                                                                      "name":  "Torque Sensor Voltage / Pedal Frequency Abnormal",
+                                                                                                      "category":  "controls"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e22":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Move bike into normal ambient temperature (4°C – 40°C / 39°F – 104°F) and inspect the speed sensor communication line.",
+                                                                                                      "code":  "E22",
+                                                                                                      "name":  "Low Temperature Discharge",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e23":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Unplug charger, power down bike, verify original charger/battery model compatibility, and contact support if warning persists.",
+                                                                                                      "code":  "E23",
+                                                                                                      "name":  "Overvoltage Protection",
+                                                                                                      "category":  "battery"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e24":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Controller thermal sensor fault — avoid heavy loads and contact AOTOS technical support for controller testing/replacement.",
+                                                                                                      "code":  "E24",
+                                                                                                      "name":  "Controller Temperature Sensor Failure",
+                                                                                                      "category":  "motor"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e25":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Pause riding (especially after steep hills or sustained Boost mode) and allow the hub motor to cool before continuing.",
+                                                                                                      "code":  "E25",
+                                                                                                      "name":  "Motor Overheat Protection",
+                                                                                                      "category":  "motor"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e26":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Internal motor temperature sensor fault — contact AOTOS support with your model and serial number for inspection.",
+                                                                                                      "code":  "E26",
+                                                                                                      "name":  "Motor Temperature Sensor Failure",
+                                                                                                      "category":  "motor"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e27":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Stop riding immediately; check motor phase wire plugs between motor and controller for looseness or heat damage and seek service.",
+                                                                                                      "code":  "E27",
+                                                                                                      "name":  "Motor Phase Failure",
+                                                                                                      "category":  "motor"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 },
+                                                                     "err_e29":  {
+                                                                                     "settings":  {
+                                                                                                      "fix":  "Auto light sensor fault — toggle headlights manually via the AOTOS App (or long-press \"+\" on FLUX T26 / press Headlight button on FLUX X26) and contact support if needed.",
+                                                                                                      "code":  "E29",
+                                                                                                      "name":  "Light Sensor Failure",
+                                                                                                      "category":  "comms"
+                                                                                                  },
+                                                                                     "type":  "error_code"
+                                                                                 }
+                                                                 },
+                                                      "block_order":  [
+                                                                          "battery_bat_seq",
+                                                                          "battery_bat_env",
+                                                                          "battery_bat_store",
+                                                                          "battery_bat_mount",
+                                                                          "quick_tip_safety",
+                                                                          "quick_tip_bms",
+                                                                          "quick_tip_tire",
+                                                                          "err_e01",
+                                                                          "err_e02",
+                                                                          "err_e03",
+                                                                          "err_e04",
+                                                                          "err_e05",
+                                                                          "err_e06",
+                                                                          "err_e07",
+                                                                          "err_e08",
+                                                                          "err_e09",
+                                                                          "err_e10",
+                                                                          "err_e11",
+                                                                          "err_e14",
+                                                                          "err_e15",
+                                                                          "err_e17",
+                                                                          "err_e18",
+                                                                          "err_e19",
+                                                                          "err_e21",
+                                                                          "err_e22",
+                                                                          "err_e23",
+                                                                          "err_e24",
+                                                                          "err_e25",
+                                                                          "err_e26",
+                                                                          "err_e27",
+                                                                          "err_e29"
+                                                                      ],
+                                                      "settings":  {
+                                                                       "title":  "Maintenance Tips",
+                                                                       "subtitle":  "Quick care, charging \u0026 fault diagnostics distilled from the FLUX T26 / T26 Pro \u0026 FLUX X26 / X26 Pro User Manuals.",
+                                                                       "tab_battery_label":  "Batteries and Charging",
+                                                                       "tab_battery_badge":  "Specs \u0026 Storage",
+                                                                       "tab_errors_label":  "Error Codes and Troubleshooting",
+                                                                       "tab_errors_badge":  "E01 – E29",
+                                                                       "battery_panel_title":  "Batteries and Charging Guide",
+                                                                       "battery_panel_sub":  "Essential charging sequence, temperature limits, and storage care for FLUX e-bikes.",
+                                                                       "callout_1":  "\u003cp\u003e\u003cstrong\u003eUse Original Charger \u0026amp; Battery Only:\u003c/strong\u003e Third-party chargers or modified voltage inputs can damage cells/BMS, void warranty, or pose a fire risk.\u003c/p\u003e",
+                                                                       "callout_2":  "\u003cp\u003e\u003cstrong\u003eStop Immediately If Damaged:\u003c/strong\u003e Discontinue riding and charging right away if the battery shows visible casing damage, was dropped/crashed, leaks, or acts abnormally — never open the casing.\u003c/p\u003e",
+                                                                       "errors_panel_title":  "Display Error Codes \u0026 Troubleshooting",
+                                                                       "errors_panel_sub":  "Look up fault codes shown on your AOTOS display and follow step-by-step checks before requesting service.",
+                                                                       "search_placeholder":  "Search code or issue (e.g. E07, BMS)",
+                                                                       "filter_all_label":  "All Codes",
+                                                                       "filter_battery_label":  "Battery \u0026 Charging",
+                                                                       "filter_motor_label":  "Motor \u0026 Controller",
+                                                                       "filter_controls_label":  "Throttle \u0026 Brakes",
+                                                                       "filter_comms_label":  "Comms \u0026 Sensors",
+                                                                       "empty_text":  "No matching error code found. Try searching a code like E01, E07, E14 or clear filters.",
+                                                                       "footer_note":  "Error code still showing after inspection? Share your fault code \u0026 frame SN with AOTOS Care.",
+                                                                       "footer_link_label":  "Contact Support (support@aotos.com · 888-330-3799)",
+                                                                       "footer_link":  "mailto:support@aotos.com",
+                                                                       "padding_top":  48,
+                                                                       "padding_bottom":  56,
+                                                                       "padding_top_mobile":  72,
+                                                                       "padding_bottom_mobile":  84
+                                                                   }
+                                                  }
+                 },
+    "order":  [
+                  "support_hero",
+                  "support_app",
+                  "support_filter",
+                  "support_manuals",
+                  "support_maintenance_tips",
+                  "support_faq",
+                  "support_contact"
+              ]
 }
