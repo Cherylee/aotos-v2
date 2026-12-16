@@ -264,8 +264,8 @@
         "faq_item_ul": {
           "type": "faq_item",
           "settings": {
-            "question": "Is the AOTOS FLUX X26 Series UL 2849 certified and backed by warranty?",
-            "answer": "<p>Yes. The <strong>AOTOS FLUX X26 Series</strong> (FLUX X26 &amp; FLUX X26 Pro) is <strong>UL 2849 certified</strong> for electrical and battery safety, and includes a <strong>2-year limited warranty</strong> plus dedicated US customer support at <strong>service@aotos.com</strong>.</p>",
+            "question": "Is all the AOTOS FLUX Bikes UL 2849 certified and backed by warranty?",
+            "answer": "<p>Yes. The <strong>AOTOS FLUX X26 Series</strong> (FLUX X26 & FLUX X26 Pro) and <strong>AOTOS FLUX T26 Series</strong> (FLUX T26 & FLUX T26 Pro) is <strong>UL 2849 certified</strong> for electrical and battery safety, and includes a <strong>2-year limited warranty</strong> plus dedicated US customer support at <strong>service@aotos.com</strong>.</p>",
             "open_by_default": false
           }
         },
