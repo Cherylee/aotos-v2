@@ -2,80 +2,34 @@
 <section id="xmas-faq" class="xmas-sec xmas-faq xmas-pad xmas-anchor" tabindex="-1" aria-label="Christmas sale frequently asked questions">
   <div class="xmas-shell">
     <div class="xmas-head">
-      <h2 class="xmas-title">{{ section.settings.title | default: 'Christmas Sale FAQ' | escape }}</h2>
+      {%- if section.settings.title != blank -%}
+        <h2 class="xmas-title">{{ section.settings.title | escape }}</h2>
+      {%- endif -%}
       {%- if section.settings.subtitle != blank -%}
         <p class="xmas-sub">{{ section.settings.subtitle | escape }}</p>
       {%- endif -%}
     </div>
 
-    <div class="xmas-faq__list">
-      {%- if section.blocks.size > 0 -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="xmas-faq__list">
         {%- for block in section.blocks -%}
-          <details class="xmas-faq__item"{% if forloop.first %} open{% endif %} {{ block.shopify_attributes }}>
+          {%- if block.settings.question == blank -%}{%- continue -%}{%- endif -%}
+          <details
+            class="xmas-faq__item"
+            {% if block.settings.open_by_default %}open{% elsif forloop.first and section.settings.open_first %}open{% endif %}
+            {{ block.shopify_attributes }}
+          >
             <summary>
               <span>{{ block.settings.question | escape }}</span>
               <span class="xmas-faq__icon" aria-hidden="true">+</span>
             </summary>
-            <div class="xmas-faq__body">{{ block.settings.answer }}</div>
+            {%- if block.settings.answer != blank -%}
+              <div class="xmas-faq__body">{{ block.settings.answer }}</div>
+            {%- endif -%}
           </details>
         {%- endfor -%}
-      {%- else -%}
-        <details class="xmas-faq__item" open>
-          <summary>
-            <span>How does the 10 Mini Drones giveaway work, and how are winners notified?</span>
-            <span class="xmas-faq__icon" aria-hidden="true">+</span>
-          </summary>
-          <div class="xmas-faq__body">
-            We are giving away <strong>10 Mini Drones ($499 value each)</strong> during the AOTOS Christmas Sale. Every customer who purchases an <strong>AOTOS FLUX X26 Pro</strong> or <strong>FLUX T26 Pro</strong> between <strong>Dec 11, 2026 and Jan 05, 2027 (11:59 PM PST)</strong> is automatically entered at checkout — no separate form required. The <strong>10 winners will be announced on Jan 05, 2027</strong> and contacted directly via email at the address used on their qualifying order.
-          </div>
-        </details>
-        <details class="xmas-faq__item">
-          <summary>
-            <span>Do I need to manually add the Free Blank DIY Helmet or Free T26 Frame Bag?</span>
-            <span class="xmas-faq__icon" aria-hidden="true">+</span>
-          </summary>
-          <div class="xmas-faq__body">
-            No extra action is needed. Every FLUX e-bike order includes one complimentary <strong>blank matte-black DIY helmet</strong> (unprinted shell so you can customize it with holiday doodles, paint pens, or decals). Every <strong>FLUX T26</strong> order also includes a complimentary <strong>AOTOS CYBERTECH Frame Bag</strong>. Free gifts ship automatically with eligible orders while supplies last.
-          </div>
-        </details>
-        <details class="xmas-faq__item">
-          <summary>
-            <span>Which promo code should I use at checkout, and can codes be combined?</span>
-            <span class="xmas-faq__icon" aria-hidden="true">+</span>
-          </summary>
-          <div class="xmas-faq__body">
-            Use <span class="xmas-faq__code">X26XMAS200</span> for <strong>FLUX X26 Pro</strong> ($2,099, save $1,200) or <strong>FLUX X26</strong> ($1,499, save $900); use <span class="xmas-faq__code">T26PROXMAS100</span> for <strong>FLUX T26 Pro</strong> ($1,799, save $900); and use <span class="xmas-faq__code">XMASACCESS20</span> for <strong>20% off all riding accessories</strong>. Only one promo code can be applied per order and codes cannot be stacked.
-          </div>
-        </details>
-        <details class="xmas-faq__item">
-          <summary>
-            <span>How fast do orders ship from the US warehouse?</span>
-            <span class="xmas-faq__icon" aria-hidden="true">+</span>
-          </summary>
-          <div class="xmas-faq__body">
-            All in-stock FLUX e-bikes ship directly from our US warehouse with estimated delivery in <strong>3–8 business days</strong> across the contiguous United States. Once dispatched, tracking information is emailed automatically.
-          </div>
-        </details>
-        <details class="xmas-faq__item">
-          <summary>
-            <span>Is the AOTOS FLUX X26 Series UL 2849 certified and backed by warranty?</span>
-            <span class="xmas-faq__icon" aria-hidden="true">+</span>
-          </summary>
-          <div class="xmas-faq__body">
-            Yes. The <strong>AOTOS FLUX X26 Series</strong> (FLUX X26 &amp; FLUX X26 Pro) is <strong>UL 2849 certified</strong> for electrical and battery safety, and includes a <strong>2-year limited warranty</strong> plus dedicated US customer support at <strong>service@aotos.com</strong>.
-          </div>
-        </details>
-        <details class="xmas-faq__item">
-          <summary>
-            <span>Can I split my payment into monthly installments with Affirm?</span>
-            <span class="xmas-faq__icon" aria-hidden="true">+</span>
-          </summary>
-          <div class="xmas-faq__body">
-            Yes. Select <strong>Affirm</strong> at checkout to choose flexible monthly payments (including 0% APR options for qualifying buyers). Checking your eligibility takes seconds and will not affect your credit score.
-          </div>
-        </details>
-      {%- endif -%}
-    </div>
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -100,6 +54,12 @@
       "label": "Subtitle",
       "default": "Everything you need to know about the 10 Mini Drones giveaway, free gifts, codes, and US shipping."
     },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open first question by default",
+      "default": true
+    },
     { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 60 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 68 },
     { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 48 },
@@ -110,14 +70,60 @@
       "type": "faq_item",
       "name": "Question",
       "settings": [
-        { "type": "text", "id": "question", "label": "Question" },
-        { "type": "richtext", "id": "answer", "label": "Answer" }
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" },
+        { "type": "checkbox", "id": "open_by_default", "label": "Open by default", "default": false }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Christmas FAQ"
+      "name": "Christmas FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does the 10 Mini Drones giveaway work, and how are winners notified?",
+            "answer": "<p>We are giving away <strong>10 Mini Drones ($499 value each)</strong> during the AOTOS Christmas Sale. Every customer who purchases an <strong>AOTOS FLUX X26 Pro</strong> or <strong>FLUX T26 Pro</strong> between <strong>Dec 11, 2026 and Jan 05, 2027 (11:59 PM PST)</strong> is automatically entered at checkout — no separate form required. The <strong>10 winners will be announced on Jan 05, 2027</strong> and contacted directly via email at the address used on their qualifying order.</p>",
+            "open_by_default": true
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need to manually add the Free Blank DIY Helmet or Free T26 Frame Bag?",
+            "answer": "<p>No extra action is needed. Every FLUX e-bike order includes one complimentary <strong>blank matte-black DIY helmet</strong> (unprinted shell so you can customize it with holiday doodles, paint pens, or decals). Every <strong>FLUX T26</strong> order also includes a complimentary <strong>AOTOS CYBERTECH Frame Bag</strong>. Free gifts ship automatically with eligible orders while supplies last.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which promo code should I use at checkout, and can codes be combined?",
+            "answer": "<p>Use <strong>X26XMAS200</strong> for <strong>FLUX X26 Pro</strong> ($2,099, save $1,200) or <strong>FLUX X26</strong> ($1,499, save $900); use <strong>T26PROXMAS100</strong> for <strong>FLUX T26 Pro</strong> ($1,799, save $900); and use <strong>XMASACCESS20</strong> for <strong>20% off all riding accessories</strong>. Only one promo code can be applied per order and codes cannot be stacked.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How fast do orders ship from the US warehouse?",
+            "answer": "<p>All in-stock FLUX e-bikes ship directly from our US warehouse with estimated delivery in <strong>3–8 business days</strong> across the contiguous United States. Once dispatched, tracking information is emailed automatically.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is the AOTOS FLUX X26 Series UL 2849 certified and backed by warranty?",
+            "answer": "<p>Yes. The <strong>AOTOS FLUX X26 Series</strong> (FLUX X26 &amp; FLUX X26 Pro) is <strong>UL 2849 certified</strong> for electrical and battery safety, and includes a <strong>2-year limited warranty</strong> plus dedicated US customer support at <strong>service@aotos.com</strong>.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I split my payment into monthly installments with Affirm?",
+            "answer": "<p>Yes. Select <strong>Affirm</strong> at checkout to choose flexible monthly payments (including 0% APR options for qualifying buyers). Checking your eligibility takes seconds and will not affect your credit score.</p>"
+          }
+        }
+      ]
     }
   ]
 }

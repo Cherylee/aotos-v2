@@ -228,9 +228,68 @@
     },
     "xmas_faq": {
       "type": "xmas-faq",
+      "blocks": {
+        "faq_item_drone": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does the 10 Mini Drones giveaway work, and how are winners notified?",
+            "answer": "<p>We are giving away <strong>10 Mini Drones ($499 value each)</strong> during the AOTOS Christmas Sale. Every customer who purchases an <strong>AOTOS FLUX X26 Pro</strong> or <strong>FLUX T26 Pro</strong> between <strong>Dec 11, 2026 and Jan 05, 2027 (11:59 PM PST)</strong> is automatically entered at checkout — no separate form required. The <strong>10 winners will be announced on Jan 05, 2027</strong> and contacted directly via email at the address used on their qualifying order.</p>",
+            "open_by_default": true
+          }
+        },
+        "faq_item_gifts": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need to manually add the Free Blank DIY Helmet or Free T26 Frame Bag?",
+            "answer": "<p>No extra action is needed. Every FLUX e-bike order includes one complimentary <strong>blank matte-black DIY helmet</strong> (unprinted shell so you can customize it with holiday doodles, paint pens, or decals). Every <strong>FLUX T26</strong> order also includes a complimentary <strong>AOTOS CYBERTECH Frame Bag</strong>. Free gifts ship automatically with eligible orders while supplies last.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_item_codes": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which promo code should I use at checkout, and can codes be combined?",
+            "answer": "<p>Use <strong>X26XMAS200</strong> for <strong>FLUX X26 Pro</strong> ($2,099, save $1,200) or <strong>FLUX X26</strong> ($1,499, save $900); use <strong>T26PROXMAS100</strong> for <strong>FLUX T26 Pro</strong> ($1,799, save $900); and use <strong>XMASACCESS20</strong> for <strong>20% off all riding accessories</strong>. Only one promo code can be applied per order and codes cannot be stacked.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_item_shipping": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How fast do orders ship from the US warehouse?",
+            "answer": "<p>All in-stock FLUX e-bikes ship directly from our US warehouse with estimated delivery in <strong>3–8 business days</strong> across the contiguous United States. Once dispatched, tracking information is emailed automatically.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_item_ul": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is the AOTOS FLUX X26 Series UL 2849 certified and backed by warranty?",
+            "answer": "<p>Yes. The <strong>AOTOS FLUX X26 Series</strong> (FLUX X26 &amp; FLUX X26 Pro) is <strong>UL 2849 certified</strong> for electrical and battery safety, and includes a <strong>2-year limited warranty</strong> plus dedicated US customer support at <strong>service@aotos.com</strong>.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_item_affirm": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I split my payment into monthly installments with Affirm?",
+            "answer": "<p>Yes. Select <strong>Affirm</strong> at checkout to choose flexible monthly payments (including 0% APR options for qualifying buyers). Checking your eligibility takes seconds and will not affect your credit score.</p>",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_drone",
+        "faq_item_gifts",
+        "faq_item_codes",
+        "faq_item_shipping",
+        "faq_item_ul",
+        "faq_item_affirm"
+      ],
       "settings": {
         "title": "Christmas Sale FAQ",
         "subtitle": "Everything you need to know about the 10 Mini Drones giveaway, free gifts, codes, and US shipping.",
+        "open_first": true,
         "padding_top": 60,
         "padding_bottom": 68,
         "padding_top_mobile": 48,
