@@ -1303,9 +1303,9 @@
         "faq_item_T3fWcU": {
           "type": "faq_item",
           "settings": {
-            "question": "How fast can the T26 Pro go?",
+            "question": "Is it a class 2 e-bike?How fast can the T26 Pro go?",
             "related_product": "",
-            "answer": "<p>The bike ships with a 20 mph default maximum speed. In BOOST, its listed top speed is up to 28 mph for a short burst. Follow local riding rules.</p>"
+            "answer": "<p>The T26 Pro ships in a 20 mph Class 2 configuration. BOOST provides a short burst of acceleration for up to 10 seconds, with a listed top speed of up to 28 mph during the burst. It does not unlock a permanent higher-speed setting. Follow local riding rules.</p>"
           }
         },
         "faq_item_jgHhTe": {
