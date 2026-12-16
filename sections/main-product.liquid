@@ -217,6 +217,21 @@
                 </p>
               {%- when 'custom_liquid' -%}
                 {{ block.settings.custom_liquid }}
+              {%- when 'l2_buy_notes' -%}
+                <div {{ block.shopify_attributes }}>
+                  {% render 'l2-buy-notes',
+                    promo_title: block.settings.promo_title,
+                    promo_sub: block.settings.promo_sub,
+                    promo_usd_only: block.settings.promo_usd_only,
+                    chip_1: block.settings.chip_1,
+                    chip_2: block.settings.chip_2,
+                    chip_3: block.settings.chip_3,
+                    chip_4: block.settings.chip_4,
+                    short_note: block.settings.short_note,
+                    fly_title: block.settings.fly_title,
+                    fly_body: block.settings.fly_body
+                  %}
+                </div>
               {%- when 'collapsible_tab' -%}
                 <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
                   <details id="Details-{{ block.id }}-{{ section.id }}">
@@ -958,6 +973,85 @@
           "id": "custom_liquid",
           "label": "t:sections.custom-liquid.settings.custom_liquid.label",
           "info": "t:sections.custom-liquid.settings.custom_liquid.info"
+        }
+      ]
+    },
+    {
+      "type": "l2_buy_notes",
+      "name": "L2 buy notes",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Promo"
+        },
+        {
+          "type": "text",
+          "id": "promo_title",
+          "label": "Promo title",
+          "default": "$399 USD after $100 off"
+        },
+        {
+          "type": "textarea",
+          "id": "promo_sub",
+          "label": "Promo subtitle",
+          "default": "Discount applied automatically in cart. Final total shown at checkout."
+        },
+        {
+          "type": "checkbox",
+          "id": "promo_usd_only",
+          "label": "Show promo only for USD currency",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Feature chips"
+        },
+        {
+          "type": "text",
+          "id": "chip_1",
+          "label": "Chip 1",
+          "default": "Auto $100 Off"
+        },
+        {
+          "type": "text",
+          "id": "chip_2",
+          "label": "Chip 2",
+          "default": "31 L Capacity"
+        },
+        {
+          "type": "text",
+          "id": "chip_3",
+          "label": "Chip 3",
+          "default": "Smart Control"
+        },
+        {
+          "type": "text",
+          "id": "chip_4",
+          "label": "Chip 4",
+          "default": "Sleek Tech Look"
+        },
+        {
+          "type": "header",
+          "content": "Notes"
+        },
+        {
+          "type": "textarea",
+          "id": "short_note",
+          "label": "Short description",
+          "default": "A rideable suitcase with app control and a removable battery."
+        },
+        {
+          "type": "text",
+          "id": "fly_title",
+          "label": "Fly note title",
+          "default": "Check before you fly"
+        },
+        {
+          "type": "richtext",
+          "id": "fly_body",
+          "label": "Fly note body",
+          "default": "<p>Dimensions: 14.2 × 9.9 × 21.7 in. Product weight: 17.3 lbs. Battery: 37V, 2.5Ah, removable.</p><p>Carry-on dimensions, weight limits and electric luggage rules vary by airline. Confirm acceptance with your airline before travel. Remove the battery before checking the suitcase.</p>"
         }
       ]
     },

@@ -7,7 +7,6 @@
     </div>
     <div class="l2-buy__notice is-muted" data-variant-id="46382811185371" hidden>
       <strong>Available for Pre-Order</strong>
-      <p>Estimated ship date: Nov 5, 2026</p>
     </div>
   </div>
   <script>
@@ -31,22 +30,96 @@
     })();
   </script>
 {%- else -%}
-  {%- if cart.currency.iso_code == 'USD' -%}
+  {%- liquid
+    if promo_title == nil
+      assign l2_promo_title = '$399 USD after $100 off'
+    else
+      assign l2_promo_title = promo_title
+    endif
+    if promo_sub == nil
+      assign l2_promo_sub = 'Discount applied automatically in cart. Final total shown at checkout.'
+    else
+      assign l2_promo_sub = promo_sub
+    endif
+    if chip_1 == nil
+      assign l2_chip_1 = 'Auto $100 Off'
+    else
+      assign l2_chip_1 = chip_1
+    endif
+    if chip_2 == nil
+      assign l2_chip_2 = '31 L Capacity'
+    else
+      assign l2_chip_2 = chip_2
+    endif
+    if chip_3 == nil
+      assign l2_chip_3 = 'Smart Control'
+    else
+      assign l2_chip_3 = chip_3
+    endif
+    if chip_4 == nil
+      assign l2_chip_4 = 'Sleek Tech Look'
+    else
+      assign l2_chip_4 = chip_4
+    endif
+    if short_note == nil
+      assign l2_short_note = 'A rideable suitcase with app control and a removable battery.'
+    else
+      assign l2_short_note = short_note
+    endif
+    if fly_title == nil
+      assign l2_fly_title = 'Check before you fly'
+    else
+      assign l2_fly_title = fly_title
+    endif
+    if promo_usd_only == nil
+      assign l2_promo_usd_only = true
+    else
+      assign l2_promo_usd_only = promo_usd_only
+    endif
+    assign l2_show_promo = true
+    if l2_promo_usd_only and cart.currency.iso_code != 'USD'
+      assign l2_show_promo = false
+    endif
+    if l2_promo_title == blank and l2_promo_sub == blank
+      assign l2_show_promo = false
+    endif
+  -%}
+
+  {%- if l2_show_promo -%}
     <div class="l2-buy__promo">
-      <p><strong>$399 USD after $100 off</strong></p>
-      <p>Discount applied automatically in cart. Final total shown at checkout.</p>
+      {%- if l2_promo_title != blank -%}
+        <p><strong>{{ l2_promo_title | escape }}</strong></p>
+      {%- endif -%}
+      {%- if l2_promo_sub != blank -%}
+        <p>{{ l2_promo_sub | escape | newline_to_br }}</p>
+      {%- endif -%}
     </div>
   {%- endif -%}
-  <ul class="l2-buy__chips">
-    <li>Auto $100 Off</li>
-    <li>31 L Capacity</li>
-    <li>Smart Control</li>
-    <li>Sleek Tech Look</li>
-  </ul>
-  <p class="l2-buy__note">A rideable suitcase with app control and a removable battery.</p>
-  <details class="l2-buy__note">
-    <summary>Check before you fly</summary>
-    <p>Dimensions: 14.2 × 9.9 × 21.7 in. Product weight: 17.3 lbs. Battery: 37V, 2.5Ah, removable.</p>
-    <p>Carry-on dimensions, weight limits and electric luggage rules vary by airline. Confirm acceptance with your airline before travel. Remove the battery before checking the suitcase.</p>
-  </details>
+
+  {%- if l2_chip_1 != blank or l2_chip_2 != blank or l2_chip_3 != blank or l2_chip_4 != blank -%}
+    <ul class="l2-buy__chips">
+      {%- if l2_chip_1 != blank -%}<li>{{ l2_chip_1 | escape }}</li>{%- endif -%}
+      {%- if l2_chip_2 != blank -%}<li>{{ l2_chip_2 | escape }}</li>{%- endif -%}
+      {%- if l2_chip_3 != blank -%}<li>{{ l2_chip_3 | escape }}</li>{%- endif -%}
+      {%- if l2_chip_4 != blank -%}<li>{{ l2_chip_4 | escape }}</li>{%- endif -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if l2_short_note != blank -%}
+    <p class="l2-buy__note">{{ l2_short_note | escape | newline_to_br }}</p>
+  {%- endif -%}
+
+  {%- if l2_fly_title != blank or fly_body != blank -%}
+    <details class="l2-buy__note">
+      {%- if l2_fly_title != blank -%}
+        <summary>{{ l2_fly_title | escape }}</summary>
+      {%- endif -%}
+      {%- if fly_body != blank -%}
+        {{ fly_body }}
+      {%- else -%}
+        <p>Dimensions: 14.2 × 9.9 × 21.7 in. Product weight: 17.3 lbs. Battery: 37V, 2.5Ah, removable.</p>
+        <p>Carry-on dimensions, weight limits and electric luggage rules vary by airline. Confirm acceptance with your airline before travel. Remove the battery before checking the suitcase.</p>
+      {%- endif -%}
+    </details>
+  {%- endif -%}
 {%- endif -%}
