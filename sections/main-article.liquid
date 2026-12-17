@@ -1391,16 +1391,64 @@
                     {%- if rel_product != blank or request.design_mode -%}
                       {%- liquid
                         assign rel_url = routes.all_products_collection_url
+                        assign rel_image = nil
+                        assign rel_variant = nil
                         if rel_product != blank
                           assign rel_url = rel_product.url
                           assign rel_image = rel_product.featured_image
-                        else
-                          assign rel_image = nil
+                          assign rel_variant = rel_product.selected_or_first_available_variant
+                        endif
+
+                        assign rel_title = block.settings.card_title
+                        if rel_title == blank and rel_product != blank
+                          assign rel_title = rel_product.title
+                        endif
+
+                        assign rel_badge = block.settings.badge
+                        assign rel_price = block.settings.price
+                        assign rel_compare = block.settings.compare_price
+                        assign apply_code = block.settings.apply_discount_code
+                        if apply_code == nil
+                          assign apply_code = true
+                        endif
+
+                        if rel_variant != blank
+                          assign raw_price = rel_variant.price
+                          assign raw_compare = rel_variant.compare_at_price | default: 0
+                          assign rel_dc = rel_variant.metafields.custom.discount_money_count.value | default: 0 | plus: 0
+                          assign calc_price = raw_price
+                          assign calc_compare = raw_compare
+                          assign calc_save = 0
+
+                          if apply_code and rel_dc > 0
+                            assign calc_price = raw_price | minus: rel_dc
+                            if calc_price < 0
+                              assign calc_price = 0
+                            endif
+                            unless calc_compare > raw_price
+                              assign calc_compare = raw_price
+                            endunless
+                          endif
+
+                          if calc_compare > calc_price
+                            assign calc_save = calc_compare | minus: calc_price
+                          endif
+
+                          if rel_price == blank
+                            assign rel_price = calc_price | money
+                          endif
+                          if rel_compare == blank and calc_save > 0
+                            assign rel_compare = calc_compare | money
+                          endif
+                          if rel_badge == blank and calc_save > 0
+                            assign save_money = calc_save | money
+                            assign rel_badge = 'SAVE ' | append: save_money
+                          endif
                         endif
                       -%}
                       <article class="aotos-rel-card" {{ block.shopify_attributes }}>
-                        {%- if block.settings.badge != blank -%}
-                          <span class="aotos-rel-card__badge">{{ block.settings.badge | escape }}</span>
+                        {%- if rel_badge != blank -%}
+                          <span class="aotos-rel-card__badge">{{ rel_badge | escape }}</span>
                         {%- endif -%}
                         <div class="aotos-rel-card__media">
                           {%- if rel_image -%}
@@ -1422,23 +1470,19 @@
                             {{ 'product-1' | placeholder_svg_tag }}
                           {%- endif -%}
                         </div>
-                        {%- liquid
-                          assign rel_title = block.settings.card_title
-                          if rel_title == blank and rel_product != blank
-                            assign rel_title = rel_product.title
-                          endif
-                        -%}
                         {%- if rel_title != blank -%}
                           <h3 class="aotos-rel-card__title">{{ rel_title | escape }}</h3>
                         {%- endif -%}
                         {%- if block.settings.spec != blank -%}
                           <p class="aotos-rel-card__spec">{{ block.settings.spec | escape }}</p>
                         {%- endif -%}
-                        {%- if rel_product != blank -%}
+                        {%- if rel_price != blank or rel_compare != blank -%}
                           <div class="aotos-rel-card__price">
-                            <strong>{{ rel_product.price | money }}</strong>
-                            {%- if rel_product.compare_at_price > rel_product.price -%}
-                              <s>{{ rel_product.compare_at_price | money }}</s>
+                            {%- if rel_price != blank -%}
+                              <strong>{{ rel_price | escape }}</strong>
+                            {%- endif -%}
+                            {%- if rel_compare != blank -%}
+                              <s>{{ rel_compare | escape }}</s>
                             {%- endif -%}
                           </div>
                         {%- endif -%}
@@ -1764,23 +1808,44 @@
         {
           "type": "product",
           "id": "product",
-          "label": "产品"
+          "label": "产品",
+          "info": "用于链接和图片；文案金额优先用下方配置"
         },
         {
-          "type": "text",
-          "id": "card_title",
-          "label": "自定义标题",
-          "info": "留空则用产品标题"
+          "type": "checkbox",
+          "id": "apply_discount_code",
+          "label": "应用产品折扣码金额",
+          "info": "读取变体元字段 custom.discount_money_count，现价与 SAVE 与产品详情页一致",
+          "default": true
         },
         {
           "type": "text",
           "id": "badge",
-          "label": "角标文字"
+          "label": "角标文字",
+          "info": "留空则按折后价自动生成 SAVE"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "标题",
+          "info": "留空则用产品标题"
         },
         {
           "type": "text",
           "id": "spec",
           "label": "规格说明"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "现价",
+          "info": "留空则按产品价（含折扣码）自动计算"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "划线价",
+          "info": "留空则按产品价自动计算"
         },
         {
           "type": "text",
