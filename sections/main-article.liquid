@@ -1,43 +1,128 @@
 {%- style -%}
   #Article-{{ section.id }} {
-    padding-top: calc({{ section.settings.padding_top | default: 80, allow_false: true }} * var(--rem));
+    padding-top: calc({{ section.settings.padding_top | default: 44, allow_false: true }} * var(--rem));
     padding-bottom: calc({{ section.settings.padding_bottom | default: 80, allow_false: true }} * var(--rem));
     overflow-x: clip;
     background: #ffffff;
     color: #000000;
   }
 
-  #Article-{{ section.id }} .article-template__shell {
-    width: calc(800 * var(--rem));
+  #Article-{{ section.id }} .aotos-art-shell {
+    width: calc(1200 * var(--rem));
     max-width: 100%;
-    min-width: 0;
+    padding: 0 calc(20 * var(--rem));
     margin: 0 auto;
     box-sizing: border-box;
   }
 
-  #Article-{{ section.id }} .article-template__header {
-    margin-bottom: calc(28 * var(--rem));
+  #Article-{{ section.id }} .aotos-art-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(320 * var(--rem));
+    gap: calc(40 * var(--rem));
+    align-items: start;
   }
 
-  #Article-{{ section.id }} .article-template__title {
-    margin: 0;
-    color: #000000;
-    font-weight: 700;
+  #Article-{{ section.id }} .aotos-art-main {
+    min-width: 0;
   }
 
-  #Article-{{ section.id }} .article-template__meta {
+  #Article-{{ section.id }} .aotos-art-breadcrumb {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(8 * var(--rem)) calc(16 * var(--rem));
-    margin-top: calc(12 * var(--rem));
-    color: #999999;
-    font-size: calc(12 * var(--rem));
-    font-weight: 400;
-    line-height: calc(16 * var(--rem));
+    align-items: center;
+    gap: calc(8 * var(--rem));
+    margin-bottom: calc(18 * var(--rem));
+    color: #6b7280;
+    font-size: calc(13 * var(--rem));
+    line-height: 1.4;
+  }
+
+  #Article-{{ section.id }} .aotos-art-breadcrumb a {
+    color: #0f1115;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  #Article-{{ section.id }} .aotos-art-cover {
+    margin: 0 0 calc(28 * var(--rem));
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: calc(16 * var(--rem));
+    background: #f2f2f4;
+  }
+
+  #Article-{{ section.id }} .aotos-art-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #Article-{{ section.id }} .article-template__header {
+    width: 100%;
+    margin: 0 0 calc(18 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .aotos-art-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(12 * var(--rem));
+    margin-bottom: calc(12 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .aotos-art-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: calc(4 * var(--rem)) calc(10 * var(--rem));
+    border-radius: calc(4 * var(--rem));
+    background: var(--aotos-theme-color, #ff6501);
+    color: #ffffff;
+    font-size: calc(11.5 * var(--rem));
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  #Article-{{ section.id }} .aotos-art-meta-text {
+    color: #6b7280;
+    font-size: calc(13 * var(--rem));
+    line-height: 1.4;
+  }
+
+  #Article-{{ section.id }} h1.article-template__title {
+    margin: 0;
+    color: #000000;
+    font-size: calc(32 * var(--rem));
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  @media only screen and (min-width: 750px) {
+    #Article-{{ section.id }} h1.article-template__title {
+      font-size: calc(32 * var(--rem));
+    }
+  }
+
+  #Article-{{ section.id }} .article-template__content h1 {
+    margin: calc(32 * var(--rem)) 0 calc(12 * var(--rem));
+    color: #000000;
+    font-size: calc(20 * var(--rem));
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  @media only screen and (min-width: 750px) {
+    #Article-{{ section.id }} .article-template__content h1 {
+      font-size: calc(20 * var(--rem));
+    }
   }
 
   #Article-{{ section.id }} .article-template__share {
-    margin-bottom: calc(18 * var(--rem));
+    width: 100%;
+    margin: 0 0 calc(24 * var(--rem));
+    padding-bottom: calc(20 * var(--rem));
+    border-bottom: 1px solid #e6e6ea;
   }
 
   #Article-{{ section.id }} .article-share {
@@ -137,51 +222,15 @@
     white-space: nowrap;
   }
 
-  @media (hover: hover) {
-    #Article-{{ section.id }} .article-share__link {
-      transition: transform 0.2s ease;
-    }
-
-    #Article-{{ section.id }} .article-share__link:hover {
-      transform: scale(1.08);
-    }
-
-    #Article-{{ section.id }} .article-share__copy-btn:hover {
-      background: #ffffff;
-      color: var(--aotos-theme-color, #ff6501);
-    }
-  }
-
   #Article-{{ section.id }} .article-template__content {
-    max-width: 100%;
-    min-width: 0;
-    color: #000000;
-    font-size: calc(12 * var(--rem));
-    font-weight: 400;
-    line-height: calc(22 * var(--rem));
-  }
-
-  #Article-{{ section.id }} .article-template__content table {
-    display: block;
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    margin: calc(24 * var(--rem)) 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  #Article-{{ section.id }} .article-template__content th,
-  #Article-{{ section.id }} .article-template__content td {
-    padding: calc(10 * var(--rem)) calc(12 * var(--rem));
-    border: 1px solid #e5e5e5;
+    margin: 0;
     color: #000000;
     font-size: calc(14 * var(--rem));
-    font-weight: 600;
+    font-weight: 400;
     line-height: calc(18 * var(--rem));
-    text-align: left;
-    vertical-align: top;
-    white-space: nowrap;
   }
 
   #Article-{{ section.id }} .article-template__content > *:first-child {
@@ -192,21 +241,27 @@
     margin-bottom: 0;
   }
 
-  #Article-{{ section.id }} .article-template__content h2,
+  #Article-{{ section.id }} .article-template__content h2 {
+    margin: calc(32 * var(--rem)) 0 calc(12 * var(--rem));
+    color: #000000;
+    font-size: calc(18 * var(--rem));
+    font-weight: 700;
+    line-height: calc(22 * var(--rem));
+  }
+
   #Article-{{ section.id }} .article-template__content h3,
-  #Article-{{ section.id }} .article-template__content h4,
-  #Article-{{ section.id }} .article-template__content strong,
-  #Article-{{ section.id }} .article-template__content b {
+  #Article-{{ section.id }} .article-template__content h4 {
+    margin: calc(28 * var(--rem)) 0 calc(12 * var(--rem));
     color: #000000;
     font-size: calc(14 * var(--rem));
     font-weight: 600;
     line-height: calc(18 * var(--rem));
   }
 
-  #Article-{{ section.id }} .article-template__content h2,
-  #Article-{{ section.id }} .article-template__content h3,
-  #Article-{{ section.id }} .article-template__content h4 {
-    margin: calc(32 * var(--rem)) 0 calc(12 * var(--rem));
+  #Article-{{ section.id }} .article-template__content strong,
+  #Article-{{ section.id }} .article-template__content b {
+    color: #000000;
+    font-weight: 600;
   }
 
   #Article-{{ section.id }} .article-template__content p,
@@ -228,10 +283,11 @@
   #Article-{{ section.id }} .article-template__content video {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
     margin: calc(24 * var(--rem)) 0;
     border: 0;
-    border-radius: calc(16 * var(--rem));
+    border-radius: calc(12 * var(--rem));
     box-shadow: none;
   }
 
@@ -240,18 +296,117 @@
     max-width: 100%;
     margin: calc(24 * var(--rem)) 0;
     border: 0;
-    border-radius: calc(16 * var(--rem));
+    border-radius: calc(12 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__content table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: calc(24 * var(--rem)) 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #Article-{{ section.id }} .article-template__content th,
+  #Article-{{ section.id }} .article-template__content td {
+    padding: calc(10 * var(--rem)) calc(12 * var(--rem));
+    border: 1px solid #e6e6ea;
+    color: #000000;
+    font-size: calc(14 * var(--rem));
+    font-weight: 600;
+    line-height: calc(18 * var(--rem));
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
   }
 
   #Article-{{ section.id }} .article-template__content blockquote {
     margin: calc(24 * var(--rem)) 0;
     padding-left: calc(16 * var(--rem));
     border-left: calc(3 * var(--rem)) solid var(--aotos-theme-color, #ff6501);
-    color: #000000;
+    color: #0f1115;
+  }
+
+  #Article-{{ section.id }} .aotos-toc {
+    margin: calc(28 * var(--rem)) 0 calc(32 * var(--rem));
+    padding: calc(22 * var(--rem)) calc(24 * var(--rem));
+    border: 1px solid #e6e6ea;
+    border-left: 3px solid var(--aotos-theme-color, #ff6501);
+    border-radius: calc(12 * var(--rem));
+    background: #f7f7f8;
+  }
+
+  #Article-{{ section.id }} .article-template__content .aotos-toc__heading {
+    margin: 0 0 calc(12 * var(--rem));
+    color: #0f1115;
+    font-size: calc(17 * var(--rem));
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  #Article-{{ section.id }} .aotos-toc__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(6 * var(--rem));
+    scroll-target-group: auto;
+  }
+
+  #Article-{{ section.id }} .article-template__content .aotos-toc__link {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(10 * var(--rem));
+    padding: calc(5 * var(--rem)) calc(8 * var(--rem));
+    border-radius: calc(6 * var(--rem));
+    color: #374151;
+    font-size: calc(14 * var(--rem));
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  #Article-{{ section.id }} .article-template__content .aotos-toc__link::before {
+    content: "";
+    flex: 0 0 auto;
+    width: calc(6 * var(--rem));
+    height: calc(6 * var(--rem));
+    border-radius: 50%;
+    background: #cbd5e1;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  #Article-{{ section.id }} .article-template__content .aotos-toc__link:is(:target-current, .target-current) {
+    color: var(--aotos-theme-color, #ff6501);
+    font-weight: 700;
+    background: #ffffff;
+  }
+
+  #Article-{{ section.id }} .article-template__content .aotos-toc__link:is(:target-current, .target-current)::before {
+    background: var(--aotos-theme-color, #ff6501);
+    transform: scale(1.25);
+  }
+
+  #Article-{{ section.id }} .aotos-article-sec {
+    scroll-margin-top: calc(110 * var(--rem));
+    outline: none;
+  }
+
+  #Article-{{ section.id }} .aotos-article-sec > *:last-child {
+    margin-bottom: 0;
+  }
+
+  #Article-{{ section.id }} .aotos-article-sec + .aotos-article-sec {
+    margin-top: calc(16 * var(--rem));
   }
 
   #Article-{{ section.id }} .article-template__back {
-    margin-top: calc(48 * var(--rem));
+    width: 100%;
+    margin: calc(32 * var(--rem)) 0 0;
+    padding-top: calc(24 * var(--rem));
+    border-top: 1px solid #e6e6ea;
   }
 
   #Article-{{ section.id }} .article-template__link {
@@ -263,6 +418,7 @@
     font-weight: 600;
     line-height: calc(18 * var(--rem));
     text-decoration: none;
+    transition: color 0.15s ease;
   }
 
   #Article-{{ section.id }} .article-template__link .svg-wrapper {
@@ -276,13 +432,19 @@
   }
 
   #Article-{{ section.id }} .article-template__comment-wrapper {
-    margin-top: calc(80 * var(--rem));
-    padding: calc(48 * var(--rem)) 0;
-    background: #f7f7f7;
+    margin-top: calc(48 * var(--rem));
+    padding: calc(40 * var(--rem)) calc(32 * var(--rem));
+    border-radius: calc(16 * var(--rem));
+    background: #f7f7f8;
+  }
+
+  #Article-{{ section.id }} .article-template__comment-wrapper .article-template__shell {
+    width: 100%;
+    max-width: 100%;
   }
 
   #Article-{{ section.id }} .article-template__comment-wrapper h2 {
-    margin: 0 0 calc(48 * var(--rem));
+    margin: 0 0 calc(32 * var(--rem));
     color: #000000;
     font-weight: 700;
   }
@@ -365,23 +527,265 @@
     margin-top: calc(16 * var(--rem));
   }
 
+  #Article-{{ section.id }} .aotos-art-sidebar {
+    position: sticky;
+    top: calc(96 * var(--rem));
+    display: flex;
+    flex-direction: column;
+    gap: calc(24 * var(--rem));
+    min-width: 0;
+  }
+
+  #Article-{{ section.id }} .aotos-side-box__title {
+    margin: 0 0 calc(16 * var(--rem));
+    padding-bottom: calc(10 * var(--rem));
+    border-bottom: 2px solid #0f1115;
+    color: #0f1115;
+    font-size: calc(17 * var(--rem));
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  #Article-{{ section.id }} .aotos-rel-list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(16 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: calc(16 * var(--rem));
+    border: 1px solid #e6e6ea;
+    border-radius: calc(14 * var(--rem));
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card__badge {
+    align-self: flex-start;
+    margin-bottom: calc(8 * var(--rem));
+    padding: calc(3 * var(--rem)) calc(8 * var(--rem));
+    border-radius: calc(4 * var(--rem));
+    background: #fff2e8;
+    color: #c2410c;
+    font-size: calc(11 * var(--rem));
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(140 * var(--rem));
+    margin-bottom: calc(12 * var(--rem));
+    border-radius: calc(10 * var(--rem));
+    background: #f7f7f8;
+    overflow: hidden;
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card__media img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform: scale(1.03);
+    transform-origin: center;
+    mix-blend-mode: multiply;
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card__media svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: none;
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card__title {
+    margin: 0 0 calc(4 * var(--rem));
+    color: #0f1115;
+    font-size: calc(15 * var(--rem));
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card__spec {
+    margin: 0 0 calc(10 * var(--rem));
+    color: #6b7280;
+    font-size: calc(12.5 * var(--rem));
+    line-height: 1.4;
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: calc(8 * var(--rem));
+    margin-bottom: calc(12 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card__price strong {
+    color: var(--aotos-theme-color, #ff6501);
+    font-size: calc(18 * var(--rem));
+    font-weight: 800;
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card__price s {
+    color: #9ca3af;
+    font-size: calc(13 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .aotos-rel-card__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(38 * var(--rem));
+    border: 1.5px solid #0f1115;
+    border-radius: calc(8 * var(--rem));
+    background: #ffffff;
+    color: #0f1115;
+    font-size: calc(13 * var(--rem));
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  #Article-{{ section.id }} .aotos-tags-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(8 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .aotos-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: calc(7 * var(--rem)) calc(12 * var(--rem));
+    border: 1px solid #e6e6ea;
+    border-radius: calc(6 * var(--rem));
+    background: #f7f7f8;
+    color: #1f2937;
+    font-size: calc(12.5 * var(--rem));
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+
+  @media (hover: hover) {
+    #Article-{{ section.id }} .aotos-art-breadcrumb a:hover,
+    #Article-{{ section.id }} .article-template__link:hover {
+      color: var(--aotos-theme-color, #ff6501);
+    }
+
+    #Article-{{ section.id }} .article-share__link {
+      transition: transform 0.2s ease;
+    }
+
+    #Article-{{ section.id }} .article-share__link:hover {
+      transform: scale(1.08);
+    }
+
+    #Article-{{ section.id }} .article-share__copy-btn:hover {
+      background: #ffffff;
+      color: var(--aotos-theme-color, #ff6501);
+    }
+
+    #Article-{{ section.id }} .article-template__content .aotos-toc__link:hover {
+      color: #0f1115;
+      background: #ffffff;
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card:hover {
+      border-color: rgba(255, 101, 1, 0.55);
+      box-shadow: 0 calc(8 * var(--rem)) calc(22 * var(--rem)) rgba(15, 17, 21, 0.06);
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card__cta:hover {
+      background: #0f1115;
+      color: #ffffff;
+    }
+
+    #Article-{{ section.id }} .aotos-tag-pill:hover {
+      border-color: var(--aotos-theme-color, #ff6501);
+      color: var(--aotos-theme-color, #ff6501);
+      background: #fff5ee;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #Article-{{ section.id }} *,
+    #Article-{{ section.id }} *::before {
+      transition: none !important;
+    }
+  }
+
   @media screen and (max-width: 768px) {
     #Article-{{ section.id }} {
-      padding-top: calc({{ section.settings.padding_top_mobile | default: 88, allow_false: true }} * var(--rem));
+      padding-top: calc({{ section.settings.padding_top_mobile | default: 36, allow_false: true }} * var(--rem));
       padding-bottom: calc({{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }} * var(--rem));
     }
 
-    #Article-{{ section.id }} .article-template__shell {
+    #Article-{{ section.id }} .aotos-art-shell {
       width: 100%;
       max-width: none;
-      margin: 0;
-      padding: calc(10 * var(--rem)) calc(40 * var(--rem));
+      padding: 0 calc(40 * var(--rem));
     }
 
-    #Article-{{ section.id }} .article-template__meta {
-      margin-top: calc(16 * var(--rem));
+    #Article-{{ section.id }} .aotos-art-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(56 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-art-sidebar {
+      position: static;
+      gap: calc(44 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-art-breadcrumb {
+      margin-bottom: calc(24 * var(--rem));
+      font-size: calc(21 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-art-cover {
+      margin-bottom: calc(32 * var(--rem));
+      border-radius: calc(20 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__header {
+      margin-bottom: calc(24 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-art-kicker-row {
+      gap: calc(16 * var(--rem));
+      margin-bottom: calc(16 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-art-pill,
+    #Article-{{ section.id }} .aotos-art-meta-text {
       font-size: calc(20 * var(--rem));
-      line-height: calc(32 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-art-pill {
+      padding: calc(6 * var(--rem)) calc(14 * var(--rem));
+    }
+
+    #Article-{{ section.id }} h1.article-template__title {
+      font-size: calc(38 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__content h1 {
+      margin: calc(44 * var(--rem)) 0 calc(20 * var(--rem));
+      font-size: calc(28 * var(--rem));
+      line-height: 1.3;
+    }
+
+    #Article-{{ section.id }} .article-template__share {
+      margin-bottom: calc(32 * var(--rem));
+      padding-bottom: calc(28 * var(--rem));
     }
 
     #Article-{{ section.id }} .article-share {
@@ -389,7 +793,7 @@
     }
 
     #Article-{{ section.id }} .article-share__label {
-      font-size: calc(22 * var(--rem));
+      font-size: calc(20 * var(--rem));
       line-height: calc(32 * var(--rem));
     }
 
@@ -420,36 +824,87 @@
       height: calc(28 * var(--rem));
     }
 
-    #Article-{{ section.id }} .article-template__content {
-      font-size: calc(22 * var(--rem));
+    #Article-{{ section.id }} .article-share__message {
+      font-size: calc(20 * var(--rem));
       line-height: calc(32 * var(--rem));
     }
 
-    #Article-{{ section.id }} .article-template__content th,
-    #Article-{{ section.id }} .article-template__content td {
+    #Article-{{ section.id }} .article-template__content {
       font-size: calc(20 * var(--rem));
-      font-weight: 600;
       line-height: calc(32 * var(--rem));
     }
 
     #Article-{{ section.id }} .article-template__content h2 {
+      margin: calc(44 * var(--rem)) 0 calc(20 * var(--rem));
       font-size: var(--aotos-section-title-size);
       font-weight: 700;
-      line-height: calc(48 * var(--rem));
+      line-height: 1.25;
     }
 
     #Article-{{ section.id }} .article-template__content h3,
-    #Article-{{ section.id }} .article-template__content h4,
-    #Article-{{ section.id }} .article-template__content strong,
-    #Article-{{ section.id }} .article-template__content b {
+    #Article-{{ section.id }} .article-template__content h4 {
+      margin: calc(36 * var(--rem)) 0 calc(16 * var(--rem));
       font-size: calc(22 * var(--rem));
       font-weight: 600;
       line-height: calc(32 * var(--rem));
     }
 
+    #Article-{{ section.id }} .article-template__content strong,
+    #Article-{{ section.id }} .article-template__content b {
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    #Article-{{ section.id }} .article-template__content p,
+    #Article-{{ section.id }} .article-template__content li {
+      margin-bottom: calc(24 * var(--rem));
+    }
+
     #Article-{{ section.id }} .article-template__content ul,
     #Article-{{ section.id }} .article-template__content ol {
+      margin-bottom: calc(24 * var(--rem));
       padding-left: calc(32 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__content img,
+    #Article-{{ section.id }} .article-template__content video,
+    #Article-{{ section.id }} .article-template__content iframe {
+      margin: calc(32 * var(--rem)) 0;
+      border-radius: calc(16 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__content th,
+    #Article-{{ section.id }} .article-template__content td {
+      padding: calc(14 * var(--rem)) calc(16 * var(--rem));
+      font-size: calc(20 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-toc {
+      margin: calc(36 * var(--rem)) 0 calc(40 * var(--rem));
+      padding: calc(28 * var(--rem));
+      border-radius: calc(16 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__content .aotos-toc__heading {
+      margin-bottom: calc(18 * var(--rem));
+      font-size: calc(28 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__content .aotos-toc__link {
+      gap: calc(14 * var(--rem));
+      padding: calc(8 * var(--rem)) calc(12 * var(--rem));
+      font-size: calc(23 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__content .aotos-toc__link::before {
+      width: calc(10 * var(--rem));
+      height: calc(10 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__back {
+      margin-top: calc(40 * var(--rem));
+      padding-top: calc(32 * var(--rem));
     }
 
     #Article-{{ section.id }} .article-template__link {
@@ -463,8 +918,13 @@
     }
 
     #Article-{{ section.id }} .article-template__comment-wrapper {
-      margin-top: calc(88 * var(--rem));
-      padding: calc(48 * var(--rem)) 0;
+      margin-top: calc(56 * var(--rem));
+      padding: calc(48 * var(--rem)) calc(32 * var(--rem));
+      border-radius: calc(20 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__comment-wrapper h2 {
+      margin-bottom: calc(40 * var(--rem));
     }
 
     #Article-{{ section.id }} .article-template__comment-fields {
@@ -472,6 +932,7 @@
     }
 
     #Article-{{ section.id }} .article-template__comments-comment {
+      padding: calc(28 * var(--rem));
       font-size: calc(22 * var(--rem));
       line-height: calc(32 * var(--rem));
     }
@@ -483,7 +944,11 @@
     }
 
     #Article-{{ section.id }} .field__input,
-    #Article-{{ section.id }} .text-area,
+    #Article-{{ section.id }} .text-area {
+      font-size: max(16px, calc(22 * var(--rem)));
+      line-height: calc(32 * var(--rem));
+    }
+
     #Article-{{ section.id }} .field__label {
       font-size: calc(22 * var(--rem));
       line-height: calc(32 * var(--rem));
@@ -494,283 +959,516 @@
     #Article-{{ section.id }} .field__input:-webkit-autofill ~ .field__label {
       font-size: calc(20 * var(--rem));
     }
+
+    #Article-{{ section.id }} .aotos-side-box__title {
+      margin-bottom: calc(22 * var(--rem));
+      padding-bottom: calc(14 * var(--rem));
+      font-size: calc(30 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-rel-list {
+      gap: calc(24 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card {
+      padding: calc(26 * var(--rem));
+      border-radius: calc(18 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card__badge {
+      margin-bottom: calc(14 * var(--rem));
+      padding: calc(5 * var(--rem)) calc(12 * var(--rem));
+      font-size: calc(19 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card__media {
+      height: calc(260 * var(--rem));
+      margin-bottom: calc(20 * var(--rem));
+      border-radius: calc(14 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card__title {
+      margin-bottom: calc(8 * var(--rem));
+      font-size: calc(26 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card__spec {
+      margin-bottom: calc(14 * var(--rem));
+      font-size: calc(22 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card__price {
+      gap: calc(12 * var(--rem));
+      margin-bottom: calc(20 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card__price strong {
+      font-size: calc(30 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card__price s {
+      font-size: calc(22 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-rel-card__cta {
+      height: calc(68 * var(--rem));
+      border-radius: calc(12 * var(--rem));
+      font-size: calc(23 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-tags-wrap {
+      gap: calc(12 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .aotos-tag-pill {
+      padding: calc(12 * var(--rem)) calc(18 * var(--rem));
+      border-radius: calc(8 * var(--rem));
+      font-size: calc(21 * var(--rem));
+    }
   }
 {%- endstyle -%}
 
+{%- liquid
+  assign blog_home_url = section.settings.blog_home_link | default: blog.url
+  assign read_label = section.settings.read_label | default: 'min read'
+
+  assign word_count = article.content | strip_html | split: ' ' | size
+  assign read_minutes = word_count | plus: 199 | divided_by: 200
+  if read_minutes < 1
+    assign read_minutes = 1
+  endif
+
+  assign article_pill = article.tags.first | default: blog.title
+
+  assign cover_loading = 'eager'
+  if section.index > 2
+    assign cover_loading = 'lazy'
+  endif
+
+  assign rel_count = 0
+  for block in section.blocks
+    if block.type == 'related_product'
+      if block.settings.product != blank or request.design_mode
+        assign rel_count = rel_count | plus: 1
+      endif
+    endif
+  endfor
+-%}
+
 <article id="Article-{{ section.id }}" class="article-template">
-  {%- for block in section.blocks -%}
-    {%- case block.type -%}
-      {%- when '@app' -%}
-        <div class="article-template__shell" {{ block.shopify_attributes }}>
-          {% render block %}
-        </div>
-
-      {%- when 'title' -%}
-        <header class="article-template__shell article-template__header" {{ block.shopify_attributes }}>
-          <h1 class="article-template__title aotos-section-title">{{ article.title | escape }}</h1>
-          {%- if block.settings.blog_show_date or block.settings.blog_show_author -%}
-            <div class="article-template__meta">
-              {%- if block.settings.blog_show_date -%}
-                {{- article.published_at | time_tag: format: 'date' -}}
-              {%- endif -%}
-              {%- if block.settings.blog_show_author -%}
-                <span>{{ article.author }}</span>
-              {%- endif -%}
-            </div>
+  <div class="aotos-art-shell">
+    <div class="aotos-art-layout">
+      <div class="aotos-art-main">
+        <nav class="aotos-art-breadcrumb" aria-label="Breadcrumb">
+          {%- if section.settings.blog_home_label != blank -%}
+            <a href="{{ blog_home_url }}">{{ section.settings.blog_home_label | escape }}</a>
+            <span aria-hidden="true">/</span>
           {%- endif -%}
-        </header>
+          <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+        </nav>
 
-      {%- when 'content' -%}
-        <div class="article-template__shell article-template__content rte" {{ block.shopify_attributes }}>
-          {{ article.content }}
-        </div>
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <div class="aotos-art-app" {{ block.shopify_attributes }}>
+                {% render block %}
+              </div>
 
-      {%- when 'share' -%}
-        <div class="article-template__shell article-template__share" {{ block.shopify_attributes }}>
-          {%- assign share_url = request.origin | append: article.url -%}
-          <div class="article-share">
-            {%- if block.settings.share_label != blank -%}
-              <span class="article-share__label">{{ block.settings.share_label | escape }}:</span>
-            {%- endif -%}
-            <div class="article-share__links">
-              <a
-                class="article-share__link article-share__link--facebook"
-                href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}"
-                target="_blank"
-                rel="noopener"
-                aria-label="{{ 'general.social.alt_text.share_on_facebook' | t }}"
-              >
-                <span class="svg-wrapper">{{ 'icon-facebook.svg' | inline_asset_content }}</span>
-              </a>
-              <a
-                class="article-share__link article-share__link--x"
-                href="https://twitter.com/intent/tweet?url={{ share_url | url_encode }}"
-                target="_blank"
-                rel="noopener"
-                aria-label="{{ 'general.social.alt_text.share_on_twitter' | t }}"
-              >
-                <span class="svg-wrapper">{{ 'icon-twitter.svg' | inline_asset_content }}</span>
-              </a>
-              <a
-                class="article-share__link article-share__link--pinterest"
-                href="https://pinterest.com/pin/create/button/?url={{ share_url | url_encode }}"
-                target="_blank"
-                rel="noopener"
-                aria-label="{{ 'general.social.alt_text.share_on_pinterest' | t }}"
-              >
-                <span class="svg-wrapper">{{ 'icon-pinterest.svg' | inline_asset_content }}</span>
-              </a>
-            </div>
-            <div class="article-share__copy">
-              <button type="button" class="article-share__copy-btn" data-share-url="{{ share_url | escape }}">
-                <span class="svg-wrapper">{{ 'icon-copy.svg' | inline_asset_content }}</span>
-                <span>{{ 'general.share.copy_to_clipboard' | t }}</span>
-              </button>
-              <span class="article-share__message" role="status" hidden>{{ 'general.share.success_message' | t }}</span>
-            </div>
-          </div>
-        </div>
-
-    {%- endcase -%}
-  {%- endfor -%}
-
-  <div class="article-template__shell article-template__back">
-    <a href="{{ blog.url }}" class="article-template__link">
-      <span class="icon-wrap">
-        <span class="svg-wrapper">
-          {{- 'icon-arrow.svg' | inline_asset_content -}}
-        </span>
-      </span>
-      {{ 'blogs.article.back_to_blog' | t: title: blog.title | escape }}
-    </a>
-  </div>
-
-  {%- if blog.comments_enabled? -%}
-    <div class="article-template__comment-wrapper">
-      <div id="comments" class="article-template__shell">
-        {%- if article.comments_count > 0 -%}
-          {%- assign anchorId = '#Comments-' | append: article.id -%}
-          <h2 id="Comments-{{ article.id }}" class="aotos-section-title" tabindex="-1">
-            {{ 'blogs.article.comments' | t: count: article.comments_count }}
-          </h2>
-          {% paginate article.comments by 5 %}
-            <div class="article-template__comments">
-              {%- if comment.status == 'pending' and comment.content -%}
-                <article id="{{ comment.id }}" class="article-template__comments-comment">
-                  {{ comment.content }}
-                  <footer>{{ comment.author }}</footer>
-                </article>
+            {%- when 'featured_image' -%}
+              {%- if article.image -%}
+                <figure class="aotos-art-cover" {{ block.shopify_attributes }}>
+                  <img
+                    src="{{ article.image | image_url: width: 1200 }}"
+                    srcset="
+                      {{ article.image | image_url: width: 400 }} 400w,
+                      {{ article.image | image_url: width: 600 }} 600w,
+                      {{ article.image | image_url: width: 800 }} 800w,
+                      {{ article.image | image_url: width: 1000 }} 1000w,
+                      {{ article.image | image_url: width: 1200 }} 1200w,
+                      {{ article.image | image_url: width: 1600 }} 1600w
+                    "
+                    sizes="(max-width: 768px) 90vw, 56vw"
+                    alt="{{ article.image.alt | default: article.title | escape }}"
+                    width="1200"
+                    height="{{ 1200 | divided_by: article.image.aspect_ratio | round }}"
+                    loading="{{ cover_loading }}"
+                    {% if cover_loading == 'eager' %}
+                      fetchpriority="high"
+                    {% endif %}
+                  >
+                </figure>
               {%- endif -%}
-              {%- for comment in article.comments -%}
-                <article id="{{ comment.id }}" class="article-template__comments-comment">
-                  {{ comment.content }}
-                  <footer>
-                    <span>{{ comment.author }}</span>
-                    {{- comment.created_at | time_tag: format: 'date' -}}
-                  </footer>
-                </article>
-              {%- endfor -%}
-              {% render 'pagination', paginate: paginate, anchor: anchorId %}
-            </div>
-          {% endpaginate %}
-        {%- endif -%}
 
-        {% form 'new_comment', article %}
-          {%- liquid
-            assign post_message = 'blogs.article.success'
-            if blog.moderated? and comment.status == 'unapproved'
-              assign post_message = 'blogs.article.success_moderated'
-            endif
-          -%}
-          <h2 class="aotos-section-title">{{ 'blogs.article.comment_form_title' | t }}</h2>
-          {%- if form.errors -%}
-            <div class="form__message" role="alert">
-              <h3 class="form-status caption-large text-body" tabindex="-1" autofocus>
-                <span class="svg-wrapper">
-                  {{- 'icon-error.svg' | inline_asset_content -}}
-                </span>
-                {{ 'templates.contact.form.error_heading' | t }}
-              </h3>
-            </div>
-            <ul class="form-status-list caption-large">
-              {%- for field in form.errors -%}
-                <li>
-                  <a href="#CommentForm-{{ field }}" class="link">
-                    {%- if form.errors.translated_fields[field] contains 'author' -%}
-                      {{ 'blogs.article.name' | t }}
-                    {%- elsif form.errors.translated_fields[field] contains 'body' -%}
-                      {{ 'blogs.article.message' | t }}
-                    {%- else -%}
-                      {{ form.errors.translated_fields[field] }}
+            {%- when 'title' -%}
+              <header class="article-template__header" {{ block.shopify_attributes }}>
+                <div class="aotos-art-kicker-row">
+                  {%- if article_pill != blank -%}
+                    <span class="aotos-art-pill">{{ article_pill | escape }}</span>
+                  {%- endif -%}
+                  <span class="aotos-art-meta-text">
+                    {%- if block.settings.blog_show_date -%}
+                      {{- article.published_at | time_tag: format: 'date' }} ·
+                    {% endif -%}
+                    {{- read_minutes }}
+                    {{ read_label | escape -}}
+                    {%- if block.settings.blog_show_author and article.author != blank %}
+                      · {{ article.author | escape -}}
                     {%- endif -%}
-                    {{ form.errors.messages[field] }}
-                  </a>
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- elsif form.posted_successfully? -%}
-            <div class="form-status-list form__message" role="status">
-              <h3 class="form-status" tabindex="-1" autofocus>
-                <span class="svg-wrapper">
-                  {{- 'icon-success.svg' | inline_asset_content -}}
-                </span>
-                {{ post_message | t }}
-              </h3>
+                  </span>
+                </div>
+                <h1 class="article-template__title">{{ article.title | escape }}</h1>
+              </header>
+
+            {%- when 'share' -%}
+              <div class="article-template__share" {{ block.shopify_attributes }}>
+                {%- assign share_url = request.origin | append: article.url -%}
+                <div class="article-share">
+                  {%- if block.settings.share_label != blank -%}
+                    <span class="article-share__label">{{ block.settings.share_label | escape }}:</span>
+                  {%- endif -%}
+                  <div class="article-share__links">
+                    <a
+                      class="article-share__link article-share__link--facebook"
+                      href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}"
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="{{ 'general.social.alt_text.share_on_facebook' | t }}"
+                    >
+                      <span class="svg-wrapper">{{ 'icon-facebook.svg' | inline_asset_content }}</span>
+                    </a>
+                    <a
+                      class="article-share__link article-share__link--x"
+                      href="https://twitter.com/intent/tweet?url={{ share_url | url_encode }}"
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="{{ 'general.social.alt_text.share_on_twitter' | t }}"
+                    >
+                      <span class="svg-wrapper">{{ 'icon-twitter.svg' | inline_asset_content }}</span>
+                    </a>
+                    <a
+                      class="article-share__link article-share__link--pinterest"
+                      href="https://pinterest.com/pin/create/button/?url={{ share_url | url_encode }}"
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="{{ 'general.social.alt_text.share_on_pinterest' | t }}"
+                    >
+                      <span class="svg-wrapper">{{ 'icon-pinterest.svg' | inline_asset_content }}</span>
+                    </a>
+                  </div>
+                  <div class="article-share__copy">
+                    <button type="button" class="article-share__copy-btn" data-share-url="{{ share_url | escape }}">
+                      <span class="svg-wrapper">{{ 'icon-copy.svg' | inline_asset_content }}</span>
+                      <span>{{ 'general.share.copy_to_clipboard' | t }}</span>
+                    </button>
+                    <span class="article-share__message" role="status" hidden>
+                      {{- 'general.share.success_message' | t -}}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+            {%- when 'content' -%}
+              <div
+                class="article-template__content rte"
+                data-toc-title="{{ section.settings.toc_title | escape }}"
+                {{ block.shopify_attributes }}
+              >
+                {{ article.content }}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+
+        <div class="article-template__back">
+          <a href="{{ blog.url }}" class="article-template__link">
+            <span class="icon-wrap">
+              <span class="svg-wrapper">
+                {{- 'icon-arrow.svg' | inline_asset_content -}}
+              </span>
+            </span>
+            {{ 'blogs.article.back_to_blog' | t: title: blog.title | escape }}
+          </a>
+        </div>
+
+        {%- if blog.comments_enabled? -%}
+          <div class="article-template__comment-wrapper">
+            <div id="comments" class="article-template__shell">
+              {%- if article.comments_count > 0 -%}
+                {%- assign anchorId = '#Comments-' | append: article.id -%}
+                <h2 id="Comments-{{ article.id }}" class="aotos-section-title" tabindex="-1">
+                  {{ 'blogs.article.comments' | t: count: article.comments_count }}
+                </h2>
+                {% paginate article.comments by 5 %}
+                  <div class="article-template__comments">
+                    {%- if comment.status == 'pending' and comment.content -%}
+                      <article id="{{ comment.id }}" class="article-template__comments-comment">
+                        {{ comment.content }}
+                        <footer>{{ comment.author }}</footer>
+                      </article>
+                    {%- endif -%}
+                    {%- for comment in article.comments -%}
+                      <article id="{{ comment.id }}" class="article-template__comments-comment">
+                        {{ comment.content }}
+                        <footer>
+                          <span>{{ comment.author }}</span>
+                          {{- comment.created_at | time_tag: format: 'date' -}}
+                        </footer>
+                      </article>
+                    {%- endfor -%}
+                    {% render 'pagination', paginate: paginate, anchor: anchorId %}
+                  </div>
+                {% endpaginate %}
+              {%- endif -%}
+
+              {% form 'new_comment', article %}
+                {%- liquid
+                  assign post_message = 'blogs.article.success'
+                  if blog.moderated? and comment.status == 'unapproved'
+                    assign post_message = 'blogs.article.success_moderated'
+                  endif
+                -%}
+                <h2 class="aotos-section-title">{{ 'blogs.article.comment_form_title' | t }}</h2>
+                {%- if form.errors -%}
+                  <div class="form__message" role="alert">
+                    <h3 class="form-status caption-large text-body" tabindex="-1" autofocus>
+                      <span class="svg-wrapper">
+                        {{- 'icon-error.svg' | inline_asset_content -}}
+                      </span>
+                      {{ 'templates.contact.form.error_heading' | t }}
+                    </h3>
+                  </div>
+                  <ul class="form-status-list caption-large">
+                    {%- for field in form.errors -%}
+                      <li>
+                        <a href="#CommentForm-{{ field }}" class="link">
+                          {%- if form.errors.translated_fields[field] contains 'author' -%}
+                            {{ 'blogs.article.name' | t }}
+                          {%- elsif form.errors.translated_fields[field] contains 'body' -%}
+                            {{ 'blogs.article.message' | t }}
+                          {%- else -%}
+                            {{ form.errors.translated_fields[field] }}
+                          {%- endif -%}
+                          {{ form.errors.messages[field] }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- elsif form.posted_successfully? -%}
+                  <div class="form-status-list form__message" role="status">
+                    <h3 class="form-status" tabindex="-1" autofocus>
+                      <span class="svg-wrapper">
+                        {{- 'icon-success.svg' | inline_asset_content -}}
+                      </span>
+                      {{ post_message | t }}
+                    </h3>
+                  </div>
+                {%- endif -%}
+
+                <div
+                  {% if blog.moderated? == false %}
+                    class="article-template__comments-fields"
+                  {% endif %}
+                >
+                  <div class="article-template__comment-fields">
+                    <div class="field field--with-error">
+                      <input
+                        type="text"
+                        name="comment[author]"
+                        id="CommentForm-author"
+                        class="field__input"
+                        autocomplete="name"
+                        value="{{ form.author }}"
+                        aria-required="true"
+                        required
+                        {% if form.errors contains 'author' %}
+                          aria-invalid="true"
+                          aria-describedby="CommentForm-author-error"
+                        {% endif %}
+                        placeholder="{{ 'blogs.article.name' | t }}"
+                      >
+                      <label class="field__label" for="CommentForm-author">
+                        {{- 'blogs.article.name' | t }}
+                        <span aria-hidden="true">*</span>
+                      </label>
+                      {%- if form.errors contains 'author' -%}
+                        <small id="CommentForm-author-error">
+                          <span class="form__message">
+                            <span class="svg-wrapper">
+                              {{- 'icon-error.svg' | inline_asset_content -}}
+                            </span>
+                            {{- 'blogs.article.name' | t }}
+                            {{ form.errors.messages.author }}.
+                          </span>
+                        </small>
+                      {%- endif -%}
+                    </div>
+                    <div class="field field--with-error">
+                      <input
+                        type="email"
+                        name="comment[email]"
+                        id="CommentForm-email"
+                        autocomplete="email"
+                        class="field__input"
+                        value="{{ form.email }}"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        aria-required="true"
+                        required
+                        {% if form.errors contains 'email' %}
+                          aria-invalid="true"
+                          aria-describedby="CommentForm-email-error"
+                        {% endif %}
+                        placeholder="{{ 'blogs.article.email' | t }}"
+                      >
+                      <label class="field__label" for="CommentForm-email">
+                        {{- 'blogs.article.email' | t }}
+                        <span aria-hidden="true">*</span>
+                      </label>
+                      {%- if form.errors contains 'email' -%}
+                        <small id="CommentForm-email-error">
+                          <span class="form__message">
+                            <span class="svg-wrapper">
+                              {{- 'icon-error.svg' | inline_asset_content -}}
+                            </span>
+                            {{- 'blogs.article.email' | t }}
+                            {{ form.errors.messages.email }}.
+                          </span>
+                        </small>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                  <div class="field field--with-error">
+                    <textarea
+                      rows="5"
+                      name="comment[body]"
+                      id="CommentForm-body"
+                      class="text-area field__input"
+                      aria-required="true"
+                      required
+                      {% if form.errors contains 'body' %}
+                        aria-invalid="true"
+                        aria-describedby="CommentForm-body-error"
+                      {% endif %}
+                      placeholder="{{ 'blogs.article.message' | t }}"
+                    >{{ form.body }}</textarea>
+                    <label class="form__label field__label" for="CommentForm-body">
+                      {{- 'blogs.article.message' | t }}
+                      <span aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  {%- if form.errors contains 'body' -%}
+                    <small id="CommentForm-body-error">
+                      <span class="form__message">
+                        <span class="svg-wrapper">
+                          {{- 'icon-error.svg' | inline_asset_content -}}
+                        </span>
+                        {{- 'blogs.article.message' | t }}
+                        {{ form.errors.messages.body }}.
+                      </span>
+                    </small>
+                  {%- endif -%}
+                </div>
+                {%- if blog.moderated? -%}
+                  <p class="article-template__comment-warning">{{ 'blogs.article.moderated' | t }}</p>
+                {%- endif -%}
+                <input type="submit" class="button" value="{{ 'blogs.article.post' | t }}">
+              {% endform %}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if rel_count > 0 or article.tags.size > 0 -%}
+        <aside class="aotos-art-sidebar" aria-label="Article sidebar">
+          {%- if rel_count > 0 -%}
+            <div class="aotos-side-box">
+              {%- if section.settings.related_title != blank -%}
+                <h2 class="aotos-side-box__title">{{ section.settings.related_title | escape }}</h2>
+              {%- endif -%}
+              <div class="aotos-rel-list">
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'related_product' -%}
+                    {%- assign rel_product = block.settings.product -%}
+                    {%- if rel_product != blank or request.design_mode -%}
+                      {%- liquid
+                        assign rel_url = routes.all_products_collection_url
+                        if rel_product != blank
+                          assign rel_url = rel_product.url
+                          assign rel_image = rel_product.featured_image
+                        else
+                          assign rel_image = nil
+                        endif
+                      -%}
+                      <article class="aotos-rel-card" {{ block.shopify_attributes }}>
+                        {%- if block.settings.badge != blank -%}
+                          <span class="aotos-rel-card__badge">{{ block.settings.badge | escape }}</span>
+                        {%- endif -%}
+                        <div class="aotos-rel-card__media">
+                          {%- if rel_image -%}
+                            <img
+                              src="{{ rel_image | image_url: width: 600 }}"
+                              srcset="
+                                {{ rel_image | image_url: width: 400 }} 400w,
+                                {{ rel_image | image_url: width: 600 }} 600w,
+                                {{ rel_image | image_url: width: 800 }} 800w,
+                                {{ rel_image | image_url: width: 1000 }} 1000w
+                              "
+                              sizes="(max-width: 768px) 82vw, 280px"
+                              alt="{{ rel_image.alt | default: rel_product.title | escape }}"
+                              width="600"
+                              height="{{ 600 | divided_by: rel_image.aspect_ratio | round }}"
+                              loading="lazy"
+                            >
+                          {%- else -%}
+                            {{ 'product-1' | placeholder_svg_tag }}
+                          {%- endif -%}
+                        </div>
+                        {%- liquid
+                          assign rel_title = block.settings.card_title
+                          if rel_title == blank and rel_product != blank
+                            assign rel_title = rel_product.title
+                          endif
+                        -%}
+                        {%- if rel_title != blank -%}
+                          <h3 class="aotos-rel-card__title">{{ rel_title | escape }}</h3>
+                        {%- endif -%}
+                        {%- if block.settings.spec != blank -%}
+                          <p class="aotos-rel-card__spec">{{ block.settings.spec | escape }}</p>
+                        {%- endif -%}
+                        {%- if rel_product != blank -%}
+                          <div class="aotos-rel-card__price">
+                            <strong>{{ rel_product.price | money }}</strong>
+                            {%- if rel_product.compare_at_price > rel_product.price -%}
+                              <s>{{ rel_product.compare_at_price | money }}</s>
+                            {%- endif -%}
+                          </div>
+                        {%- endif -%}
+                        {%- if block.settings.cta_label != blank -%}
+                          <a class="aotos-rel-card__cta" href="{{ rel_url }}">{{ block.settings.cta_label | escape }}</a>
+                        {%- endif -%}
+                      </article>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
             </div>
           {%- endif -%}
 
-          <div
-            {% if blog.moderated? == false %}
-              class="article-template__comments-fields"
-            {% endif %}
-          >
-            <div class="article-template__comment-fields">
-              <div class="field field--with-error">
-                <input
-                  type="text"
-                  name="comment[author]"
-                  id="CommentForm-author"
-                  class="field__input"
-                  autocomplete="name"
-                  value="{{ form.author }}"
-                  aria-required="true"
-                  required
-                  {% if form.errors contains 'author' %}
-                    aria-invalid="true"
-                    aria-describedby="CommentForm-author-error"
-                  {% endif %}
-                  placeholder="{{ 'blogs.article.name' | t }}"
-                >
-                <label class="field__label" for="CommentForm-author">
-                  {{- 'blogs.article.name' | t }}
-                  <span aria-hidden="true">*</span>
-                </label>
-                {%- if form.errors contains 'author' -%}
-                  <small id="CommentForm-author-error">
-                    <span class="form__message">
-                      <span class="svg-wrapper">
-                        {{- 'icon-error.svg' | inline_asset_content -}}
-                      </span>
-                      {{- 'blogs.article.name' | t }}
-                      {{ form.errors.messages.author }}.
-                    </span>
-                  </small>
-                {%- endif -%}
-              </div>
-              <div class="field field--with-error">
-                <input
-                  type="email"
-                  name="comment[email]"
-                  id="CommentForm-email"
-                  autocomplete="email"
-                  class="field__input"
-                  value="{{ form.email }}"
-                  autocorrect="off"
-                  autocapitalize="off"
-                  aria-required="true"
-                  required
-                  {% if form.errors contains 'email' %}
-                    aria-invalid="true"
-                    aria-describedby="CommentForm-email-error"
-                  {% endif %}
-                  placeholder="{{ 'blogs.article.email' | t }}"
-                >
-                <label class="field__label" for="CommentForm-email">
-                  {{- 'blogs.article.email' | t }}
-                  <span aria-hidden="true">*</span>
-                </label>
-                {%- if form.errors contains 'email' -%}
-                  <small id="CommentForm-email-error">
-                    <span class="form__message">
-                      <span class="svg-wrapper">
-                        {{- 'icon-error.svg' | inline_asset_content -}}
-                      </span>
-                      {{- 'blogs.article.email' | t }}
-                      {{ form.errors.messages.email }}.
-                    </span>
-                  </small>
-                {%- endif -%}
+          {%- if article.tags.size > 0 -%}
+            <div class="aotos-side-box">
+              {%- if section.settings.tags_title != blank -%}
+                <h2 class="aotos-side-box__title">{{ section.settings.tags_title | escape }}</h2>
+              {%- endif -%}
+              <div class="aotos-tags-wrap">
+                {%- for tag in article.tags -%}
+                  <a class="aotos-tag-pill" href="{{ blog.url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a>
+                {%- endfor -%}
               </div>
             </div>
-            <div class="field field--with-error">
-              <textarea
-                rows="5"
-                name="comment[body]"
-                id="CommentForm-body"
-                class="text-area field__input"
-                aria-required="true"
-                required
-                {% if form.errors contains 'body' %}
-                  aria-invalid="true"
-                  aria-describedby="CommentForm-body-error"
-                {% endif %}
-                placeholder="{{ 'blogs.article.message' | t }}"
-              >{{ form.body }}</textarea>
-              <label class="form__label field__label" for="CommentForm-body">
-                {{- 'blogs.article.message' | t }}
-                <span aria-hidden="true">*</span>
-              </label>
-            </div>
-            {%- if form.errors contains 'body' -%}
-              <small id="CommentForm-body-error">
-                <span class="form__message">
-                  <span class="svg-wrapper">
-                    {{- 'icon-error.svg' | inline_asset_content -}}
-                  </span>
-                  {{- 'blogs.article.message' | t }}
-                  {{ form.errors.messages.body }}.
-                </span>
-              </small>
-            {%- endif -%}
-          </div>
-          {%- if blog.moderated? -%}
-            <p class="article-template__comment-warning">{{ 'blogs.article.moderated' | t }}</p>
           {%- endif -%}
-          <input type="submit" class="button" value="{{ 'blogs.article.post' | t }}">
-        {% endform %}
-      </div>
+        </aside>
+      {%- endif -%}
     </div>
-  {%- endif -%}
+  </div>
 </article>
 
 <script type="application/ld+json">
@@ -780,6 +1478,7 @@
   (function () {
     var root = document.getElementById('Article-{{ section.id }}');
     if (!root) return;
+
     root.querySelectorAll('.article-share__copy-btn').forEach(function (button) {
       button.addEventListener('click', function () {
         var url = button.getAttribute('data-share-url');
@@ -794,6 +1493,94 @@
         });
       });
     });
+
+    var content = root.querySelector('.article-template__content');
+    if (!content) return;
+
+    var allHeadings = content.querySelectorAll('h2');
+    if (allHeadings.length < 2) return;
+
+    var parent = allHeadings[0].parentNode;
+    var headings = Array.prototype.filter.call(allHeadings, function (heading) {
+      return heading.parentNode === parent;
+    });
+    if (headings.length < 2) return;
+
+    var tocTitle = (content.getAttribute('data-toc-title') || '').trim();
+    var toc = document.createElement('div');
+    toc.className = 'aotos-toc';
+
+    if (tocTitle) {
+      var tocHeading = document.createElement('p');
+      tocHeading.className = 'aotos-toc__heading';
+      tocHeading.textContent = tocTitle;
+      toc.appendChild(tocHeading);
+    }
+
+    var nav = document.createElement('nav');
+    nav.className = 'aotos-toc__nav';
+    nav.setAttribute('aria-label', tocTitle || 'Contents');
+    toc.appendChild(nav);
+
+    var sections = [];
+    headings.forEach(function (heading, index) {
+      var id = 'sec-' + (index + 1);
+      var sec = document.createElement('section');
+      sec.id = id;
+      sec.className = 'aotos-article-sec';
+      sec.setAttribute('tabindex', '-1');
+      parent.insertBefore(sec, heading);
+
+      var stop = headings[index + 1] || null;
+      var node = heading;
+      while (node && node !== stop) {
+        var following = node.nextSibling;
+        sec.appendChild(node);
+        node = following;
+      }
+      sections.push(sec);
+
+      var link = document.createElement('a');
+      link.className = 'aotos-toc__link';
+      link.href = '#' + id;
+      link.textContent = heading.textContent.trim() || 'Section ' + (index + 1);
+      nav.appendChild(link);
+    });
+
+    parent.insertBefore(toc, sections[0]);
+
+    var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+
+    if (window.CSS && window.CSS.supports && window.CSS.supports('scroll-target-group: auto')) {
+      var syncAriaCurrent = function () {
+        var currentLink = null;
+        try {
+          currentLink = nav.querySelector('a:target-current');
+        } catch (error) {
+          currentLink = null;
+        }
+        navLinks.forEach(function (link) {
+          link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+        });
+      };
+      syncAriaCurrent();
+      document.addEventListener('scrollend', syncAriaCurrent);
+    } else if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var id = entry.target.getAttribute('id');
+          navLinks.forEach(function (link) {
+            var isActive = link.getAttribute('href') === '#' + id;
+            link.classList.toggle('target-current', isActive);
+            link.setAttribute('aria-current', isActive ? 'true' : 'false');
+          });
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    }
   })();
 </script>
 
@@ -804,6 +1591,51 @@
   "class": "section",
   "settings": [
     {
+      "type": "header",
+      "content": "文案"
+    },
+    {
+      "type": "text",
+      "id": "blog_home_label",
+      "label": "面包屑首项文字",
+      "default": "AOTOS Blog"
+    },
+    {
+      "type": "url",
+      "id": "blog_home_link",
+      "label": "面包屑首项链接",
+      "info": "留空则链接到当前博客"
+    },
+    {
+      "type": "text",
+      "id": "read_label",
+      "label": "阅读时长后缀",
+      "default": "min read"
+    },
+    {
+      "type": "text",
+      "id": "toc_title",
+      "label": "目录标题",
+      "default": "Contents",
+      "info": "正文有 2 个及以上 H2 时自动生成目录"
+    },
+    {
+      "type": "text",
+      "id": "related_title",
+      "label": "相关产品标题",
+      "default": "Related Products"
+    },
+    {
+      "type": "text",
+      "id": "tags_title",
+      "label": "标签标题",
+      "default": "Content Tags"
+    },
+    {
+      "type": "header",
+      "content": "间距"
+    },
+    {
       "type": "range",
       "id": "padding_top",
       "min": 0,
@@ -811,7 +1643,7 @@
       "step": 4,
       "unit": "px",
       "label": "上边距（PC）",
-      "default": 80
+      "default": 44
     },
     {
       "type": "range",
@@ -831,7 +1663,7 @@
       "step": 4,
       "unit": "px",
       "label": "上边距（手机）",
-      "default": 88
+      "default": 36
     },
     {
       "type": "range",
@@ -922,6 +1754,39 @@
         {
           "type": "paragraph",
           "content": "t:sections.main-article.blocks.share.settings.title_info.content"
+        }
+      ]
+    },
+    {
+      "type": "related_product",
+      "name": "相关产品",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "产品"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "自定义标题",
+          "info": "留空则用产品标题"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "角标文字"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "规格说明"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "按钮文字",
+          "default": "Shop Now"
         }
       ]
     }

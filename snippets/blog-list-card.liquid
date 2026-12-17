@@ -1,10 +1,23 @@
-<a class="blog-list__card" href="{{ article.url }}" data-blog-card {% if hidden %}hidden{% endif %}>
-  <span class="blog-list__media">
+{%- liquid
+  assign row_subtag = subtag | default: article.tags.first
+  assign row_tags = data_tags
+  if row_tags == blank and article.tags.size > 0
+    assign row_tags = article.tags | join: '|'
+  endif
+-%}
+<a
+  class="aotos-blog-row"
+  href="{{ article.url }}"
+  data-blog-card
+  {% if row_tags != blank %}data-tags="{{ row_tags | escape }}"{% endif %}
+  {% if hidden %}hidden{% endif %}
+>
+  <span class="aotos-blog-row__media">
     {%- if article.image -%}
       <img
         src="{{ article.image | image_url: width: 1100 }}"
-        srcset="{{ article.image | image_url: width: 540 }} 540w, {{ article.image | image_url: width: 800 }} 800w, {{ article.image | image_url: width: 1100 }} 1100w, {{ article.image | image_url: width: 1400 }} 1400w, {{ article.image | image_url: width: 1800 }} 1800w"
-        sizes="(max-width: 768px) 90vw, 25vw"
+        srcset="{{ article.image | image_url: width: 540 }} 540w, {{ article.image | image_url: width: 800 }} 800w, {{ article.image | image_url: width: 1100 }} 1100w, {{ article.image | image_url: width: 1400 }} 1400w"
+        sizes="(max-width: 768px) 92vw, (max-width: 1200px) 48vw, 560px"
         alt="{{ article.image.alt | default: article.title | escape }}"
         width="1100"
         height="{{ 1100 | divided_by: article.image.aspect_ratio | round }}"
@@ -18,23 +31,26 @@
         {% endif %}
       >
     {%- endif -%}
-    {%- if badge != blank -%}
-      <span class="blog-list__badge">{{ badge | escape }}</span>
-    {%- endif -%}
   </span>
-  <span class="blog-list__body">
-    <time class="blog-list__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
-      {{- article.published_at | date: '%b %d, %Y' -}}
-    </time>
-    <span class="blog-list__title">{{ article.title | escape }}</span>
-    {%- if excerpt != blank -%}
-      <span class="blog-list__excerpt">{{ excerpt | escape }}</span>
-    {%- endif -%}
-    <span class="blog-list__more">
-      Read Article
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-      </svg>
+  <span class="aotos-blog-row__body">
+    <span class="aotos-blog-row__tags">
+      {%- if badge != blank -%}
+        <span class="aotos-blog-row__badge">{{ badge | escape }}</span>
+      {%- endif -%}
+      {%- if row_subtag != blank -%}
+        <span class="aotos-blog-row__subtag">{{ row_subtag | escape }}</span>
+      {%- endif -%}
+    </span>
+    <h2 class="aotos-blog-row__title">{{ article.title | escape }}</h2>
+    <span class="aotos-blog-row__foot">
+      <time class="aotos-blog-row__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+        {{- article.published_at | date: '%b %d, %Y' -}}
+      </time>
+      <span class="aotos-blog-row__cta" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" focusable="false">
+          <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
     </span>
   </span>
 </a>

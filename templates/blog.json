@@ -15,10 +15,15 @@
       "type": "main-blog",
       "settings": {
         "category_label": "Category",
+        "cta_label": "Read Article",
+        "recent_title": "Recent Posts",
+        "tags_title": "Content Tags",
+        "filter_prefix": "Filtered by tag:",
+        "filter_reset": "Show all",
         "per_page": 9,
-        "padding_top": 80,
+        "padding_top": 52,
         "padding_bottom": 80,
-        "padding_top_mobile": 88,
+        "padding_top_mobile": 56,
         "padding_bottom_mobile": 88
       }
     }

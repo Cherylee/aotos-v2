@@ -1,1 +1,75 @@
-{"sections":{"main":{"type":"main-article","blocks":{"featured_image":{"type":"featured_image","settings":{"image_height":"adapt"}},"title":{"type":"title","settings":{"blog_show_date":true,"blog_show_author":false}},"share":{"type":"share","settings":{"share_label":"Share"}},"content":{"type":"content","settings":{}}},"block_order":["featured_image","title","share","content"],"settings":{}}},"order":["main"]}
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "blocks": {
+        "featured_image": {
+          "type": "featured_image",
+          "settings": {
+            "image_height": "adapt"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "blog_show_date": true,
+            "blog_show_author": false
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "content": {
+          "type": "content",
+          "settings": {}
+        },
+        "related_product_1": {
+          "type": "related_product",
+          "settings": {
+            "product": "flux-t26-pro",
+            "card_title": "AOTOS FLUX T26 Pro Ebike",
+            "badge": "SAVE $800",
+            "spec": "750W Rated · 2,000W BOOST · 55 mi Range",
+            "cta_label": "Shop Now"
+          }
+        },
+        "related_product_2": {
+          "type": "related_product",
+          "settings": {
+            "product": "aotos-flux-t26-pro-ebike-with-mini-drone",
+            "card_title": "AOTOS FLUX T26 Pro with Mini Drone",
+            "badge": "CREATOR KIT",
+            "spec": "FLUX T26 Pro + Hover Creator Mini Drone",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "featured_image",
+        "title",
+        "share",
+        "content",
+        "related_product_1",
+        "related_product_2"
+      ],
+      "settings": {
+        "blog_home_label": "AOTOS Blog",
+        "blog_home_link": "",
+        "read_label": "min read",
+        "toc_title": "Contents",
+        "related_title": "Related Products",
+        "tags_title": "Content Tags",
+        "padding_top": 44,
+        "padding_bottom": 80,
+        "padding_top_mobile": 36,
+        "padding_bottom_mobile": 88
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
