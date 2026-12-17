@@ -18,6 +18,7 @@ alwaysApply: true
 
 ## 图片（必做）
 
+- 运营/产品图只用后台 Files CDN（`image_picker` / `shopify://shop_images/...`），禁止主题 `assets` + `asset_url` 当正式图。详见 `aotos-cdn-images.mdc`。
 - 禁止 `image_url` 不带 `width`。禁止把 CDN 原图（900 / 1600 / 2200）塞进卡片、封面、poster。
 - `<img>` 必须有匹配 **CSS 实际展示宽** 的 `srcset` + `sizes`。`width`/`height` 用请求宽度，不要用 `image.width` 原图像素。
 - `sizes` 按真实布局写：全宽才 `100vw`；两列约 `47vw`；四列约 `360px`；小卡片写死展示 px（如 `280px`）。不要用偏小的 `420px` 导致 2x 去拉 840w。

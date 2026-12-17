@@ -1,0 +1,203 @@
+{% render 'aotos-flux-below-assets', once: true %}
+
+{%- liquid
+  assign media = section.settings.image
+  assign media_mobile = section.settings.image_mobile
+  assign media_alt = section.settings.image_alt | default: section.settings.heading | escape
+-%}
+
+<section
+  id="teen-mode"
+  class="fxb fxb-teen"
+  style="--fxb-bg: {{ section.settings.bg_color }}; --fxb-pt: {{ section.settings.padding_top | default: 80, allow_false: true }}; --fxb-pb: {{ section.settings.padding_bottom | default: 0, allow_false: true }}; --fxb-pt-m: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }}; --fxb-pb-m: {{ section.settings.padding_bottom_mobile | default: 0, allow_false: true }};"
+>
+  <div class="fxb-shell">
+    <div class="fxb-teen__grid">
+      <div class="fxb-teen__media">
+        {%- if media != blank -%}
+          {%- assign media_w = 1100 -%}
+          {%- assign media_h = media_w | divided_by: media.aspect_ratio | round -%}
+          <picture>
+            {%- if media_mobile != blank -%}
+              <source
+                media="(max-width: 768px)"
+                srcset="{{ media_mobile | image_url: width: 750 }} 750w, {{ media_mobile | image_url: width: 1100 }} 1100w"
+                sizes="92vw"
+              >
+            {%- endif -%}
+            <img
+              src="{{ media | image_url: width: media_w }}"
+              srcset="{{ media | image_url: width: 800 }} 800w, {{ media | image_url: width: 1100 }} 1100w, {{ media | image_url: width: 1600 }} 1600w"
+              sizes="(max-width: 768px) 92vw, 680px"
+              width="{{ media_w }}"
+              height="{{ media_h }}"
+              alt="{{ media_alt }}"
+              loading="lazy"
+            >
+          </picture>
+        {%- else -%}
+          <div class="fxb-teen__media-placeholder" role="img" aria-label="{{ media_alt }}">
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'fxb-teen__media-svg' }}
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="fxb-teen__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="fxb-features__kicker">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h3 class="fxb-features__heading fxb-teen__heading">{{ section.settings.heading | escape }}</h3>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <div class="fxb-features__text fxb-teen__text">{{ section.settings.description }}</div>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <ul class="fxb-teen__specs">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.text != blank -%}
+                <li {{ block.shopify_attributes }}>
+                  <span class="fxb-teen__dot" aria-hidden="true"></span>
+                  <span>{{ block.settings.text }}</span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if section.settings.caption != blank -%}
+          <p class="fxb-teen__caption">{{ section.settings.caption | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Flux Teen Mode",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image mobile"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt",
+      "default": "AOTOS FLUX T26 Pro Teen Mode Parental Speed Control in AOTOS App"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "PARENTAL SPEED CONTROL"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Parent-Set Speed Limits."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Riding with teens or first-time riders? Turn on Teen Mode in the AOTOS App to set a custom 10–20 MPH top speed, and ECO, NORMAL, and SPORT modes automatically scale within your limit.</p>"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption",
+      "default": "Available via the AOTOS App on iOS & Android."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Bullet",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<strong>One-Tap Teen Mode</strong> — Enable or turn off limits anytime in the AOTOS App"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flux Teen Mode",
+      "blocks": [
+        {
+          "type": "spec",
+          "settings": {
+            "text": "<strong>One-Tap Teen Mode</strong> — Enable or turn off limits anytime in the AOTOS App"
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "text": "<strong>10–20 MPH Custom Cap</strong> — Adjustable as rider confidence grows"
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "text": "<strong>Auto-Synced Ride Modes</strong> — ECO, NORMAL & SPORT follow your max limit"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

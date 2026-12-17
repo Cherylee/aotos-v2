@@ -388,6 +388,48 @@
         "padding_bottom_mobile": 0
       }
     },
+    "flux_teen_mode": {
+      "type": "aotos-flux-teen-mode",
+      "blocks": {
+        "teen_spec_1": {
+          "type": "spec",
+          "settings": {
+            "text": "<strong>One-Tap Teen Mode</strong> — Enable or turn off limits anytime in the AOTOS App"
+          }
+        },
+        "teen_spec_2": {
+          "type": "spec",
+          "settings": {
+            "text": "<strong>10–20 MPH Custom Cap</strong> — Adjustable as rider confidence grows"
+          }
+        },
+        "teen_spec_3": {
+          "type": "spec",
+          "settings": {
+            "text": "<strong>Auto-Synced Ride Modes</strong> — ECO, NORMAL & SPORT follow your max limit"
+          }
+        }
+      },
+      "block_order": [
+        "teen_spec_1",
+        "teen_spec_2",
+        "teen_spec_3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/AOTOS_FLUX_T26Pro_TeenMode_PC.webp",
+        "image_mobile": "shopify://shop_images/AOTOS_FLUX_T26Pro_TeenMode_Mobile.webp",
+        "image_alt": "AOTOS FLUX T26 Pro Teen Mode Parental Speed Control in AOTOS App",
+        "eyebrow": "PARENTAL SPEED CONTROL",
+        "heading": "Parent-Set Speed Limits.",
+        "description": "<p>Riding with teens or first-time riders? Turn on Teen Mode in the AOTOS App to set a custom 10–20 MPH top speed, and ECO, NORMAL, and SPORT modes automatically scale within your limit.</p>",
+        "caption": "Available via the AOTOS App on iOS & Android.",
+        "bg_color": "#ffffff",
+        "padding_top": 80,
+        "padding_bottom": 0,
+        "padding_top_mobile": 88,
+        "padding_bottom_mobile": 0
+      }
+    },
     "flux_compare": {
       "type": "aotos-flux-compare",
       "blocks": {
@@ -573,6 +615,15 @@
             "value_2": "265 lbs / 120 kg",
             "value_3": "330 lbs"
           }
+        },
+        "spec_row_teen_mode": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Parental Speed Control",
+            "value_1": "Standard Ride Modes",
+            "value_2": "Teen Mode (10–20 MPH via AOTOS App)",
+            "value_3": ""
+          }
         }
       },
       "block_order": [
@@ -595,7 +646,8 @@
         "spec_row_usb",
         "spec_row_Agcwpq",
         "spec_row_gT3bEF",
-        "spec_row_jbjHbF"
+        "spec_row_jbjHbF",
+        "spec_row_teen_mode"
       ],
       "name": "Comparison Table",
       "settings": {
@@ -1324,6 +1376,14 @@
             "answer": "<p>Main parts are covered for 2 years, attachments for 6 months, and wearing parts for 3 months. See our Warranty Policy for battery terms and exclusions.</p>"
           }
         },
+        "faq_item_teen_mode": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can parents limit the top speed of the FLUX T26 Pro for teen or beginner riders?",
+            "related_product": "",
+            "answer": "<p>Yes. Connect your FLUX T26 Pro to the AOTOS App and turn on Teen Mode to set a custom maximum speed between 10–20 MPH. Once enabled, ECO, NORMAL, and SPORT ride modes scale automatically so the bike stays within your selected top speed. You can adjust or turn off Teen Mode anytime in the app.</p>"
+          }
+        },
         "faq_item_f6n3ff": {
           "type": "faq_item",
           "disabled": true,
@@ -1340,6 +1400,7 @@
         "faq_item_T3fWcU",
         "faq_item_jgHhTe",
         "faq_item_qWeaLj",
+        "faq_item_teen_mode",
         "faq_item_f6n3ff"
       ],
       "name": "Support FAQ",
@@ -1423,6 +1484,7 @@
     "flux_anchor",
     "image_banner_Prm77L",
     "flux_features",
+    "flux_teen_mode",
     "flux_compare",
     "flux_specs",
     "flux_story",

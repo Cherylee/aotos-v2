@@ -1388,8 +1388,105 @@ html.js .fxb-faq__answer {
   background-color: #000;
 }
 
+.fxb-teen__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+  gap: calc(44 * var(--rem));
+  align-items: center;
+}
+
+.fxb-teen__media {
+  position: relative;
+  border-radius: calc(16 * var(--rem));
+  overflow: hidden;
+  background: #090b0e;
+  box-shadow: 0 calc(20 * var(--rem)) calc(48 * var(--rem)) rgba(17, 17, 17, 0.14);
+}
+
+.fxb-teen__media picture,
+.fxb-teen__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fxb-teen__media-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1600 / 1044;
+  background: #e8eaed;
+}
+
+.fxb-teen__media-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.fxb-teen__heading {
+  color: #111111;
+}
+
+.fxb-teen__specs {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--rem));
+  margin: calc(20 * var(--rem)) 0 calc(16 * var(--rem));
+  padding: 0;
+  list-style: none;
+}
+
+.fxb-teen__specs li {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(10 * var(--rem));
+  font-size: calc(14 * var(--rem));
+  line-height: calc(22 * var(--rem));
+  color: #222222;
+  font-weight: 500;
+}
+
+.fxb-teen__dot {
+  width: calc(7 * var(--rem));
+  height: calc(7 * var(--rem));
+  margin-top: calc(7 * var(--rem));
+  border-radius: 50%;
+  background: var(--aotos-theme-color, #ff6501);
+  flex-shrink: 0;
+}
+
+.fxb-teen__caption {
+  margin: 0;
+  font-size: calc(12 * var(--rem));
+  line-height: calc(16 * var(--rem));
+  color: #999999;
+  font-weight: 400;
+}
+
 @media screen and (max-width: 768px) {
   .jm-review-widget {
     padding-top: 0 !important;
+  }
+
+  .fxb-teen__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(32 * var(--rem));
+  }
+
+  .fxb-teen__specs li {
+    font-size: calc(20 * var(--rem));
+    line-height: calc(32 * var(--rem));
+  }
+
+  .fxb-teen__dot {
+    width: calc(10 * var(--rem));
+    height: calc(10 * var(--rem));
+    margin-top: calc(11 * var(--rem));
+  }
+
+  .fxb-teen__caption {
+    font-size: calc(18 * var(--rem));
+    line-height: calc(28 * var(--rem));
   }
 }

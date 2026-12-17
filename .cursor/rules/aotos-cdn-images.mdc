@@ -1,0 +1,14 @@
+---
+description: 图片必须用 Shopify 后台 CDN（Files / image_picker），禁止主题 assets 当正式图
+alwaysApply: true
+---
+
+# 图片：只用后台 CDN
+
+硬性规则，以后写 section / snippet / 模板都遵守：
+
+1. **正式图走 Shopify Files CDN**：用 `{% schema %}` 的 `image_picker`（或模板 JSON 里的 `shopify://shop_images/...`），输出用 `image_url` + `width` / `srcset` / `sizes`。
+2. **禁止**把主题 `assets/` 里的图当正式展示图（`asset_url`、`asset_img_url` 当产品/营销图兜底都不行）。
+3. **禁止**把预览 HTML 里的 base64 / 本地文件路径写进线上 Liquid 当最终方案。
+4. 预览稿有图时：先上传到店铺 **Files / 主题编辑器图片字段**，再把 `shopify://shop_images/...` 写进模板 JSON 默认值；没上传完就先留空 `image_picker`，不要用 assets 顶上。
+5. 图标、CSS 装饰用的极小 SVG 等主题资源例外；运营内容图（Banner、卖点卡、对比图、文章封面等）一律 CDN。
