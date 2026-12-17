@@ -277,10 +277,10 @@
 
   #Blog-{{ section.id }} .aotos-recent-item {
     display: grid;
-    grid-template-columns: calc(78 * var(--rem)) minmax(0, 1fr);
+    grid-template-columns: calc(112 * var(--rem)) minmax(0, 1fr);
     gap: calc(12 * var(--rem));
     align-items: center;
-    padding: calc(16 * var(--rem)) calc(12 * var(--rem));
+    padding: calc(14 * var(--rem)) calc(12 * var(--rem));
     border: 1px solid #e6e6ea;
     border-radius: calc(10 * var(--rem));
     background: #ffffff;
@@ -290,8 +290,8 @@
   }
 
   #Blog-{{ section.id }} .aotos-recent-item__thumb {
-    width: calc(78 * var(--rem));
-    height: calc(60 * var(--rem));
+    width: 100%;
+    height: calc(110 * var(--rem));
     border-radius: calc(7 * var(--rem));
     overflow: hidden;
     background: #f2f2f4;
@@ -583,15 +583,14 @@
     }
 
     #Blog-{{ section.id }} .aotos-recent-item {
-      grid-template-columns: calc(130 * var(--rem)) minmax(0, 1fr);
+      grid-template-columns: calc(180 * var(--rem)) minmax(0, 1fr);
       gap: calc(20 * var(--rem));
-      padding: calc(24 * var(--rem)) calc(18 * var(--rem));
+      padding: calc(20 * var(--rem)) calc(18 * var(--rem));
       border-radius: calc(14 * var(--rem));
     }
 
     #Blog-{{ section.id }} .aotos-recent-item__thumb {
-      width: calc(130 * var(--rem));
-      height: calc(100 * var(--rem));
+      height: calc(180 * var(--rem));
       border-radius: calc(10 * var(--rem));
     }
 
@@ -807,12 +806,12 @@
                     <span class="aotos-recent-item__thumb">
                       {%- if recent_article.image -%}
                         <img
-                          src="{{ recent_article.image | image_url: width: 312 }}"
-                          srcset="{{ recent_article.image | image_url: width: 156 }} 156w, {{ recent_article.image | image_url: width: 312 }} 312w"
-                          sizes="(max-width: 768px) 130px, 78px"
+                          src="{{ recent_article.image | image_url: width: 360 }}"
+                          srcset="{{ recent_article.image | image_url: width: 224 }} 224w, {{ recent_article.image | image_url: width: 360 }} 360w, {{ recent_article.image | image_url: width: 480 }} 480w"
+                          sizes="(max-width: 768px) 180px, 112px"
                           alt="{{ recent_article.image.alt | default: recent_article.title | escape }}"
-                          width="156"
-                          height="{{ 156 | divided_by: recent_article.image.aspect_ratio | round }}"
+                          width="360"
+                          height="{{ 360 | divided_by: recent_article.image.aspect_ratio | round }}"
                           loading="lazy"
                         >
                       {%- endif -%}
