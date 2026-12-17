@@ -4,10 +4,17 @@
    Do not force display:!important (breaks Klaviyo show/hide). */
 
 /* ---------- Overlay / shell ---------- */
-[role="dialog"][aria-label="POPUP Form"] {
+/* 只在弹窗展示时强制可见，避免盖住收起态 teaser；aria-hidden 时交给 Klaviyo 自己隐藏 */
+[role="dialog"][aria-label="POPUP Form"]:not([aria-hidden="true"]) {
   background-color: rgba(0, 0, 0, 0.8) !important;
   opacity: 1 !important;
   visibility: visible !important;
+}
+
+[role="dialog"][aria-label="POPUP Form"][aria-hidden="true"] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 [role="dialog"][aria-label="POPUP Form"] [data-testid="modal-form-container"] {
