@@ -23,10 +23,8 @@
   overflow: hidden !important;
 }
 
-/* 收起态 Teaser：右下角，避开视口底边 */
+/* 收起态 Teaser：只抬高底部，左右位置交给 Klaviyo 后台 */
 .kl-teaser-WeHz4K {
-  left: auto !important;
-  right: 0 !important;
   bottom: calc(76 * var(--rem)) !important;
 }
 
