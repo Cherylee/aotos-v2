@@ -1,0 +1,8 @@
+---
+description: 推到远程时同时推 sit 和 main
+alwaysApply: true
+---
+
+# 推到远程
+
+用户说「推到远程」时：先提交（如有未提交改动），再推送到 `origin/sit` 和 `origin/main` 两个分支，不要只推其中一个。
