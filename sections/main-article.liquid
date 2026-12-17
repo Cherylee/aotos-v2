@@ -1541,7 +1541,7 @@
     var content = root.querySelector('.article-template__content');
     if (!content) return;
 
-    var allHeadings = content.querySelectorAll('h2');
+    var allHeadings = content.querySelectorAll('h1');
     if (allHeadings.length < 2) return;
 
     var parent = allHeadings[0].parentNode;
@@ -1565,6 +1565,8 @@
     nav.className = 'aotos-toc__nav';
     nav.setAttribute('aria-label', tocTitle || 'Contents');
     toc.appendChild(nav);
+
+    parent.insertBefore(toc, headings[0]);
 
     var sections = [];
     headings.forEach(function (heading, index) {
@@ -1590,8 +1592,6 @@
       link.textContent = heading.textContent.trim() || 'Section ' + (index + 1);
       nav.appendChild(link);
     });
-
-    parent.insertBefore(toc, sections[0]);
 
     var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
 
@@ -1661,7 +1661,7 @@
       "id": "toc_title",
       "label": "目录标题",
       "default": "Contents",
-      "info": "正文有 2 个及以上 H2 时自动生成目录"
+      "info": "正文有 2 个及以上 H1 时自动生成目录"
     },
     {
       "type": "text",
