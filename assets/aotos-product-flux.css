@@ -2564,6 +2564,17 @@ body.size-fit-drawer-open {
     padding-bottom: calc(148 * var(--rem));
   }
 
+  body:has(.aotos-flux-buybar) shopify-chat::part(activator) {
+    transition: transform 0.25s ease;
+  }
+
+  body:has(.aotos-flux-buybar.is-visible, .aotos-flux-buybar.is-mobile-visible) shopify-chat::part(activator) {
+    transform: translate(
+      calc(-100vw + 100% + 20px + 40 * var(--rem)),
+      calc(-124 * var(--rem) - env(safe-area-inset-bottom, 0px))
+    );
+  }
+
   .aotos-flux-buybar {
     --flux-btn-h: clamp(38px, calc(88 * var(--rem)), 52px);
     --flux-btn-r: 999px;
