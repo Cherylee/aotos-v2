@@ -2441,6 +2441,8 @@ body.size-fit-drawer-open {
   display: flex;
   flex-direction: column;
   gap: calc(2 * var(--rem));
+  min-width: 0;
+  flex: 0 1 auto;
   margin-right: calc(8 * var(--rem));
 }
 
@@ -2449,6 +2451,9 @@ body.size-fit-drawer-open {
   font-weight: 700;
   color: #0f1115;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .aotos-buybar-lmt {
@@ -2471,6 +2476,7 @@ body.size-fit-drawer-open {
   display: flex;
   align-items: center;
   gap: calc(16 * var(--rem));
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -2485,7 +2491,7 @@ body.size-fit-drawer-open {
   display: flex;
   align-items: flex-end;
   gap: calc(8 * var(--rem));
-  min-width: 0;
+  flex-shrink: 0;
 }
 
 .aotos-flux-buybar__price {
