@@ -369,9 +369,9 @@
       ],
       "custom_css": [
         "@media (max-width:749px){.sc-hero__slide:has([srcset*=\"bb_1.webp\"]) .sc-hero__inner{transform:translateY(-65px)}}",
-        "@media (max-width:768px){.sc-hero__slide:has([href$=\"/products/flux-x26-pro\"]) .sc-hero__accent{display:none}}",
-        ".sc-hero__slide:has([href*=\"christmas\"]) .sc-hero__overlay{display:block;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.45) 48%,transparent 72%)}",
-        ".sc-hero__slide:has([href*=\"christmas\"]) .sc-hero__inner{text-shadow:0 2px 12px rgba(0,0,0,.8)}"
+        "@media (max-width:768px){.sc-hero__slide:has([href$=\"flux-x26-pro\"]) .sc-hero__accent,.sc-hero__slide:has(video) .sc-hero__overlay{display:none}}",
+        ".sc-hero__slide:has(picture) .sc-hero__overlay{display:block;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.45) 48%,transparent 72%)}",
+        ".sc-hero__slide:has(picture) .sc-hero__inner{text-shadow:0 2px 10px rgba(0,0,0,.8)}"
       ],
       "name": "Safety Certified Hero",
       "settings": {
