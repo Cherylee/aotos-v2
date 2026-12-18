@@ -3256,85 +3256,21 @@ body.size-fit-drawer-open {
   color: #ffffff;
 }
 
-/* Primary Solid Orange CTA & Secondary PayPal Hierarchy (PC) */
-.aotos-flux .velotric-product__buy-buttons {
-  --flux-btn-h: clamp(44px, calc(46 * var(--rem)), 55px);
-  --flux-btn-r: 999px;
-  --shopify-accelerated-checkout-button-block-size: var(--flux-btn-h);
-  --shopify-accelerated-checkout-button-border-radius: 999px;
-}
-
-.aotos-flux .velotric-product__buy-buttons .product-form,
-.aotos-flux .velotric-product__buy-buttons .form {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.aotos-flux .velotric-product__buy-buttons .product-form__buttons {
-  order: 1;
-  display: grid !important;
-  grid-template-columns: 1.4fr 1fr;
-  gap: calc(10 * var(--rem));
-  align-items: start;
-  padding-bottom: 0;
-}
-
+/* Primary Solid Theme-Color CTA (PC) — keep original button sizing & 2-col width */
 .aotos-flux .velotric-product__buy-buttons .product-form__submit {
-  background: #ff6501 !important;
-  border: 1px solid #ff6501 !important;
+  background-color: var(--aotos-theme-color, #ff6501) !important;
+  border-color: var(--aotos-theme-color, #ff6501) !important;
   color: #ffffff !important;
-  font-weight: 700 !important;
-  min-height: var(--flux-btn-h) !important;
-  height: var(--flux-btn-h) !important;
-  max-height: var(--flux-btn-h) !important;
-  border-radius: 999px !important;
-  box-shadow: 0 calc(8 * var(--rem)) calc(20 * var(--rem)) rgba(255, 101, 1, 0.25) !important;
+  box-shadow: none !important;
 }
 
 @media (hover: hover) {
   body .aotos-flux .velotric-product__buy-buttons .product-form__submit:not([disabled]):hover {
-    background: #e25800 !important;
-    border-color: #e25800 !important;
+    background-color: var(--aotos-theme-color, #ff6501) !important;
+    border-color: var(--aotos-theme-color, #ff6501) !important;
     color: #ffffff !important;
-    opacity: 1;
+    opacity: 0.88;
   }
-}
-
-.aotos-flux .velotric-product__buy-buttons .shopify-payment-button,
-.aotos-flux .velotric-product__buy-buttons shopify-accelerated-checkout {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(5 * var(--rem));
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  --shopify-accelerated-checkout-button-block-size: var(--flux-btn-h);
-  --shopify-accelerated-checkout-button-border-radius: 999px;
-}
-
-.aotos-flux .velotric-product__buy-buttons .shopify-payment-button__button,
-.aotos-flux .velotric-product__buy-buttons .shopify-payment-button__button--branded,
-.aotos-flux .velotric-product__buy-buttons shopify-paypal-button,
-.aotos-flux .velotric-product__buy-buttons shopify-buy-it-now-button,
-.aotos-flux .velotric-product__buy-buttons .paypal-buttons {
-  width: 100%;
-  height: var(--flux-btn-h);
-  min-height: var(--flux-btn-h);
-  max-height: var(--flux-btn-h);
-  border-radius: 999px;
-}
-
-.aotos-flux .velotric-product__buy-buttons .shopify-payment-button__more-options {
-  position: static !important;
-  margin-top: calc(2 * var(--rem)) !important;
-  font-size: calc(11.5 * var(--rem)) !important;
-  line-height: 1.3;
-  color: #52525b;
-  text-decoration: underline;
-  text-align: center;
 }
 
 @media screen and (max-width: 768px) {
@@ -3642,6 +3578,7 @@ body.size-fit-drawer-open {
     --flux-btn-h: clamp(44px, calc(96 * var(--rem)), 55px);
     --flux-btn-r: 999px;
     --shopify-accelerated-checkout-button-block-size: var(--flux-btn-h);
+    --shopify-accelerated-checkout-button-inline-size: 100%;
     --shopify-accelerated-checkout-button-border-radius: 999px;
   }
 
@@ -3671,16 +3608,20 @@ body.size-fit-drawer-open {
 
   .aotos-flux .velotric-product__buy-buttons .shopify-payment-button,
   .aotos-flux .velotric-product__buy-buttons shopify-accelerated-checkout {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: calc(10 * var(--rem));
-    width: 100%;
+    display: block;
+    width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
     --shopify-accelerated-checkout-button-block-size: var(--flux-btn-h);
+    --shopify-accelerated-checkout-button-inline-size: 100%;
     --shopify-accelerated-checkout-button-border-radius: 999px;
+  }
+
+  .aotos-flux .velotric-product__buy-buttons .shopify-payment-button > *,
+  .aotos-flux .velotric-product__buy-buttons shopify-accelerated-checkout > * {
+    width: 100% !important;
+    max-width: none !important;
   }
 
   .aotos-flux .velotric-product__buy-buttons .shopify-payment-button__button,
@@ -3689,7 +3630,9 @@ body.size-fit-drawer-open {
   .aotos-flux .velotric-product__buy-buttons shopify-paypal-button,
   .aotos-flux .velotric-product__buy-buttons shopify-buy-it-now-button,
   .aotos-flux .velotric-product__buy-buttons .paypal-buttons {
+    display: block;
     width: 100% !important;
+    max-width: none !important;
     height: var(--flux-btn-h) !important;
     min-height: var(--flux-btn-h) !important;
     max-height: var(--flux-btn-h) !important;
@@ -3700,7 +3643,7 @@ body.size-fit-drawer-open {
     position: static !important;
     display: block;
     width: 100%;
-    margin-top: calc(4 * var(--rem)) !important;
+    margin-top: calc(10 * var(--rem)) !important;
     font-size: calc(25 * var(--rem)) !important;
     line-height: 1.3;
     text-align: center;

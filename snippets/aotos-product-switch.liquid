@@ -223,7 +223,8 @@
                   {%- endif -%}
                 </span>
                 {%- if switch_badge != blank -%}
-                  <span class="aotos-model-lmt-pill{% if switch_badge == 'BUNDLE' %} aotos-model-lmt-pill--bundle{% endif %}">{{ switch_badge | escape }}</span>
+                  {%- assign switch_badge_upper = switch_badge | upcase | strip -%}
+                  <span class="aotos-model-lmt-pill{% if switch_badge_upper == 'BUNDLE' or switch_badge_upper contains 'LIMITED' %} aotos-model-lmt-pill--bundle{% endif %}">{{ switch_badge | escape }}</span>
                 {%- endif -%}
               </div>
               <div class="variant-card__price">
