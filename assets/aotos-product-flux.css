@@ -3292,14 +3292,7 @@ body.size-fit-drawer-open {
     font-size: calc(20 * var(--rem));
   }
 
-  /* Title & Trust Pill & Subtitle */
-  .aotos-flux .velotric-product__title h1 {
-    font-size: calc(42 * var(--rem));
-    line-height: 1.18;
-    font-weight: 800;
-    margin-bottom: calc(8 * var(--rem));
-  }
-
+  /* Trust Pill & Subtitle */
   .velotric-product__info .shopify-app-block:has(.jdgm-preview-badge):has(+ .aotos-flux-title-meta) {
     margin-bottom: calc(12 * var(--rem));
   }
