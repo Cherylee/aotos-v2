@@ -1,4 +1,4 @@
-﻿if (!customElements.get('velotric-carousel')) {
+if (!customElements.get('velotric-carousel')) {
       customElements.define(
         'velotric-carousel',
         class VelotricCarousel extends HTMLElement {
@@ -557,6 +557,104 @@ function fluxDiscountWanted() {
   return !!root._discountRequested;
 }
 
+function fluxFormatCents(cents) {
+  const sample = document.querySelector('.aotos-flux-price__regular');
+  const template = sample && sample.textContent ? sample.textContent.trim() : '';
+  const amount = (Math.max(0, cents) / 100).toFixed(2);
+  const intPart = parseInt(amount.split('.')[0], 10);
+  const formatted = `${intPart.toLocaleString('en-US')}.${amount.split('.')[1]}`;
+  if (template.charAt(0) === '$') return `$${formatted}`;
+  if (template.charAt(0) === '€') return `€${formatted}`;
+  return `$${formatted}`;
+}
+
+function fluxBikeCentsFromDom() {
+  const row = document.querySelector('[id^="price-"] .aotos-flux-price__row');
+  if (!row) return 0;
+  const applied = fluxDiscountWanted();
+  const priceStr = applied && row.dataset.offPrice ? row.dataset.offPrice : row.dataset.rawPrice;
+  if (!priceStr) return 0;
+  const numeric = priceStr.replace(/[^0-9.]/g, '');
+  return Math.round(parseFloat(numeric) * 100) || 0;
+}
+
+function fluxBikeCents(variant) {
+  if (variant) {
+    if (fluxDiscountWanted() && variant.discount_cents > 0) {
+      return Math.max(0, variant.price - variant.discount_cents);
+    }
+    return variant.price;
+  }
+  return fluxBikeCentsFromDom();
+}
+
+function fluxSelectedAddonCents() {
+  let sum = 0;
+  document.querySelectorAll('[data-addon-btn][aria-pressed="true"]').forEach((btn) => {
+    sum += parseInt(btn.dataset.addonPrice, 10) || 0;
+  });
+  return sum;
+}
+
+function getFluxAddonItems() {
+  return Array.from(document.querySelectorAll('[data-addon-btn][aria-pressed="true"]'))
+    .map((btn) => ({
+      id: parseInt(btn.dataset.addonVariantId, 10),
+      quantity: 1
+    }))
+    .filter((item) => item.id > 0);
+}
+
+function updateFluxAddonSummary() {
+  const status = document.querySelector('[data-addon-summary]');
+  if (!status) return;
+  const selected = document.querySelectorAll('[data-addon-btn][aria-pressed="true"]');
+  const emptyLabel = status.dataset.emptyLabel || 'Optional';
+  if (!selected.length) {
+    status.textContent = emptyLabel;
+    status.classList.remove('has-items');
+    return;
+  }
+  let sum = 0;
+  selected.forEach((btn) => {
+    sum += parseInt(btn.dataset.addonPrice, 10) || 0;
+  });
+  status.textContent = `+${selected.length} (+${fluxFormatCents(sum)})`;
+  status.classList.add('has-items');
+}
+
+function updateFluxCtaLabel(variant) {
+  document.querySelectorAll('[data-flux-cta-label][data-show-total-price]').forEach((el) => {
+    const button = el.closest('button');
+    if (button && (button.disabled || button.hasAttribute('disabled'))) return;
+    const activeVariant = variant || fluxCurrentVariant();
+    const total = fluxBikeCents(activeVariant) + fluxSelectedAddonCents();
+    if (!el.dataset.addBaseLabel) {
+      el.dataset.addBaseLabel = window.variantStrings?.addToCart || 'Add to Cart';
+    }
+    el.textContent = `${el.dataset.addBaseLabel} — ${fluxFormatCents(total)}`;
+  });
+}
+
+function fluxPaintDiscountSave(root, variant) {
+  const save = root.querySelector('.velotric-discount-code__save');
+  if (!save || !variant) return;
+  const hasDiscount = variant.discount_cents > 0;
+  const showChip = root.dataset.showCodeChip !== 'false';
+  const code = (root.dataset.code || '').trim();
+  if (!hasDiscount) {
+    save.textContent = '';
+    return;
+  }
+  if (showChip && code) {
+    save.innerHTML = `Save ${variant.discount_formatted} <em class="aotos-code-chip"></em>`;
+    const chip = save.querySelector('.aotos-code-chip');
+    if (chip) chip.textContent = code;
+  } else {
+    save.textContent = `Save ${variant.discount_formatted}`;
+  }
+}
+
 function fluxCurrentVariant() {
   const container = document.querySelector('variant-selects');
   const mapScript = container && container.querySelector('[data-variants-map]');
@@ -710,10 +808,14 @@ document.addEventListener('change', (event) => {
       btn.removeAttribute('disabled');
       if (span) span.textContent = window.variantStrings ? window.variantStrings.addToCart : 'Add to Cart';
     } else {
-      btn.setAttribute('disabled', 'disabled');
-      if (span) span.textContent = window.variantStrings ? window.variantStrings.soldOut : 'Sold out';
-    }
-  });
+    const span = btn.querySelector('[data-flux-cta-label]') || btn.querySelector('span');
+    if (variant.available) {
+      btn.removeAttribute('disabled');
+      if (span && span.hasAttribute('data-show-total-price')) {
+        updateFluxCtaLabel(variant);
+      } else if (span) {
+        span.textContent = window.variantStrings ? window.variantStrings.addToCart : 'Add to Cart';
+      }
   document.querySelectorAll('[data-flux-buybar]').forEach((bar) => {
     const img = bar.querySelector('[data-flux-buybar-img]');
     if (img && variant.featured_image && variant.featured_image.src) {
@@ -758,6 +860,13 @@ document.addEventListener('click', (event) => {
   const checkbox = area.querySelector('[data-discount-checkbox]');
   if (!checkbox) return;
   area._discountRequested = !checkbox.checked;
+  const toggle = event.target.closest('.velotric-discount-code, .aotos-unified-discount');
+  if (!toggle || toggle.hidden) return;
+  const area = toggle.closest('[data-discount-code]');
+  if (!area || area.hidden) return;
+  const checkbox = area.querySelector('[data-discount-checkbox]');
+  if (!checkbox) return;
+  area._discountRequested = !checkbox.checked;
   checkbox.checked = area._discountRequested;
   document.body.classList.toggle('discount-applied', area._discountRequested);
   paintFluxPrices(fluxCurrentVariant());
@@ -767,8 +876,12 @@ document.addEventListener('click', (event) => {
 });
 
 document.addEventListener('click', (event) => {
-  const toggle = event.target.closest('[data-perk-popover-toggle]');
-  if (toggle) {
+  const tile = event.target.closest('[data-addon-btn]');
+  if (!tile || !tile.closest('.aotos-flux')) return;
+  const pressed = tile.getAttribute('aria-pressed') === 'true';
+  tile.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+  updateFluxAddonSummary();
+  updateFluxCtaLabel(fluxCurrentVariant());
     event.preventDefault();
     const item = toggle.closest('.aotos-flux-perks__item');
     const open = !item.classList.contains('is-open');
@@ -978,7 +1091,9 @@ document.addEventListener('submit', (event) => {
   event.stopPropagation();
   const productForm = form.closest('product-form');
   const button = form.querySelector('[type="submit"]');
-  if (button && button.getAttribute('aria-disabled') === 'true') return;
+  const addonItems = getFluxAddonItems();
+  const hasDiscount = fluxDiscountCode();
+  if (!hasDiscount && !addonItems.length) return;
   if (button) {
     button.setAttribute('aria-disabled', 'true');
     button.classList.add('loading');
@@ -1001,18 +1116,35 @@ document.addEventListener('submit', (event) => {
         headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/javascript' }
       };
       const formData = new FormData(form);
+      const addUrl = (window.routes && window.routes.cart_add_url) || '/cart/add';
+      if (addonItems.length) {
+        const mainId = parseInt(form.querySelector('[name="id"]')?.value, 10);
+        const items = [];
+        if (mainId > 0) items.push({ id: mainId, quantity: 1 });
+        addonItems.forEach((item) => items.push(item));
+        const payload = { items };
+        if (cart && typeof cart.getSectionsToRender === 'function') {
+          payload.sections = cart.getSectionsToRender().map((section) => section.id);
+          payload.sections_url = window.location.pathname;
+          if (typeof cart.setActiveElement === 'function') cart.setActiveElement(document.activeElement);
+        }
+        return fetch(addUrl.indexOf('.js') === -1 ? `${addUrl}.js` : addUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        }).then((response) => response.json());
+      }
+      const config = {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/javascript' }
+      };
+      const formData = new FormData(form);
       if (cart && typeof cart.getSectionsToRender === 'function') {
         formData.append('sections', cart.getSectionsToRender().map((section) => section.id));
         formData.append('sections_url', window.location.pathname);
         if (typeof cart.setActiveElement === 'function') cart.setActiveElement(document.activeElement);
       }
       config.body = formData;
-      const addUrl = (window.routes && window.routes.cart_add_url) || '/cart/add';
-      return fetch(addUrl, config).then((response) => response.json());
-    })
-    .then((data) => {
-      if (!data || data.status) {
-        const message = (data && (data.description || data.message)) || '';
         const wrapper = productForm && productForm.querySelector('.product-form__error-message-wrapper');
         const messageEl = wrapper && wrapper.querySelector('.product-form__error-message');
         if (wrapper && messageEl && message) {

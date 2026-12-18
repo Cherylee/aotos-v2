@@ -134,7 +134,23 @@
     {%- endif -%}
   </div>
 
-  <div class="product-switch__list">
+  {%- liquid
+    assign switch_card_count = 0
+    for switch_index in (1..4)
+      assign switch_count_key = 'product_' | append: switch_index
+      if block.settings[switch_count_key] != blank
+        assign switch_card_count = switch_card_count | plus: 1
+      endif
+    endfor
+    assign switch_dc_on = false
+    if section != blank
+      assign switch_dc_block = section.blocks | where: 'type', 'product_discount_code' | first
+      if switch_dc_block != blank and switch_dc_block.settings.default_checked
+        assign switch_dc_on = true
+      endif
+    endif
+  -%}
+  <div class="product-switch__list"{% if switch_card_count > 0 %} data-switch-count="{{ switch_card_count }}"{% endif %}>
     {%- for index in (1..4) -%}
       {%- liquid
         assign product_key = 'product_' | append: index
@@ -153,9 +169,22 @@
             assign is_current = true
           endif
           assign card_image = switch_product.featured_image
-          assign card_price = switch_product.price
+          assign card_variant = switch_product.selected_or_first_available_variant
           if is_current
-            assign card_price = product.selected_or_first_available_variant.price
+            assign card_variant = product.selected_or_first_available_variant
+          endif
+          assign card_list_price = card_variant.price
+          assign card_price = card_list_price
+          assign card_compare = 0
+          if switch_dc_on
+            assign card_dc = card_variant.metafields.custom.discount_money_count.value | default: 0 | plus: 0
+            if card_dc > 0
+              assign card_price = card_list_price | minus: card_dc
+              if card_price < 0
+                assign card_price = 0
+              endif
+              assign card_compare = card_list_price
+            endif
           endif
           assign card_title = switch_name | default: switch_product.title
         -%}
@@ -193,18 +222,21 @@
                     {{- card_title | escape -}}
                   {%- endif -%}
                 </span>
+                {%- if switch_badge != blank -%}
+                  <span class="aotos-model-lmt-pill{% if switch_badge == 'BUNDLE' %} aotos-model-lmt-pill--bundle{% endif %}">{{ switch_badge | escape }}</span>
+                {%- endif -%}
               </div>
               <div class="variant-card__price">
                 {{ cart.currency.iso_code }}
                 {{ card_price | money }}
+                {%- if card_compare > card_price -%}
+                  <s class="aotos-model-strike">{{ card_compare | money }}</s>
+                {%- endif -%}
               </div>
               {%- if switch_description != blank -%}
                 <div class="variant-card__desc">{{ switch_description | escape }}</div>
               {%- endif -%}
             </div>
-            {%- if switch_badge != blank -%}
-              <div class="variant-card__badge">{{ switch_badge | escape }}</div>
-            {%- endif -%}
         {%- if is_current -%}
           </div>
         {%- else -%}

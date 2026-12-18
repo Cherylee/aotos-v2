@@ -18,11 +18,15 @@
   endif
   assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
   assign showcase_images = current_variant.metafields.custom.product_showcase_image.value
+  assign hide_pairs_well = false
+  if template.suffix == 'flux-x26-pro' or template.suffix == 'flux-x26-base' or template.suffix == 'flux-t26-pro' or template.suffix == 'flux-t26-base' or template.suffix == 'flux-t26-pro-with-drone'
+    assign hide_pairs_well = true
+  endif
 -%}
 
 <product-info
   id="ProductInfo-{{ section.id }}"
-  class="aotos-flux aotos-flux-section"
+  class="aotos-flux aotos-flux-section{% if hide_pairs_well %} aotos-flux--hide-pairs-well{% endif %}"
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="false"
@@ -33,6 +37,9 @@
       {%- if product != blank -%}
         <velotric-carousel class="velotric-custom-carousel">
           <div class="velotric-custom-carousel__viewport">
+            {%- if section.settings.media_badge_text != blank -%}
+              <div class="aotos-media-lmt-badge">{{ section.settings.media_badge_text | escape }}</div>
+            {%- endif -%}
             <div class="velotric-custom-carousel__track" id="VelotricCarouselTrack-{{ section.id }}">
               {%- if showcase_images != blank -%}
                 {%- for image in showcase_images -%}
@@ -267,6 +274,29 @@
             <div class="velotric-product__title" {{ block.shopify_attributes }}>
               <h1>{{ product.title | escape }}</h1>
             </div>
+          {%- when 'title_meta' -%}
+            {%- liquid
+              assign meta_pill = block.settings.pill_text
+              assign meta_highlight = block.settings.highlight_text
+              assign meta_subtitle = block.settings.subtitle
+            -%}
+            {%- if meta_pill != blank or meta_highlight != blank or meta_subtitle != blank -%}
+              <div class="aotos-flux-title-meta" {{ block.shopify_attributes }}>
+                {%- if meta_pill != blank or meta_highlight != blank -%}
+                  <div class="aotos-rating-anchor">
+                    {%- if meta_pill != blank -%}
+                      <span class="aotos-rating-anchor__pill">{{ meta_pill | escape }}</span>
+                    {%- endif -%}
+                    {%- if meta_highlight != blank -%}
+                      <span class="aotos-rating-anchor__text">{{ meta_highlight | escape }}</span>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+                {%- if meta_subtitle != blank -%}
+                  <p class="aotos-flux-title-meta__subtitle">{{ meta_subtitle | escape }}</p>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
           {%- when 'rating' -%}
             {%- liquid
               assign static_review_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count | plus: 0
@@ -405,40 +435,138 @@
                 assign dc_has = true
                 assign dc_save_cents = dc_amount | times: 1
               endif
+              assign dc_layout = block.settings.layout | default: 'unified'
+              assign dc_show_code_chip = false
+              if block.settings.show_code_chip == true
+                assign dc_show_code_chip = true
+              endif
+              assign dc_show_offer = false
+              if dc_layout == 'unified' and dc_has
+                assign dc_show_offer = true
+              elsif dc_layout == 'perk_row' and block.settings.perk_text != blank
+                assign dc_show_offer = true
+              elsif dc_layout == 'scarcity'
+                if block.settings.scarcity_kicker != blank or block.settings.scarcity_count != blank or block.settings.scarcity_note != blank or block.settings.scarcity_includes != blank or block.settings.scarcity_value_chip != blank or dc_has
+                  assign dc_show_offer = true
+                endif
+              endif
+              assign dc_progress = block.settings.scarcity_progress | default: 0 | plus: 0
+              if dc_progress < 0
+                assign dc_progress = 0
+              endif
+              if dc_progress > 100
+                assign dc_progress = 100
+              endif
             -%}
-            <div
-              class="velotric-discount-code"
-              id="DiscountCode-{{ section.id }}"
-              data-discount-code
-              data-code="{{ block.settings.code | default: 'X26BF200' | escape }}"
-              data-default-checked="{{ block.settings.default_checked }}"
-              {% unless dc_has %}hidden{% endunless %}
-              style="--discount-checkbox-color: {{ block.settings.checkbox_color | default: '#ff6501' }};"
-              {{ block.shopify_attributes }}
-            >
-              <div class="velotric-discount-code__main">
-                <input
-                  type="checkbox"
-                  class="velotric-discount-code__checkbox"
-                  data-discount-checkbox
-                  tabindex="-1"
-                  aria-hidden="true"
-                  {% if dc_has and block.settings.default_checked %}
-                    checked
-                  {% endif %}
+            {%- if dc_show_offer -%}
+              {%- if dc_layout == 'scarcity' -%}
+                <div
+                  class="aotos-unified-card"
+                  id="DiscountCode-{{ section.id }}"
+                  data-discount-code
+                  data-layout="scarcity"
+                  data-code="{{ block.settings.code | escape }}"
+                  data-default-checked="{{ block.settings.default_checked }}"
+                  data-show-code-chip="{{ dc_show_code_chip }}"
+                  style="--discount-checkbox-color: {{ block.settings.checkbox_color | default: '#ff6501' }};"
+                  {{ block.shopify_attributes }}
                 >
-                <span class="velotric-discount-code__box" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none">
-                    <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <span class="velotric-discount-code__text">
-                  <span class="velotric-discount-code__save">{% if dc_has %}Save {{ dc_save_cents | money }}{% endif %}</span>
-                </span>
-              </div>
-            </div>
-            {%- if dc_has and block.settings.default_checked -%}
-              <script>document.body.classList.add('discount-applied');</script>
+                  {%- if block.settings.scarcity_kicker != blank or block.settings.scarcity_count != blank -%}
+                    <div class="aotos-unified-card__top">
+                      {%- if block.settings.scarcity_kicker != blank -%}
+                        <span class="aotos-scarcity__kicker">{{ block.settings.scarcity_kicker | escape }}</span>
+                      {%- endif -%}
+                      {%- if block.settings.scarcity_count != blank -%}
+                        <span class="aotos-scarcity__count">{{ block.settings.scarcity_count }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  {%- if dc_progress > 0 -%}
+                    <div class="aotos-scarcity__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ dc_progress }}">
+                      <span class="aotos-scarcity__fill" style="width: {{ dc_progress }}%;"></span>
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.scarcity_note != blank -%}
+                    <p class="aotos-flux-title-meta__subtitle">{{ block.settings.scarcity_note | escape }}</p>
+                  {%- endif -%}
+                  {%- if block.settings.scarcity_includes != blank or block.settings.scarcity_value_chip != blank -%}
+                    <div class="aotos-unified-card__value">
+                      {%- if block.settings.scarcity_includes != blank -%}
+                        <span>{{ block.settings.scarcity_includes | escape }}</span>
+                      {%- endif -%}
+                      {%- if block.settings.scarcity_value_chip != blank -%}
+                        <span class="aotos-unified-chip">{{ block.settings.scarcity_value_chip | escape }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  {%- if dc_has -%}
+                    <div class="velotric-discount-code aotos-unified-discount">
+                      <div class="velotric-discount-code__main">
+                        <input type="checkbox" class="velotric-discount-code__checkbox" data-discount-checkbox tabindex="-1" aria-hidden="true" {% if block.settings.default_checked %}checked{% endif %}>
+                        <span class="velotric-discount-code__box" aria-hidden="true">
+                          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="velotric-discount-code__text">
+                          <span class="velotric-discount-code__save">Save {{ dc_save_cents | money }}{% if dc_show_code_chip and block.settings.code != blank %} <em class="aotos-code-chip">{{ block.settings.code | escape }}</em>{% endif %}</span>
+                        </span>
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- elsif dc_layout == 'perk_row' -%}
+                <div
+                  class="aotos-offer-strip"
+                  id="DiscountCode-{{ section.id }}"
+                  data-discount-code
+                  data-layout="perk_row"
+                  data-code="{{ block.settings.code | escape }}"
+                  data-default-checked="{{ block.settings.default_checked }}"
+                  data-show-code-chip="{{ dc_show_code_chip }}"
+                  data-discount-requires-meta="{% if dc_has %}true{% else %}false{% endif %}"
+                  style="--discount-checkbox-color: {{ block.settings.checkbox_color | default: '#ff6501' }};"
+                  {% unless dc_has %}data-no-variant-discount="true"{% endunless %}
+                  {{ block.shopify_attributes }}
+                >
+                  <div class="aotos-offer-perk-row">
+                    <span>{{ block.settings.perk_text | escape }}</span>
+                    {%- if block.settings.perk_pill != blank -%}
+                      <em>{{ block.settings.perk_pill | escape }}</em>
+                    {%- endif -%}
+                  </div>
+                  {%- if dc_has -%}
+                    <input type="checkbox" class="visually-hidden" data-discount-checkbox tabindex="-1" aria-hidden="true" {% if block.settings.default_checked %}checked{% endif %}>
+                  {%- endif -%}
+                </div>
+              {%- else -%}
+                <div class="aotos-offer-strip" {{ block.shopify_attributes }}>
+                  <div
+                    class="velotric-discount-code aotos-unified-discount"
+                    id="DiscountCode-{{ section.id }}"
+                    data-discount-code
+                    data-layout="unified"
+                    data-code="{{ block.settings.code | default: 'X26BF200' | escape }}"
+                    data-default-checked="{{ block.settings.default_checked }}"
+                    data-show-code-chip="{{ dc_show_code_chip }}"
+                    style="--discount-checkbox-color: {{ block.settings.checkbox_color | default: '#ff6501' }};"
+                  >
+                    <div class="velotric-discount-code__main">
+                      <input type="checkbox" class="velotric-discount-code__checkbox" data-discount-checkbox tabindex="-1" aria-hidden="true" {% if dc_has and block.settings.default_checked %}checked{% endif %}>
+                      <span class="velotric-discount-code__box" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="velotric-discount-code__text">
+                        <span class="velotric-discount-code__save">{% if dc_has %}Save {{ dc_save_cents | money }}{% if dc_show_code_chip and block.settings.code != blank %} <em class="aotos-code-chip">{{ block.settings.code | escape }}</em>{% endif %}{% endif %}</span>
+                      </span>
+                    </div>
+                    {%- if block.settings.perk_chip != blank -%}
+                      <span class="aotos-unified-chip">{{ block.settings.perk_chip | escape }}</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+              {%- if dc_has and block.settings.default_checked -%}
+                <script>document.body.classList.add('discount-applied');</script>
+              {%- endif -%}
             {%- endif -%}
           {%- when 'preorder_notice' -%}
             {%- if block.settings.text != blank -%}
@@ -505,8 +633,76 @@
             </div>
           {%- when 'buy_buttons' -%}
             <div class="velotric-product__buy-buttons" {{ block.shopify_attributes }}>
-              {% render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: false %}
+              {% render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, section: section, show_pickup_availability: false, flux_buy_area: true %}
             </div>
+          {%- when 'dispatch_line' -%}
+            {%- if block.settings.stock_text != blank or block.settings.shipping_text != blank -%}
+              <div class="aotos-dispatch-line" {{ block.shopify_attributes }}>
+                <span class="aotos-dispatch-dot" aria-hidden="true"></span>
+                <span>
+                  {%- if block.settings.stock_text != blank -%}<strong>{{ block.settings.stock_text | escape }}</strong>{%- endif -%}
+                  {%- if block.settings.stock_text != blank and block.settings.shipping_text != blank %} · {% endif -%}
+                  {%- if block.settings.shipping_text != blank -%}{{ block.settings.shipping_text | escape }}{%- endif -%}
+                </span>
+              </div>
+            {%- endif -%}
+          {%- when 'complete_your_ride' -%}
+            {%- liquid
+              assign cyr_has_tile = false
+              for cyr_index in (1..4)
+                assign cyr_product_key = 'product_' | append: cyr_index
+                if block.settings[cyr_product_key] != blank
+                  assign cyr_has_tile = true
+                  break
+                endif
+              endfor
+            -%}
+            {%- if cyr_has_tile -%}
+              <div class="aotos-addons-wrap aotos-addons-wrap--a1" data-flux-addons {{ block.shopify_attributes }}>
+                <div class="aotos-addons-head">
+                  <span class="aotos-addons-head__title">
+                    {{ block.settings.title | default: 'Complete Your Ride' | escape }}
+                    {%- if block.settings.save_badge != blank -%}
+                      <em class="aotos-addons-acc__save">{{ block.settings.save_badge | escape }}</em>
+                    {%- endif -%}
+                  </span>
+                  <span class="aotos-addons-head__status" data-addon-summary data-empty-label="{{ block.settings.status_empty | default: 'Optional' | escape }}">{{ block.settings.status_empty | default: 'Optional' | escape }}</span>
+                </div>
+                <div class="aotos-addons-grid" data-addons-grid>
+                  {%- for cyr_index in (1..4) -%}
+                    {%- liquid
+                      assign cyr_product_key = 'product_' | append: cyr_index
+                      assign cyr_title_key = 'title_' | append: cyr_index
+                      assign addon_product = block.settings[cyr_product_key]
+                    -%}
+                    {%- if addon_product != blank -%}
+                      {%- liquid
+                        assign addon_variant = addon_product.selected_or_first_available_variant
+                        assign addon_title = block.settings[cyr_title_key] | default: addon_product.title
+                        assign addon_image = addon_product.featured_image
+                        assign addon_compare = addon_variant.compare_at_price
+                      -%}
+                      <button type="button" class="aotos-addon-tile" data-addon-btn data-addon-variant-id="{{ addon_variant.id }}" data-addon-price="{{ addon_variant.price }}" aria-pressed="false">
+                        <span class="aotos-addon-tile__img">
+                          {%- if addon_image != blank -%}
+                            {%- assign addon_thumb_h = 120 | divided_by: addon_image.aspect_ratio | round -%}
+                            {{ addon_image | image_url: width: 120 | image_tag: loading: 'lazy', widths: '80, 120, 160', sizes: '40px', width: 120, height: addon_thumb_h, alt: addon_title }}
+                          {%- endif -%}
+                        </span>
+                        <span class="aotos-addon-tile__meta">
+                          <span class="aotos-addon-tile__title">{{ addon_title | escape }}</span>
+                          <span class="aotos-addon-tile__price">
+                            <strong>{{ addon_variant.price | money }}</strong>
+                            {%- if addon_compare > addon_variant.price -%}<s>{{ addon_compare | money }}</s>{%- endif -%}
+                          </span>
+                        </span>
+                        <span class="aotos-addon-tile__plus" aria-hidden="true">+</span>
+                      </button>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endif -%}
           {%- when 'spec' -%}
             {%- comment -%} rendered in specs grid below via collection {%- endcomment -%}
           {%- when 'perks' -%}
@@ -592,6 +788,7 @@
   "enabled_on": { "templates": ["product"] },
   "settings": [
     { "type": "checkbox", "id": "show_specs", "label": "显示规格", "default": true },
+    { "type": "text", "id": "media_badge_text", "label": "Media carousel badge", "info": "Bottom-left on gallery. Empty hides it." },
     { "type": "image_picker", "id": "award_image", "label": "Award badge image" },
     { "type": "text", "id": "award_caption", "label": "Award caption", "default": "reddot winner 2026" },
     { "type": "text", "id": "payment_icons", "label": "Payment icons", "default": "visa,master,american_express,discover,jcb,klarna,paypal,maestro,venmo,afterpay" },
@@ -602,6 +799,16 @@
   "blocks": [
     { "type": "@app" },
     { "type": "title", "name": "Title", "limit": 1, "settings": [] },
+    {
+      "type": "title_meta",
+      "name": "Title meta",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "pill_text", "label": "Pill text", "default": "UL 2849 Certified" },
+        { "type": "text", "id": "highlight_text", "label": "Highlight line" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle" }
+      ]
+    },
     {
       "type": "title_badges",
       "name": "Title badges",
@@ -663,7 +870,28 @@
           "id": "checkbox_color",
           "label": "勾选框颜色",
           "default": "#ff6501"
-        }
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Layout",
+          "options": [
+            { "value": "unified", "label": "Unified" },
+            { "value": "perk_row", "label": "Perk row" },
+            { "value": "scarcity", "label": "Scarcity" }
+          ],
+          "default": "unified"
+        },
+        { "type": "checkbox", "id": "show_code_chip", "label": "Show code chip", "default": false },
+        { "type": "text", "id": "perk_chip", "label": "Unified perk chip" },
+        { "type": "text", "id": "perk_text", "label": "Perk text" },
+        { "type": "text", "id": "perk_pill", "label": "Perk pill" },
+        { "type": "text", "id": "scarcity_kicker", "label": "Scarcity kicker" },
+        { "type": "richtext", "id": "scarcity_count", "label": "Scarcity count" },
+        { "type": "text", "id": "scarcity_note", "label": "Scarcity note" },
+        { "type": "range", "id": "scarcity_progress", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Scarcity progress", "default": 0 },
+        { "type": "text", "id": "scarcity_includes", "label": "Scarcity includes" },
+        { "type": "text", "id": "scarcity_value_chip", "label": "Scarcity value chip" }
       ]
     },
     {
@@ -739,7 +967,35 @@
       "limit": 1,
       "settings": [
         { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout", "default": true },
-        { "type": "checkbox", "id": "show_gift_card_recipient", "label": "Show gift card recipient", "default": false }
+        { "type": "checkbox", "id": "show_gift_card_recipient", "label": "Show gift card recipient", "default": false },
+        { "type": "checkbox", "id": "show_total_price", "label": "Show total on Add to Cart", "default": true }
+      ]
+    },
+    {
+      "type": "dispatch_line",
+      "name": "Dispatch line",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "stock_text", "label": "Stock status", "default": "In Stock" },
+        { "type": "text", "id": "shipping_text", "label": "Shipping line", "default": "Free 1-3 Day U.S. Shipping" }
+      ]
+    },
+    {
+      "type": "complete_your_ride",
+      "name": "Complete Your Ride",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Complete Your Ride" },
+        { "type": "text", "id": "save_badge", "label": "Save badge", "default": "Save 20%" },
+        { "type": "text", "id": "status_empty", "label": "Empty status", "default": "Optional" },
+        { "type": "product", "id": "product_1", "label": "Product 1" },
+        { "type": "text", "id": "title_1", "label": "Title 1 override" },
+        { "type": "product", "id": "product_2", "label": "Product 2" },
+        { "type": "text", "id": "title_2", "label": "Title 2 override" },
+        { "type": "product", "id": "product_3", "label": "Product 3" },
+        { "type": "text", "id": "title_3", "label": "Title 3 override" },
+        { "type": "product", "id": "product_4", "label": "Product 4" },
+        { "type": "text", "id": "title_4", "label": "Title 4 override" }
       ]
     },
     {

@@ -22,6 +22,28 @@
       if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
         assign show_dynamic_checkout = true
       endif
+
+      assign show_flux_cta_total = false
+      if flux_buy_area and block.settings.show_total_price != false
+        assign show_flux_cta_total = true
+      elsif block.settings.show_total_price
+        assign show_flux_cta_total = true
+      endif
+
+      assign flux_cta_price = product.selected_or_first_available_variant.price
+      if show_flux_cta_total
+        assign flux_cta_dc = product.selected_or_first_available_variant.metafields.custom.discount_money_count.value | default: 0 | plus: 0
+        assign flux_cta_discount_block = nil
+        if section != blank
+          assign flux_cta_discount_block = section.blocks | where: 'type', 'product_discount_code' | first
+        endif
+        if flux_cta_discount_block != blank and flux_cta_discount_block.settings.default_checked and flux_cta_dc > 0
+          assign flux_cta_price = flux_cta_price | minus: flux_cta_dc
+          if flux_cta_price < 0
+            assign flux_cta_price = 0
+          endif
+        endif
+      endif
     -%}
 
     <product-form
@@ -82,11 +104,18 @@
               disabled
             {% endif %}
           >
-            <span>
+            <span
+              {% if show_flux_cta_total %}
+                data-flux-cta-label
+                data-show-total-price
+              {% endif %}
+            >
               {%- if product.selected_or_first_available_variant == null -%}
                 {{ 'products.product.unavailable' | t }}
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
+              {%- elsif show_flux_cta_total -%}
+                {{ 'products.product.add_to_cart' | t }} — {{ flux_cta_price | money }}
               {%- else -%}
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}
