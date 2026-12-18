@@ -624,15 +624,19 @@ function updateFluxAddonSummary() {
 }
 
 function updateFluxCtaLabel(variant) {
+  const activeVariant = variant || fluxCurrentVariant();
+  const total = fluxBikeCents(activeVariant) + fluxSelectedAddonCents();
+  const formattedTotal = fluxFormatCents(total);
   document.querySelectorAll('[data-flux-cta-label][data-show-total-price]').forEach((el) => {
     const button = el.closest('button');
     if (button && (button.disabled || button.hasAttribute('disabled'))) return;
-    const activeVariant = variant || fluxCurrentVariant();
-    const total = fluxBikeCents(activeVariant) + fluxSelectedAddonCents();
     if (!el.dataset.addBaseLabel) {
       el.dataset.addBaseLabel = window.variantStrings?.addToCart || 'Add to Cart';
     }
-    el.textContent = `${el.dataset.addBaseLabel} — ${fluxFormatCents(total)}`;
+    el.textContent = `${el.dataset.addBaseLabel} — ${formattedTotal}`;
+  });
+  document.querySelectorAll('[data-flux-buybar-price]').forEach((el) => {
+    if (total > 0) el.textContent = formattedTotal;
   });
 }
 
@@ -710,6 +714,8 @@ function paintFluxPrices(variant) {
     if (price) price.textContent = priceText;
     const compare = bar.querySelector('[data-flux-buybar-compare]');
     if (compare) compare.textContent = compareText || '';
+    const saveEl = bar.querySelector('[data-flux-buybar-save]');
+    if (saveEl) saveEl.textContent = saveText || '';
     const barProduct = bar.querySelector('.aotos-flux-buybar__product');
     if (barProduct) barProduct.classList.toggle('is-sale', onSale);
   });
@@ -787,13 +793,12 @@ document.addEventListener('change', (event) => {
   window.history.replaceState({}, '', url.href);
   document.querySelectorAll('[data-discount-code]').forEach((root) => {
     const checkbox = root.querySelector('[data-discount-checkbox]');
-    const save = root.querySelector('.velotric-discount-code__save');
     const hasDiscount = variant.discount_cents > 0;
     if (typeof root._discountRequested === 'undefined') {
       root._discountRequested = root.dataset.defaultChecked === 'true';
     }
     root.hidden = !hasDiscount;
-    if (save) save.textContent = hasDiscount ? `Save ${variant.discount_formatted}` : '';
+    fluxPaintDiscountSave(root, variant);
     const applied = hasDiscount && root._discountRequested;
     if (checkbox) checkbox.checked = applied;
     document.body.classList.toggle('discount-applied', applied);
@@ -803,11 +808,6 @@ document.addEventListener('change', (event) => {
     if (cart && cart.item_count > 0) refreshFluxCart(false);
   });
   document.querySelectorAll('[id^="ProductSubmitButton-"]').forEach((btn) => {
-    const span = btn.querySelector('span');
-    if (variant.available) {
-      btn.removeAttribute('disabled');
-      if (span) span.textContent = window.variantStrings ? window.variantStrings.addToCart : 'Add to Cart';
-    } else {
     const span = btn.querySelector('[data-flux-cta-label]') || btn.querySelector('span');
     if (variant.available) {
       btn.removeAttribute('disabled');
@@ -816,6 +816,11 @@ document.addEventListener('change', (event) => {
       } else if (span) {
         span.textContent = window.variantStrings ? window.variantStrings.addToCart : 'Add to Cart';
       }
+    } else {
+      btn.setAttribute('disabled', 'disabled');
+      if (span) span.textContent = window.variantStrings ? window.variantStrings.soldOut : 'Sold out';
+    }
+  });
   document.querySelectorAll('[data-flux-buybar]').forEach((bar) => {
     const img = bar.querySelector('[data-flux-buybar-img]');
     if (img && variant.featured_image && variant.featured_image.src) {
@@ -855,11 +860,6 @@ document.addEventListener('change', (event) => {
 });
 
 document.addEventListener('click', (event) => {
-  const area = event.target.closest('[data-discount-code]');
-  if (!area || area.hidden) return;
-  const checkbox = area.querySelector('[data-discount-checkbox]');
-  if (!checkbox) return;
-  area._discountRequested = !checkbox.checked;
   const toggle = event.target.closest('.velotric-discount-code, .aotos-unified-discount');
   if (!toggle || toggle.hidden) return;
   const area = toggle.closest('[data-discount-code]');
@@ -869,7 +869,9 @@ document.addEventListener('click', (event) => {
   area._discountRequested = !checkbox.checked;
   checkbox.checked = area._discountRequested;
   document.body.classList.toggle('discount-applied', area._discountRequested);
-  paintFluxPrices(fluxCurrentVariant());
+  const current = fluxCurrentVariant();
+  paintFluxPrices(current);
+  updateFluxCtaLabel(current);
   pushFluxDiscount().then((cart) => {
     if (cart && cart.item_count > 0) refreshFluxCart(false);
   });
@@ -877,13 +879,20 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('click', (event) => {
   const tile = event.target.closest('[data-addon-btn]');
-  if (!tile || !tile.closest('.aotos-flux')) return;
-  const pressed = tile.getAttribute('aria-pressed') === 'true';
-  tile.setAttribute('aria-pressed', pressed ? 'false' : 'true');
-  updateFluxAddonSummary();
-  updateFluxCtaLabel(fluxCurrentVariant());
+  if (tile && tile.closest('.aotos-flux')) {
+    const next = tile.getAttribute('aria-pressed') !== 'true';
+    tile.setAttribute('aria-pressed', next ? 'true' : 'false');
+    const plus = tile.querySelector('.aotos-addon-tile__plus');
+    if (plus) plus.textContent = next ? '✓' : '+';
+    updateFluxAddonSummary();
+    updateFluxCtaLabel(fluxCurrentVariant());
+    return;
+  }
+  const toggle = event.target.closest('[data-perk-popover-toggle]');
+  if (toggle) {
     event.preventDefault();
     const item = toggle.closest('.aotos-flux-perks__item');
+    if (!item) return;
     const open = !item.classList.contains('is-open');
     document.querySelectorAll('.aotos-flux-perks__item.is-open').forEach((el) => {
       if (el !== item) {
@@ -1018,17 +1027,25 @@ document.querySelectorAll('[data-flux-buybar]').forEach((bar) => {
   const atc = bar.querySelector('[data-flux-buybar-atc]');
   const buy = bar.querySelector('[data-flux-buybar-buy]');
   if (!watch || !atc || !buy) return;
-  const setVisible = (show) => {
-    bar.classList.toggle('is-visible', show);
-    bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+  const setVisible = (desktopShow, mobileShow) => {
+    bar.classList.toggle('is-visible', desktopShow);
+    bar.classList.toggle('is-mobile-visible', mobileShow);
+    const active = desktopShow || mobileShow;
+    bar.setAttribute('aria-hidden', active ? 'false' : 'true');
   };
   if ('IntersectionObserver' in window) {
     const footer = document.querySelector('.shopify-section-group-footer-group') || document.querySelector('footer.aotos-footer');
     let footerInView = false;
+    let ctaInView = false;
     let ticking = false;
     const sync = () => {
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
       const rect = watch.getBoundingClientRect();
-      setVisible(rect.bottom <= 0 && !footerInView);
+      if (isMobile) {
+        setVisible(false, !ctaInView && !footerInView);
+      } else {
+        setVisible(rect.bottom <= 0 && !footerInView, false);
+      }
     };
     const requestSync = () => {
       if (ticking) return;
@@ -1038,6 +1055,13 @@ document.querySelectorAll('[data-flux-buybar]').forEach((bar) => {
         sync();
       });
     };
+    const ctaIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.target === watch) ctaInView = entry.isIntersecting;
+      });
+      requestSync();
+    }, { threshold: 0.15 });
+    ctaIo.observe(watch);
     if (footer) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -1086,14 +1110,13 @@ document.addEventListener('submit', (event) => {
   const form = event.target;
   if (!form || form.tagName !== 'FORM' || form.getAttribute('data-type') !== 'add-to-cart-form') return;
   if (!form.closest('.aotos-flux')) return;
-  if (!fluxDiscountCode()) return;
+  const addonItems = getFluxAddonItems();
+  const hasDiscount = fluxDiscountCode();
+  if (!hasDiscount && !addonItems.length) return;
   event.preventDefault();
   event.stopPropagation();
   const productForm = form.closest('product-form');
   const button = form.querySelector('[type="submit"]');
-  const addonItems = getFluxAddonItems();
-  const hasDiscount = fluxDiscountCode();
-  if (!hasDiscount && !addonItems.length) return;
   if (button) {
     button.setAttribute('aria-disabled', 'true');
     button.classList.add('loading');
@@ -1111,11 +1134,6 @@ document.addEventListener('submit', (event) => {
   };
   pushFluxDiscount()
     .then(() => {
-      const config = {
-        method: 'POST',
-        headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/javascript' }
-      };
-      const formData = new FormData(form);
       const addUrl = (window.routes && window.routes.cart_add_url) || '/cart/add';
       if (addonItems.length) {
         const mainId = parseInt(form.querySelector('[name="id"]')?.value, 10);
@@ -1145,6 +1163,12 @@ document.addEventListener('submit', (event) => {
         if (typeof cart.setActiveElement === 'function') cart.setActiveElement(document.activeElement);
       }
       config.body = formData;
+      return fetch(addUrl, config).then((response) => response.json());
+    })
+    .then((data) => {
+      if (!data) return null;
+      if (data.status) {
+        const message = data.description || data.message || '';
         const wrapper = productForm && productForm.querySelector('.product-form__error-message-wrapper');
         const messageEl = wrapper && wrapper.querySelector('.product-form__error-message');
         if (wrapper && messageEl && message) {

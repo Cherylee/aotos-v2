@@ -760,6 +760,10 @@
           fetchpriority="low"
         >
       {%- endif -%}
+      <div class="aotos-buybar-meta">
+        <span class="aotos-buybar-name">{{ product.title | escape }}</span>
+        <span class="aotos-buybar-lmt" data-flux-buybar-save>{% if bar_sale %}SAVE {{ bar_compare | minus: bar_price | money }}{% endif %}</span>
+      </div>
       <span class="aotos-flux-buybar__prices">
         <span class="aotos-flux-buybar__price" data-flux-buybar-price>{{ bar_price | money }}</span>
         <s class="aotos-flux-buybar__compare" data-flux-buybar-compare>{% if bar_sale %}{{ bar_compare | money }}{% endif %}</s>
