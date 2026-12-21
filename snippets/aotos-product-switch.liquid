@@ -201,11 +201,11 @@
               {%- if card_image != blank -%}
                 {{
                   card_image
-                  | image_url: width: 240
+                  | image_url: width: 360
                   | image_tag:
                     loading: 'lazy',
-                    widths: '80, 120, 160, 240',
-                    sizes: '(max-width: 768px) 110px, 80px',
+                    widths: '160, 240, 360',
+                    sizes: '(max-width: 768px) 44vw, 220px',
                     alt: switch_product.title
                 }}
               {%- endif -%}
@@ -228,10 +228,9 @@
                 </span>
               </div>
               <div class="variant-card__price">
-                {{ cart.currency.iso_code }}
-                {{ card_price | money }}
+                <span>{{ card_price | money_without_trailing_zeros }}</span>
                 {%- if card_compare > card_price -%}
-                  <s class="aotos-model-strike">{{ card_compare | money }}</s>
+                  <s class="aotos-model-strike">{{ card_compare | money_without_trailing_zeros }}</s>
                 {%- endif -%}
               </div>
               {%- if switch_description != blank -%}
