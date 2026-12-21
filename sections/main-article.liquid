@@ -1541,12 +1541,8 @@
     var content = root.querySelector('.article-template__content');
     if (!content) return;
 
-    var allHeadings = content.querySelectorAll('h2');
-    if (allHeadings.length < 2) return;
-
-    var parent = allHeadings[0].parentNode;
-    var headings = Array.prototype.filter.call(allHeadings, function (heading) {
-      return heading.parentNode === parent;
+    var headings = Array.prototype.filter.call(content.querySelectorAll('h2'), function (heading) {
+      return heading.textContent.trim() !== '';
     });
     if (headings.length < 2) return;
 
@@ -1566,25 +1562,39 @@
     nav.setAttribute('aria-label', tocTitle || 'Contents');
     toc.appendChild(nav);
 
-    parent.insertBefore(toc, headings[0]);
+    headings[0].parentNode.insertBefore(toc, headings[0]);
 
+    var parent = headings[0].parentNode;
+    var sameParent = headings.every(function (heading) {
+      return heading.parentNode === parent;
+    });
     var sections = [];
     headings.forEach(function (heading, index) {
       var id = 'sec-' + (index + 1);
-      var sec = document.createElement('section');
-      sec.id = id;
-      sec.className = 'aotos-article-sec';
-      sec.setAttribute('tabindex', '-1');
-      parent.insertBefore(sec, heading);
+      var target = heading;
 
-      var stop = headings[index + 1] || null;
-      var node = heading;
-      while (node && node !== stop) {
-        var following = node.nextSibling;
-        sec.appendChild(node);
-        node = following;
+      if (sameParent) {
+        var sec = document.createElement('section');
+        sec.id = id;
+        sec.className = 'aotos-article-sec';
+        sec.setAttribute('tabindex', '-1');
+        parent.insertBefore(sec, heading);
+
+        var stop = headings[index + 1] || null;
+        var node = heading;
+        while (node && node !== stop) {
+          var following = node.nextSibling;
+          sec.appendChild(node);
+          node = following;
+        }
+        target = sec;
+      } else {
+        heading.id = id;
+        heading.classList.add('aotos-article-sec');
+        heading.setAttribute('tabindex', '-1');
       }
-      sections.push(sec);
+
+      sections.push(target);
 
       var link = document.createElement('a');
       link.className = 'aotos-toc__link';

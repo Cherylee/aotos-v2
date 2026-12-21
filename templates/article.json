@@ -29,11 +29,11 @@
         "related_product_1": {
           "type": "related_product",
           "settings": {
-            "product": "flux-t26-pro",
+            "product": "flux-x26",
             "apply_discount_code": true,
             "badge": "",
-            "card_title": "AOTOS FLUX T26 Pro Ebike",
-            "spec": "750W Rated · 2,000W BOOST · 55 mi Range",
+            "card_title": "AOTOS FLUX X26 Ebike",
+            "spec": "750W Rated · 1,200W BOOST · 50 mi Range",
             "price": "",
             "compare_price": "",
             "cta_label": "Shop Now"
@@ -42,11 +42,11 @@
         "related_product_2": {
           "type": "related_product",
           "settings": {
-            "product": "aotos-flux-t26-pro-ebike-with-mini-drone",
+            "product": "flux-t26",
             "apply_discount_code": true,
             "badge": "",
-            "card_title": "AOTOS FLUX T26 Pro with Mini Drone",
-            "spec": "FLUX T26 Pro + Hover Creator Mini Drone",
+            "card_title": "AOTOS FLUX T26 Ebike",
+            "spec": "500W Rated · 750W BOOST · 40 mi Range",
             "price": "",
             "compare_price": "",
             "cta_label": "Shop Now"
