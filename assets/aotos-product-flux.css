@@ -3032,6 +3032,7 @@ body.size-fit-drawer-open {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: calc(8 * var(--rem)) !important;
+  padding-top: calc(10 * var(--rem));
 }
 
 .aotos-flux .product-switch__list[data-switch-count="3"],
@@ -3044,6 +3045,7 @@ body.size-fit-drawer-open {
   align-items: flex-start !important;
   padding: calc(10 * var(--rem)) !important;
   gap: calc(6 * var(--rem)) !important;
+  overflow: visible !important;
 }
 
 .aotos-flux .product-switch__card .variant-card__media {
@@ -3085,6 +3087,10 @@ body.size-fit-drawer-open {
 }
 
 .aotos-flux .aotos-model-lmt-pill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   padding: calc(2 * var(--rem)) calc(6 * var(--rem));
@@ -3095,6 +3101,7 @@ body.size-fit-drawer-open {
   font-weight: 800;
   letter-spacing: 0.03em;
   white-space: nowrap;
+  transform: translate(-50%, -50%);
 }
 
 .aotos-flux .aotos-model-lmt-pill--bundle {
@@ -3504,6 +3511,7 @@ body.size-fit-drawer-open {
   .aotos-flux .product-switch__list {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: calc(16 * var(--rem)) !important;
+    padding-top: calc(16 * var(--rem));
   }
 
   .aotos-flux .product-switch__list[data-switch-count="3"],
@@ -3518,6 +3526,7 @@ body.size-fit-drawer-open {
     padding: calc(14 * var(--rem)) !important;
     gap: calc(8 * var(--rem)) !important;
     border-radius: calc(18 * var(--rem)) !important;
+    overflow: visible !important;
   }
 
   .aotos-flux .product-switch__card .variant-card__media {
