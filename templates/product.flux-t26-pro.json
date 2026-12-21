@@ -23,6 +23,11 @@
           "type": "title",
           "settings": {}
         },
+        "judge_me_reviews_preview_badge_CjPMDe": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {}
+        },
         "title_meta": {
           "type": "title_meta",
           "settings": {
@@ -39,10 +44,6 @@
             "review_count": 86,
             "review_text": "reviews"
           }
-        },
-        "judge_me_reviews_preview_badge_CjPMDe": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
         },
         "text": {
           "type": "text",
@@ -269,6 +270,7 @@
       ],
       "settings": {
         "show_specs": true,
+        "media_badge_text": "",
         "award_caption": "reddot winner 2026",
         "payment_icons": "visa,master,american_express,discover,jcb,klarna,paypal,maestro,venmo,afterpay",
         "payment_collapsed_count": 7,
