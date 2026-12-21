@@ -27,8 +27,10 @@
         "l2_intro": {
           "type": "l2_buy_notes",
           "settings": {
-            "promo_title": "Unlock Exclusive VIP Holiday Offer",
+            "promo_title": "$399 USD after $100 off",
+            "promo_sub": "Discount applied automatically in cart. Final total shown at checkout.",
             "promo_usd_only": true,
+            "chip_1": "Auto $100 Off",
             "chip_2": "31 L Capacity",
             "chip_3": "Smart Control",
             "chip_4": "Sleek Tech Look",
