@@ -176,7 +176,7 @@
           assign card_list_price = card_variant.price
           assign card_price = card_list_price
           assign card_compare = 0
-          if switch_dc_on
+          if is_current == false or switch_dc_on
             assign card_dc = card_variant.metafields.custom.discount_money_count.value | default: 0 | plus: 0
             if card_dc > 0
               assign card_price = card_list_price | minus: card_dc

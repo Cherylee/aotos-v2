@@ -673,13 +673,24 @@
                     {%- liquid
                       assign cyr_product_key = 'product_' | append: cyr_index
                       assign cyr_title_key = 'title_' | append: cyr_index
+                      assign cyr_variant_key = 'variant_id_' | append: cyr_index
                       assign addon_product = block.settings[cyr_product_key]
                     -%}
                     {%- if addon_product != blank -%}
                       {%- liquid
                         assign addon_variant = addon_product.selected_or_first_available_variant
+                        assign cyr_variant_override = block.settings[cyr_variant_key] | strip
+                        if cyr_variant_override != blank
+                          for v in addon_product.variants
+                            assign v_id_str = v.id | append: ''
+                            if v_id_str == cyr_variant_override and v.available
+                              assign addon_variant = v
+                              break
+                            endif
+                          endfor
+                        endif
                         assign addon_title = block.settings[cyr_title_key] | default: addon_product.title
-                        assign addon_image = addon_product.featured_image
+                        assign addon_image = addon_variant.featured_image | default: addon_product.featured_image
                         assign addon_compare = addon_variant.compare_at_price
                       -%}
                       <button type="button" class="aotos-addon-tile" data-addon-btn data-addon-variant-id="{{ addon_variant.id }}" data-addon-price="{{ addon_variant.price }}" aria-pressed="false">
@@ -994,12 +1005,16 @@
         { "type": "text", "id": "status_empty", "label": "Empty status", "default": "Optional" },
         { "type": "product", "id": "product_1", "label": "Product 1" },
         { "type": "text", "id": "title_1", "label": "Title 1 override" },
+        { "type": "text", "id": "variant_id_1", "label": "Variant ID 1 override" },
         { "type": "product", "id": "product_2", "label": "Product 2" },
         { "type": "text", "id": "title_2", "label": "Title 2 override" },
+        { "type": "text", "id": "variant_id_2", "label": "Variant ID 2 override" },
         { "type": "product", "id": "product_3", "label": "Product 3" },
         { "type": "text", "id": "title_3", "label": "Title 3 override" },
+        { "type": "text", "id": "variant_id_3", "label": "Variant ID 3 override" },
         { "type": "product", "id": "product_4", "label": "Product 4" },
-        { "type": "text", "id": "title_4", "label": "Title 4 override" }
+        { "type": "text", "id": "title_4", "label": "Title 4 override" },
+        { "type": "text", "id": "variant_id_4", "label": "Variant ID 4 override" }
       ]
     },
     {
