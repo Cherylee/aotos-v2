@@ -21,12 +21,12 @@
 
     #CollectionSeriesCompare-{{ section.id }} .csc-head {
       text-align: center;
-      max-width: calc(680 * var(--rem));
-      margin: 0 auto calc(40 * var(--rem));
+      max-width: calc(600 * var(--rem));
+      margin: 0 auto calc(36 * var(--rem));
     }
 
     #CollectionSeriesCompare-{{ section.id }} .csc-title {
-      margin: 0 0 calc(12 * var(--rem));
+      margin: 0 0 calc(10 * var(--rem));
       font-weight: 700;
       line-height: 1.2;
       color: #111111;
@@ -36,7 +36,7 @@
     #CollectionSeriesCompare-{{ section.id }} .csc-subtitle {
       margin: 0;
       font-size: calc(14 * var(--rem));
-      line-height: 1.55;
+      line-height: 1.5;
       color: #666666;
     }
 
@@ -51,15 +51,15 @@
       flex-direction: column;
       background: #f7f7f8;
       border: 1px solid #e8e8ea;
-      border-radius: calc(16 * var(--rem));
-      padding: calc(30 * var(--rem)) calc(28 * var(--rem));
+      border-radius: calc(18 * var(--rem));
+      padding: calc(28 * var(--rem));
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     @media (hover: hover) {
       #CollectionSeriesCompare-{{ section.id }} .csc-card:hover {
-        border-color: #d0d0d4;
-        box-shadow: 0 calc(10 * var(--rem)) calc(28 * var(--rem)) rgba(0, 0, 0, 0.05);
+        border-color: #d2d2d6;
+        box-shadow: 0 calc(10 * var(--rem)) calc(28 * var(--rem)) rgba(0, 0, 0, 0.045);
       }
     }
 
@@ -92,133 +92,151 @@
     }
 
     #CollectionSeriesCompare-{{ section.id }} .csc-card__title {
-      margin: 0 0 calc(8 * var(--rem));
+      margin: 0 0 calc(6 * var(--rem));
       font-size: calc(24 * var(--rem));
       font-weight: 700;
-      line-height: 1.22;
+      line-height: 1.2;
       color: #111111;
     }
 
     #CollectionSeriesCompare-{{ section.id }} .csc-card__tagline {
-      margin: 0 0 calc(8 * var(--rem));
-      font-size: calc(14 * var(--rem));
-      line-height: 1.5;
-      color: #555555;
-    }
-
-    #CollectionSeriesCompare-{{ section.id }} .csc-models {
       margin: 0 0 calc(20 * var(--rem));
-      font-size: calc(12 * var(--rem));
-      line-height: 1.4;
-      color: #888888;
-      font-weight: 500;
+      font-size: calc(13.5 * var(--rem));
+      line-height: 1.45;
+      color: #666666;
     }
 
-    #CollectionSeriesCompare-{{ section.id }} .csc-specs {
-      margin: 0 0 calc(20 * var(--rem));
-      border-top: 1px solid #e4e4e7;
+    #CollectionSeriesCompare-{{ section.id }} .csc-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(12 * var(--rem));
+      margin-bottom: calc(20 * var(--rem));
     }
 
-    #CollectionSeriesCompare-{{ section.id }} .csc-spec-row {
+    #CollectionSeriesCompare-{{ section.id }} .csc-stat {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: calc(14 * var(--rem));
-      padding: calc(10 * var(--rem)) 0;
-      border-bottom: 1px solid #e4e4e7;
+      flex-direction: column;
+      align-items: flex-start;
+      background: #ffffff;
+      border: 1px solid #ececef;
+      border-radius: calc(12 * var(--rem));
+      padding: calc(14 * var(--rem)) calc(15 * var(--rem));
     }
 
-    #CollectionSeriesCompare-{{ section.id }} .csc-spec-label {
-      flex-shrink: 0;
-      font-size: calc(12 * var(--rem));
-      line-height: 1.4;
+    #CollectionSeriesCompare-{{ section.id }} .csc-stat__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(22 * var(--rem));
+      height: calc(22 * var(--rem));
+      margin-bottom: calc(10 * var(--rem));
+      color: #111111;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-stat__icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-stat__value {
+      font-size: calc(17 * var(--rem));
+      font-weight: 700;
+      line-height: 1.2;
+      color: #111111;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-stat__label {
+      margin-top: calc(3 * var(--rem));
+      font-size: calc(11.5 * var(--rem));
+      line-height: 1.3;
       color: #777777;
       font-weight: 500;
     }
 
-    #CollectionSeriesCompare-{{ section.id }} .csc-spec-value {
-      font-size: calc(13 * var(--rem));
-      line-height: 1.4;
-      color: #111111;
-      font-weight: 600;
-      text-align: right;
-    }
-
     #CollectionSeriesCompare-{{ section.id }} .csc-scenarios {
-      margin-bottom: calc(22 * var(--rem));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: calc(8 * var(--rem));
+      margin-bottom: calc(20 * var(--rem));
     }
 
     #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__heading {
-      margin: 0 0 calc(10 * var(--rem));
-      font-size: calc(12 * var(--rem));
+      width: 100%;
+      margin: 0 0 calc(2 * var(--rem));
+      font-size: calc(11 * var(--rem));
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #111111;
+      color: #888888;
     }
 
-    #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: calc(8 * var(--rem));
+    #CollectionSeriesCompare-{{ section.id }} .csc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(6 * var(--rem));
+      padding: calc(6 * var(--rem)) calc(12 * var(--rem));
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      font-size: calc(12.5 * var(--rem));
+      font-weight: 500;
+      line-height: 1.2;
+      color: #222222;
+      white-space: nowrap;
     }
 
-    #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list li {
-      position: relative;
-      padding-left: calc(16 * var(--rem));
-      font-size: calc(13 * var(--rem));
-      line-height: 1.48;
-      color: #444444;
-    }
-
-    #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: calc(7 * var(--rem));
-      width: calc(6 * var(--rem));
-      height: calc(6 * var(--rem));
+    #CollectionSeriesCompare-{{ section.id }} .csc-chip__dot {
+      width: calc(5 * var(--rem));
+      height: calc(5 * var(--rem));
       border-radius: 50%;
       background: var(--aotos-theme-color, #ff6501);
+      flex-shrink: 0;
     }
 
     #CollectionSeriesCompare-{{ section.id }} .csc-card__links {
       margin-top: auto;
       display: flex;
       flex-wrap: wrap;
-      gap: calc(10 * var(--rem));
-      padding-top: calc(4 * var(--rem));
+      align-items: center;
+      gap: calc(20 * var(--rem));
+      padding-top: calc(16 * var(--rem));
+      border-top: 1px solid #e8e8ea;
     }
 
     #CollectionSeriesCompare-{{ section.id }} .csc-model-link {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-height: calc(36 * var(--rem));
-      padding: 0 calc(16 * var(--rem));
-      border-radius: 999px;
-      border: 1px solid #d4d4d8;
-      background: #ffffff;
+      gap: calc(5 * var(--rem));
       color: #111111;
-      font-size: calc(13 * var(--rem));
-      font-weight: 500;
+      font-size: calc(13.5 * var(--rem));
+      font-weight: 600;
+      line-height: 1.2;
       text-decoration: none;
-      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+      transition: color 0.16s ease;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-model-link svg {
+      width: calc(14 * var(--rem));
+      height: calc(14 * var(--rem));
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
     }
 
     @media (hover: hover) {
       #CollectionSeriesCompare-{{ section.id }} .csc-model-link:hover {
-        border-color: #111111;
-        background: #111111;
-        color: #ffffff;
+        color: var(--aotos-theme-color, #ff6501);
+      }
+      #CollectionSeriesCompare-{{ section.id }} .csc-model-link:hover svg {
+        transform: translateX(3px);
       }
     }
 
     #CollectionSeriesCompare-{{ section.id }} .csc-cta-wrap {
-      margin-top: calc(36 * var(--rem));
+      margin-top: calc(32 * var(--rem));
       text-align: center;
     }
 
@@ -236,7 +254,7 @@
       font-weight: 600;
       line-height: 1;
       text-decoration: none;
-      transition: background 0.18s ease, transform 0.18s ease;
+      transition: background 0.18s ease;
     }
 
     #CollectionSeriesCompare-{{ section.id }} .csc-cta svg {
@@ -257,15 +275,15 @@
 
     #CollectionSeriesCompare-{{ section.id }} .csc-cta-caption {
       margin: calc(12 * var(--rem)) auto 0;
-      max-width: calc(520 * var(--rem));
+      max-width: calc(480 * var(--rem));
       font-size: calc(12 * var(--rem));
-      line-height: 1.5;
+      line-height: 1.45;
       color: #777777;
     }
 
     @media screen and (max-width: 768px) {
       #CollectionSeriesCompare-{{ section.id }} {
-        padding: {{ section.settings.padding_top_mobile | default: 48, allow_false: true }}px 20px {{ section.settings.padding_bottom_mobile | default: 48, allow_false: true }}px;
+        padding: {{ section.settings.padding_top_mobile | default: 44, allow_false: true }}px 20px {{ section.settings.padding_bottom_mobile | default: 44, allow_false: true }}px;
       }
 
       #CollectionSeriesCompare-{{ section.id }} .csc-shell {
@@ -274,18 +292,18 @@
 
       #CollectionSeriesCompare-{{ section.id }} .csc-head {
         max-width: 100%;
-        margin: 0 auto 24px;
+        margin: 0 auto 22px;
       }
 
       #CollectionSeriesCompare-{{ section.id }} .csc-title {
-        margin: 0 0 10px;
+        margin: 0 0 8px;
         font-size: 24px;
         line-height: 1.25;
       }
 
       #CollectionSeriesCompare-{{ section.id }} .csc-subtitle {
         font-size: 14px;
-        line-height: 1.5;
+        line-height: 1.45;
       }
 
       #CollectionSeriesCompare-{{ section.id }} .csc-grid {
@@ -294,8 +312,8 @@
       }
 
       #CollectionSeriesCompare-{{ section.id }} .csc-card {
-        padding: 22px 18px;
-        border-radius: 14px;
+        padding: 20px 16px;
+        border-radius: 16px;
       }
 
       #CollectionSeriesCompare-{{ section.id }} .csc-card__top {
@@ -305,86 +323,87 @@
 
       #CollectionSeriesCompare-{{ section.id }} .csc-badge {
         padding: 4px 10px;
-        font-size: 12px;
+        font-size: 11px;
       }
 
       #CollectionSeriesCompare-{{ section.id }} .csc-price {
-        font-size: 14px;
+        font-size: 13px;
       }
 
       #CollectionSeriesCompare-{{ section.id }} .csc-card__title {
-        margin: 0 0 6px;
+        margin: 0 0 4px;
         font-size: 20px;
       }
 
       #CollectionSeriesCompare-{{ section.id }} .csc-card__tagline {
-        margin: 0 0 6px;
-        font-size: 14px;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-models {
         margin: 0 0 16px;
-        font-size: 12px;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-specs {
-        margin: 0 0 16px;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-spec-row {
-        flex-direction: column;
-        gap: 2px;
-        padding: 9px 0;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-spec-label {
-        font-size: 12px;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-spec-value {
-        font-size: 14px;
-        text-align: left;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios {
-        margin-bottom: 18px;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__heading {
-        margin: 0 0 8px;
-        font-size: 12px;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list {
-        gap: 8px;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list li {
-        padding-left: 16px;
-        font-size: 14px;
-        line-height: 1.48;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list li::before {
-        top: 8px;
-        width: 6px;
-        height: 6px;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-card__links {
-        gap: 8px;
-        padding-top: 2px;
-      }
-
-      #CollectionSeriesCompare-{{ section.id }} .csc-model-link {
-        flex: 1 1 auto;
-        min-height: 40px;
-        padding: 0 14px;
         font-size: 13px;
       }
 
+      #CollectionSeriesCompare-{{ section.id }} .csc-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-stat {
+        padding: 12px 10px;
+        border-radius: 10px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-stat__icon {
+        width: 18px;
+        height: 18px;
+        margin-bottom: 8px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-stat__value {
+        font-size: 14.5px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-stat__label {
+        margin-top: 2px;
+        font-size: 11px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios {
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__heading {
+        margin: 0 0 2px;
+        font-size: 10.5px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-chip {
+        gap: 5px;
+        padding: 5px 10px;
+        font-size: 12px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-chip__dot {
+        width: 5px;
+        height: 5px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-card__links {
+        gap: 18px;
+        padding-top: 14px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-model-link {
+        gap: 4px;
+        font-size: 13px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-model-link svg {
+        width: 13px;
+        height: 13px;
+      }
+
       #CollectionSeriesCompare-{{ section.id }} .csc-cta-wrap {
-        margin-top: 28px;
+        margin-top: 24px;
       }
 
       #CollectionSeriesCompare-{{ section.id }} .csc-cta {
@@ -438,29 +457,72 @@
               {%- if block.settings.tagline != blank -%}
                 <p class="csc-card__tagline">{{ block.settings.tagline | escape }}</p>
               {%- endif -%}
-              {%- if block.settings.models_line != blank -%}
-                <p class="csc-models">{{ block.settings.models_line | escape }}</p>
-              {%- endif -%}
 
-              <div class="csc-specs">
-                {%- if block.settings.spec_1_label != blank or block.settings.spec_1_value != blank -%}
-                  <div class="csc-spec-row">
-                    <span class="csc-spec-label">{{ block.settings.spec_1_label | escape }}</span>
-                    <span class="csc-spec-value">{{ block.settings.spec_1_value | escape }}</span>
-                  </div>
-                {%- endif -%}
-                {%- if block.settings.spec_2_label != blank or block.settings.spec_2_value != blank -%}
-                  <div class="csc-spec-row">
-                    <span class="csc-spec-label">{{ block.settings.spec_2_label | escape }}</span>
-                    <span class="csc-spec-value">{{ block.settings.spec_2_value | escape }}</span>
-                  </div>
-                {%- endif -%}
-                {%- if block.settings.spec_3_label != blank or block.settings.spec_3_value != blank -%}
-                  <div class="csc-spec-row">
-                    <span class="csc-spec-label">{{ block.settings.spec_3_label | escape }}</span>
-                    <span class="csc-spec-value">{{ block.settings.spec_3_value | escape }}</span>
-                  </div>
-                {%- endif -%}
+              <div class="csc-stats">
+                {%- for i in (1..4) -%}
+                  {%- liquid
+                    assign icon_key = 'stat_' | append: i | append: '_icon'
+                    assign value_key = 'stat_' | append: i | append: '_value'
+                    assign label_key = 'stat_' | append: i | append: '_label'
+                    assign icon_name = block.settings[icon_key]
+                    assign stat_val = block.settings[value_key]
+                    assign stat_lbl = block.settings[label_key]
+                  -%}
+                  {%- if stat_val != blank or stat_lbl != blank -%}
+                    <div class="csc-stat">
+                      <span class="csc-stat__icon" aria-hidden="true">
+                        {%- case icon_name -%}
+                          {%- when 'power' -%}
+                            <svg viewBox="0 0 24 24" fill="none">
+                              <path d="M13 2.5L4.5 13h6l-1 8.5L19.5 11h-6l-.5-8.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                              <circle cx="12" cy="12" r="1.4" fill="#ff6501"/>
+                            </svg>
+                          {%- when 'range' -%}
+                            <svg viewBox="0 0 24 24" fill="none">
+                              <rect x="2.5" y="7" width="16.5" height="10" rx="2.2" stroke="currentColor" stroke-width="1.7"/>
+                              <path d="M21.5 10.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                              <path d="M6.5 12h6.5" stroke="#ff6501" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                          {%- when 'weight' -%}
+                            <svg viewBox="0 0 24 24" fill="none">
+                              <path d="M5.8 9.5h12.4l1.8 10a1.6 1.6 0 01-1.6 1.9H5.6A1.6 1.6 0 014 19.5l1.8-10z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                              <path d="M9 9.5a3 3 0 116 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                              <circle cx="12" cy="15.2" r="1.5" fill="#ff6501"/>
+                            </svg>
+                          {%- when 'display' -%}
+                            <svg viewBox="0 0 24 24" fill="none">
+                              <rect x="3" y="4.5" width="18" height="12.5" rx="2.2" stroke="currentColor" stroke-width="1.7"/>
+                              <path d="M8.5 20h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                              <path d="M7.5 12l2.5-2.5 2.2 2 3.3-3.5" stroke="#ff6501" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          {%- when 'suspension' -%}
+                            <svg viewBox="0 0 24 24" fill="none">
+                              <path d="M7 4h10M7 20h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                              <path d="M8 7l8 2.5-8 2.5 8 2.5-8 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                              <circle cx="12" cy="12" r="1.4" fill="#ff6501"/>
+                            </svg>
+                          {%- when 'payload' -%}
+                            <svg viewBox="0 0 24 24" fill="none">
+                              <path d="M12 3.5l8 4v9l-8 4-8-4v-9l8-4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                              <path d="M4 7.5l8 4 8-4M12 11.5v9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                              <circle cx="12" cy="7.5" r="1.3" fill="#ff6501"/>
+                            </svg>
+                          {%- else -%}
+                            <svg viewBox="0 0 24 24" fill="none">
+                              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
+                              <circle cx="12" cy="12" r="2" fill="#ff6501"/>
+                            </svg>
+                        {%- endcase -%}
+                      </span>
+                      {%- if stat_val != blank -%}
+                        <span class="csc-stat__value">{{ stat_val | escape }}</span>
+                      {%- endif -%}
+                      {%- if stat_lbl != blank -%}
+                        <span class="csc-stat__label">{{ stat_lbl | escape }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
               </div>
 
               {%- if block.settings.scenario_1 != blank or block.settings.scenario_2 != blank or block.settings.scenario_3 != blank -%}
@@ -468,27 +530,31 @@
                   {%- if block.settings.scenarios_heading != blank -%}
                     <p class="csc-scenarios__heading">{{ block.settings.scenarios_heading | escape }}</p>
                   {%- endif -%}
-                  <ul class="csc-scenarios__list">
-                    {%- if block.settings.scenario_1 != blank -%}
-                      <li>{{ block.settings.scenario_1 | escape }}</li>
-                    {%- endif -%}
-                    {%- if block.settings.scenario_2 != blank -%}
-                      <li>{{ block.settings.scenario_2 | escape }}</li>
-                    {%- endif -%}
-                    {%- if block.settings.scenario_3 != blank -%}
-                      <li>{{ block.settings.scenario_3 | escape }}</li>
-                    {%- endif -%}
-                  </ul>
+                  {%- if block.settings.scenario_1 != blank -%}
+                    <span class="csc-chip"><span class="csc-chip__dot" aria-hidden="true"></span>{{ block.settings.scenario_1 | escape }}</span>
+                  {%- endif -%}
+                  {%- if block.settings.scenario_2 != blank -%}
+                    <span class="csc-chip"><span class="csc-chip__dot" aria-hidden="true"></span>{{ block.settings.scenario_2 | escape }}</span>
+                  {%- endif -%}
+                  {%- if block.settings.scenario_3 != blank -%}
+                    <span class="csc-chip"><span class="csc-chip__dot" aria-hidden="true"></span>{{ block.settings.scenario_3 | escape }}</span>
+                  {%- endif -%}
                 </div>
               {%- endif -%}
 
               {%- if block.settings.link_1_label != blank or block.settings.link_2_label != blank -%}
                 <div class="csc-card__links">
                   {%- if block.settings.link_1_label != blank and block.settings.link_1_url != blank -%}
-                    <a href="{{ block.settings.link_1_url }}" class="csc-model-link">{{ block.settings.link_1_label | escape }}</a>
+                    <a href="{{ block.settings.link_1_url }}" class="csc-model-link">
+                      <span>{{ block.settings.link_1_label | escape }}</span>
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
                   {%- endif -%}
                   {%- if block.settings.link_2_label != blank and block.settings.link_2_url != blank -%}
-                    <a href="{{ block.settings.link_2_url }}" class="csc-model-link">{{ block.settings.link_2_label | escape }}</a>
+                    <a href="{{ block.settings.link_2_url }}" class="csc-model-link">
+                      <span>{{ block.settings.link_2_label | escape }}</span>
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
                   {%- endif -%}
                 </div>
               {%- endif -%}
@@ -527,13 +593,13 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "T26 vs X26 — Find Your FLUX Series"
+      "default": "T26 vs X26 Series"
     },
     {
       "type": "textarea",
       "id": "subheading",
       "label": "Subheading",
-      "default": "Compare our two FLUX frame series by riding style, capability, and everyday use cases."
+      "default": "Agile city handling or flagship all-terrain range."
     },
     {
       "type": "text",
@@ -582,7 +648,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "default": 48
+      "default": 44
     },
     {
       "type": "range",
@@ -591,7 +657,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "default": 48
+      "default": 44
     }
   ],
   "blocks": [
@@ -603,18 +669,75 @@
         { "type": "text", "id": "badge", "label": "Badge" },
         { "type": "text", "id": "title", "label": "Series title" },
         { "type": "text", "id": "price_label", "label": "Starting price label" },
-        { "type": "text", "id": "tagline", "label": "Tagline" },
-        { "type": "text", "id": "models_line", "label": "Included models line" },
-        { "type": "text", "id": "spec_1_label", "label": "Spec 1 label" },
-        { "type": "text", "id": "spec_1_value", "label": "Spec 1 value" },
-        { "type": "text", "id": "spec_2_label", "label": "Spec 2 label" },
-        { "type": "text", "id": "spec_2_value", "label": "Spec 2 value" },
-        { "type": "text", "id": "spec_3_label", "label": "Spec 3 label" },
-        { "type": "text", "id": "spec_3_value", "label": "Spec 3 value" },
+        { "type": "text", "id": "tagline", "label": "One-line tagline" },
+        {
+          "type": "select",
+          "id": "stat_1_icon",
+          "label": "Stat 1 icon",
+          "default": "power",
+          "options": [
+            { "value": "power", "label": "Power" },
+            { "value": "range", "label": "Range" },
+            { "value": "weight", "label": "Weight" },
+            { "value": "display", "label": "Display" },
+            { "value": "suspension", "label": "Suspension" },
+            { "value": "payload", "label": "Payload" }
+          ]
+        },
+        { "type": "text", "id": "stat_1_value", "label": "Stat 1 value" },
+        { "type": "text", "id": "stat_1_label", "label": "Stat 1 label" },
+        {
+          "type": "select",
+          "id": "stat_2_icon",
+          "label": "Stat 2 icon",
+          "default": "range",
+          "options": [
+            { "value": "power", "label": "Power" },
+            { "value": "range", "label": "Range" },
+            { "value": "weight", "label": "Weight" },
+            { "value": "display", "label": "Display" },
+            { "value": "suspension", "label": "Suspension" },
+            { "value": "payload", "label": "Payload" }
+          ]
+        },
+        { "type": "text", "id": "stat_2_value", "label": "Stat 2 value" },
+        { "type": "text", "id": "stat_2_label", "label": "Stat 2 label" },
+        {
+          "type": "select",
+          "id": "stat_3_icon",
+          "label": "Stat 3 icon",
+          "default": "weight",
+          "options": [
+            { "value": "power", "label": "Power" },
+            { "value": "range", "label": "Range" },
+            { "value": "weight", "label": "Weight" },
+            { "value": "display", "label": "Display" },
+            { "value": "suspension", "label": "Suspension" },
+            { "value": "payload", "label": "Payload" }
+          ]
+        },
+        { "type": "text", "id": "stat_3_value", "label": "Stat 3 value" },
+        { "type": "text", "id": "stat_3_label", "label": "Stat 3 label" },
+        {
+          "type": "select",
+          "id": "stat_4_icon",
+          "label": "Stat 4 icon",
+          "default": "display",
+          "options": [
+            { "value": "power", "label": "Power" },
+            { "value": "range", "label": "Range" },
+            { "value": "weight", "label": "Weight" },
+            { "value": "display", "label": "Display" },
+            { "value": "suspension", "label": "Suspension" },
+            { "value": "payload", "label": "Payload" }
+          ]
+        },
+        { "type": "text", "id": "stat_4_value", "label": "Stat 4 value" },
+        { "type": "text", "id": "stat_4_label", "label": "Stat 4 label" },
         { "type": "text", "id": "scenarios_heading", "label": "Scenarios heading", "default": "Best For" },
-        { "type": "text", "id": "scenario_1", "label": "Scenario 1" },
-        { "type": "text", "id": "scenario_2", "label": "Scenario 2" },
-        { "type": "text", "id": "scenario_3", "label": "Scenario 3" },
+        { "type": "text", "id": "scenario_1", "label": "Scenario chip 1" },
+        { "type": "text", "id": "scenario_2", "label": "Scenario chip 2" },
+        { "type": "text", "id": "scenario_3", "label": "Scenario chip 3" },
         { "type": "text", "id": "link_1_label", "label": "Model link 1 label" },
         { "type": "url", "id": "link_1_url", "label": "Model link 1 URL" },
         { "type": "text", "id": "link_2_label", "label": "Model link 2 label" },
