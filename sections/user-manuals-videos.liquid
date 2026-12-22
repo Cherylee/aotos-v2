@@ -13,6 +13,10 @@
     padding-bottom: calc({{ section.settings.padding_bottom | default: 80 }} * var(--rem));
   }
 
+  #user-manuals-videos-{{ umv_id }}[hidden] {
+    display: none !important;
+  }
+
   #user-manuals-videos-{{ umv_id }} * {
     box-sizing: border-box;
   }
@@ -496,6 +500,7 @@
         var idx = card.querySelector('.umv-idx[data-auto]');
         if (idx) idx.textContent = n > 9 ? String(n) : '0' + n;
       });
+      root.hidden = n === 0;
     }
 
     if (typeof window.umpBikeModel === 'string') filterByBike(window.umpBikeModel);

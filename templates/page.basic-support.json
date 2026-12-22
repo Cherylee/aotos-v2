@@ -75,20 +75,11 @@
     "support_manuals": {
       "type": "support-manual",
       "blocks": {
-        "manual_item_qVhJBc": {
-          "type": "manual_item",
-          "settings": {
-            "title": "Aotos E3 User Manusal",
-            "description": "PDF file(0.9MB)",
-            "related_product": "",
-            "file_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/B.01.003.0949_E3_100x150mm_120_70_1.pdf?v=1797819061"
-          }
-        },
         "manual_item_mDBjiE": {
           "type": "manual_item",
           "settings": {
             "title": "FLUX T26 Series User Manual",
-            "description": "PDF (4.62 MB）",
+            "description": "PDF (4.62 MB)",
             "related_product": "",
             "file_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/FLUX_T26_Series_User_Manual.pdf?v=1794884688"
           }
@@ -111,30 +102,39 @@
             "file_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/AOTOS_L2_User_Manual.pdf?v=1743152039"
           }
         },
+        "manual_item_qVhJBc": {
+          "type": "manual_item",
+          "settings": {
+            "title": "AOTOS E3 User Manual",
+            "description": "PDF (0.9 MB)",
+            "related_product": "aotos-e3-electric-scooter",
+            "file_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/B.01.003.0949_E3_100x150mm_120_70_1.pdf?v=1797819061"
+          }
+        },
         "manual_item_g9LkjJ": {
           "type": "manual_item",
           "settings": {
-            "title": "Aotos GT01 Pro User Manual",
-            "description": "PDF file(5 MB)",
-            "related_product": "",
+            "title": "AOTOS GT01 Pro User Manual",
+            "description": "PDF (5 MB)",
+            "related_product": "aotos-gt01-electric-scooter",
             "file_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/GT01_PRO.pdf?v=1797819062"
           }
         },
         "manual_item_kBgaqq": {
           "type": "manual_item",
           "settings": {
-            "title": "Aotos M1 User Manual",
-            "description": "PDF file(5.85MB)",
-            "related_product": "",
+            "title": "AOTOS M1 User Manual",
+            "description": "PDF (5.85 MB)",
+            "related_product": "aotos-m1-electric-scooter",
             "file_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/M1.pdf?v=1797819062"
           }
         }
       },
       "block_order": [
-        "manual_item_qVhJBc",
         "manual_item_mDBjiE",
         "manual_1",
         "manual_2",
+        "manual_item_qVhJBc",
         "manual_item_g9LkjJ",
         "manual_item_kBgaqq"
       ],
