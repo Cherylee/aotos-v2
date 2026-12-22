@@ -47,6 +47,20 @@
         "app_store_badge": "shopify://shop_images/store-apple.avif"
       }
     },
+    "support_contact": {
+      "type": "support-contact-features",
+      "settings": {
+        "title": "Customer Support",
+        "description": "We’re here to help with any questions about your order, products, or after-sales service.",
+        "email": "support@aotos.com",
+        "phone": "888-330-3799",
+        "hours": "Mon–Fri, 9:00 AM–6:00 PM ET",
+        "padding_top": 44,
+        "padding_bottom": 44,
+        "padding_top_mobile": 120,
+        "padding_bottom_mobile": 120
+      }
+    },
     "support_filter": {
       "type": "support-product-filter",
       "settings": {
@@ -567,29 +581,15 @@
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
-    },
-    "support_contact": {
-      "type": "support-contact-features",
-      "settings": {
-        "title": "Customer Support",
-        "description": "We’re here to help with any questions about your order, products, or after-sales service.",
-        "email": "support@aotos.com",
-        "phone": "888-330-3799",
-        "hours": "Mon–Fri, 9:00 AM–6:00 PM ET",
-        "padding_top": 44,
-        "padding_bottom": 44,
-        "padding_top_mobile": 120,
-        "padding_bottom_mobile": 120
-      }
     }
   },
   "order": [
     "support_hero",
     "support_app",
+    "support_contact",
     "support_filter",
     "support_manuals",
     "support_maintenance_tips",
-    "support_faq",
-    "support_contact"
+    "support_faq"
   ]
 }
