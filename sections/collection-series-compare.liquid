@@ -1,0 +1,631 @@
+{%- if section.settings.only_collection_handle == blank or collection.handle == section.settings.only_collection_handle -%}
+  {%- style -%}
+    #CollectionSeriesCompare-{{ section.id }} {
+      background: {{ section.settings.bg_color | default: '#ffffff' }};
+      padding-top: calc({{ section.settings.padding_top | default: 64, allow_false: true }} * var(--rem));
+      padding-bottom: calc({{ section.settings.padding_bottom | default: 64, allow_false: true }} * var(--rem));
+      color: #111111;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} *,
+    #CollectionSeriesCompare-{{ section.id }} *::before,
+    #CollectionSeriesCompare-{{ section.id }} *::after {
+      box-sizing: border-box;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-shell {
+      width: calc(1100 * var(--rem));
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-head {
+      text-align: center;
+      max-width: calc(680 * var(--rem));
+      margin: 0 auto calc(40 * var(--rem));
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-title {
+      margin: 0 0 calc(12 * var(--rem));
+      font-weight: 700;
+      line-height: 1.2;
+      color: #111111;
+      text-align: center;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-subtitle {
+      margin: 0;
+      font-size: calc(14 * var(--rem));
+      line-height: 1.55;
+      color: #666666;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(24 * var(--rem));
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-card {
+      display: flex;
+      flex-direction: column;
+      background: #f7f7f8;
+      border: 1px solid #e8e8ea;
+      border-radius: calc(16 * var(--rem));
+      padding: calc(30 * var(--rem)) calc(28 * var(--rem));
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      #CollectionSeriesCompare-{{ section.id }} .csc-card:hover {
+        border-color: #d0d0d4;
+        box-shadow: 0 calc(10 * var(--rem)) calc(28 * var(--rem)) rgba(0, 0, 0, 0.05);
+      }
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(12 * var(--rem));
+      margin-bottom: calc(14 * var(--rem));
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: calc(5 * var(--rem)) calc(12 * var(--rem));
+      border-radius: 999px;
+      background: rgba(255, 101, 1, 0.1);
+      color: var(--aotos-theme-color, #ff6501);
+      font-size: calc(12 * var(--rem));
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-price {
+      font-size: calc(14 * var(--rem));
+      font-weight: 600;
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-card__title {
+      margin: 0 0 calc(8 * var(--rem));
+      font-size: calc(24 * var(--rem));
+      font-weight: 700;
+      line-height: 1.22;
+      color: #111111;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-card__tagline {
+      margin: 0 0 calc(8 * var(--rem));
+      font-size: calc(14 * var(--rem));
+      line-height: 1.5;
+      color: #555555;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-models {
+      margin: 0 0 calc(20 * var(--rem));
+      font-size: calc(12 * var(--rem));
+      line-height: 1.4;
+      color: #888888;
+      font-weight: 500;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-specs {
+      margin: 0 0 calc(20 * var(--rem));
+      border-top: 1px solid #e4e4e7;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: calc(14 * var(--rem));
+      padding: calc(10 * var(--rem)) 0;
+      border-bottom: 1px solid #e4e4e7;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-spec-label {
+      flex-shrink: 0;
+      font-size: calc(12 * var(--rem));
+      line-height: 1.4;
+      color: #777777;
+      font-weight: 500;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-spec-value {
+      font-size: calc(13 * var(--rem));
+      line-height: 1.4;
+      color: #111111;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-scenarios {
+      margin-bottom: calc(22 * var(--rem));
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__heading {
+      margin: 0 0 calc(10 * var(--rem));
+      font-size: calc(12 * var(--rem));
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--rem));
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list li {
+      position: relative;
+      padding-left: calc(16 * var(--rem));
+      font-size: calc(13 * var(--rem));
+      line-height: 1.48;
+      color: #444444;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: calc(7 * var(--rem));
+      width: calc(6 * var(--rem));
+      height: calc(6 * var(--rem));
+      border-radius: 50%;
+      background: var(--aotos-theme-color, #ff6501);
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-card__links {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(10 * var(--rem));
+      padding-top: calc(4 * var(--rem));
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-model-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(36 * var(--rem));
+      padding: 0 calc(16 * var(--rem));
+      border-radius: 999px;
+      border: 1px solid #d4d4d8;
+      background: #ffffff;
+      color: #111111;
+      font-size: calc(13 * var(--rem));
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    @media (hover: hover) {
+      #CollectionSeriesCompare-{{ section.id }} .csc-model-link:hover {
+        border-color: #111111;
+        background: #111111;
+        color: #ffffff;
+      }
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-cta-wrap {
+      margin-top: calc(36 * var(--rem));
+      text-align: center;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(8 * var(--rem));
+      min-height: calc(46 * var(--rem));
+      padding: 0 calc(30 * var(--rem));
+      border-radius: 999px;
+      background: var(--aotos-theme-color, #ff6501);
+      color: #ffffff;
+      font-size: calc(15 * var(--rem));
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-cta svg {
+      width: calc(16 * var(--rem));
+      height: calc(16 * var(--rem));
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    @media (hover: hover) {
+      #CollectionSeriesCompare-{{ section.id }} .csc-cta:hover {
+        background: #e55a00;
+      }
+      #CollectionSeriesCompare-{{ section.id }} .csc-cta:hover svg {
+        transform: translateX(3px);
+      }
+    }
+
+    #CollectionSeriesCompare-{{ section.id }} .csc-cta-caption {
+      margin: calc(12 * var(--rem)) auto 0;
+      max-width: calc(520 * var(--rem));
+      font-size: calc(12 * var(--rem));
+      line-height: 1.5;
+      color: #777777;
+    }
+
+    @media screen and (max-width: 768px) {
+      #CollectionSeriesCompare-{{ section.id }} {
+        padding: {{ section.settings.padding_top_mobile | default: 48, allow_false: true }}px 20px {{ section.settings.padding_bottom_mobile | default: 48, allow_false: true }}px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-shell {
+        width: 100%;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-head {
+        max-width: 100%;
+        margin: 0 auto 24px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-title {
+        margin: 0 0 10px;
+        font-size: 24px;
+        line-height: 1.25;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-subtitle {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-card {
+        padding: 22px 18px;
+        border-radius: 14px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-card__top {
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-badge {
+        padding: 4px 10px;
+        font-size: 12px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-price {
+        font-size: 14px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-card__title {
+        margin: 0 0 6px;
+        font-size: 20px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-card__tagline {
+        margin: 0 0 6px;
+        font-size: 14px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-models {
+        margin: 0 0 16px;
+        font-size: 12px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-specs {
+        margin: 0 0 16px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-spec-row {
+        flex-direction: column;
+        gap: 2px;
+        padding: 9px 0;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-spec-label {
+        font-size: 12px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-spec-value {
+        font-size: 14px;
+        text-align: left;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios {
+        margin-bottom: 18px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__heading {
+        margin: 0 0 8px;
+        font-size: 12px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list {
+        gap: 8px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list li {
+        padding-left: 16px;
+        font-size: 14px;
+        line-height: 1.48;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-scenarios__list li::before {
+        top: 8px;
+        width: 6px;
+        height: 6px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-card__links {
+        gap: 8px;
+        padding-top: 2px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-model-link {
+        flex: 1 1 auto;
+        min-height: 40px;
+        padding: 0 14px;
+        font-size: 13px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-cta-wrap {
+        margin-top: 28px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-cta {
+        width: 100%;
+        max-width: 320px;
+        min-height: 46px;
+        padding: 0 24px;
+        gap: 8px;
+        font-size: 15px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-cta svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      #CollectionSeriesCompare-{{ section.id }} .csc-cta-caption {
+        margin-top: 10px;
+        font-size: 12px;
+      }
+    }
+  {%- endstyle -%}
+
+  <section id="CollectionSeriesCompare-{{ section.id }}" class="csc-section">
+    <div class="csc-shell">
+      <div class="csc-head">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="csc-title aotos-section-title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="csc-subtitle">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="csc-grid">
+          {%- for block in section.blocks -%}
+            <article class="csc-card" {{ block.shopify_attributes }}>
+              <div class="csc-card__top">
+                {%- if block.settings.badge != blank -%}
+                  <span class="csc-badge">{{ block.settings.badge | escape }}</span>
+                {%- endif -%}
+                {%- if block.settings.price_label != blank -%}
+                  <span class="csc-price">{{ block.settings.price_label | escape }}</span>
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.title != blank -%}
+                <h3 class="csc-card__title">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+              {%- if block.settings.tagline != blank -%}
+                <p class="csc-card__tagline">{{ block.settings.tagline | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.models_line != blank -%}
+                <p class="csc-models">{{ block.settings.models_line | escape }}</p>
+              {%- endif -%}
+
+              <div class="csc-specs">
+                {%- if block.settings.spec_1_label != blank or block.settings.spec_1_value != blank -%}
+                  <div class="csc-spec-row">
+                    <span class="csc-spec-label">{{ block.settings.spec_1_label | escape }}</span>
+                    <span class="csc-spec-value">{{ block.settings.spec_1_value | escape }}</span>
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.spec_2_label != blank or block.settings.spec_2_value != blank -%}
+                  <div class="csc-spec-row">
+                    <span class="csc-spec-label">{{ block.settings.spec_2_label | escape }}</span>
+                    <span class="csc-spec-value">{{ block.settings.spec_2_value | escape }}</span>
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.spec_3_label != blank or block.settings.spec_3_value != blank -%}
+                  <div class="csc-spec-row">
+                    <span class="csc-spec-label">{{ block.settings.spec_3_label | escape }}</span>
+                    <span class="csc-spec-value">{{ block.settings.spec_3_value | escape }}</span>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.scenario_1 != blank or block.settings.scenario_2 != blank or block.settings.scenario_3 != blank -%}
+                <div class="csc-scenarios">
+                  {%- if block.settings.scenarios_heading != blank -%}
+                    <p class="csc-scenarios__heading">{{ block.settings.scenarios_heading | escape }}</p>
+                  {%- endif -%}
+                  <ul class="csc-scenarios__list">
+                    {%- if block.settings.scenario_1 != blank -%}
+                      <li>{{ block.settings.scenario_1 | escape }}</li>
+                    {%- endif -%}
+                    {%- if block.settings.scenario_2 != blank -%}
+                      <li>{{ block.settings.scenario_2 | escape }}</li>
+                    {%- endif -%}
+                    {%- if block.settings.scenario_3 != blank -%}
+                      <li>{{ block.settings.scenario_3 | escape }}</li>
+                    {%- endif -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.link_1_label != blank or block.settings.link_2_label != blank -%}
+                <div class="csc-card__links">
+                  {%- if block.settings.link_1_label != blank and block.settings.link_1_url != blank -%}
+                    <a href="{{ block.settings.link_1_url }}" class="csc-model-link">{{ block.settings.link_1_label | escape }}</a>
+                  {%- endif -%}
+                  {%- if block.settings.link_2_label != blank and block.settings.link_2_url != blank -%}
+                    <a href="{{ block.settings.link_2_url }}" class="csc-model-link">{{ block.settings.link_2_label | escape }}</a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </article>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+        <div class="csc-cta-wrap">
+          <a href="{{ section.settings.cta_url }}" class="csc-cta">
+            <span>{{ section.settings.cta_label | escape }}</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          {%- if section.settings.cta_caption != blank -%}
+            <p class="csc-cta-caption">{{ section.settings.cta_caption | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection Series Compare",
+  "settings": [
+    {
+      "type": "text",
+      "id": "only_collection_handle",
+      "label": "Only show on collection handle (optional)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "T26 vs X26 — Find Your FLUX Series"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Compare our two FLUX frame series by riding style, capability, and everyday use cases."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA button label",
+      "default": "Compare All eBikes"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA button URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_caption",
+      "label": "CTA caption"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "series",
+      "name": "Series card",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "badge", "label": "Badge" },
+        { "type": "text", "id": "title", "label": "Series title" },
+        { "type": "text", "id": "price_label", "label": "Starting price label" },
+        { "type": "text", "id": "tagline", "label": "Tagline" },
+        { "type": "text", "id": "models_line", "label": "Included models line" },
+        { "type": "text", "id": "spec_1_label", "label": "Spec 1 label" },
+        { "type": "text", "id": "spec_1_value", "label": "Spec 1 value" },
+        { "type": "text", "id": "spec_2_label", "label": "Spec 2 label" },
+        { "type": "text", "id": "spec_2_value", "label": "Spec 2 value" },
+        { "type": "text", "id": "spec_3_label", "label": "Spec 3 label" },
+        { "type": "text", "id": "spec_3_value", "label": "Spec 3 value" },
+        { "type": "text", "id": "scenarios_heading", "label": "Scenarios heading", "default": "Best For" },
+        { "type": "text", "id": "scenario_1", "label": "Scenario 1" },
+        { "type": "text", "id": "scenario_2", "label": "Scenario 2" },
+        { "type": "text", "id": "scenario_3", "label": "Scenario 3" },
+        { "type": "text", "id": "link_1_label", "label": "Model link 1 label" },
+        { "type": "url", "id": "link_1_url", "label": "Model link 1 URL" },
+        { "type": "text", "id": "link_2_label", "label": "Model link 2 label" },
+        { "type": "url", "id": "link_2_url", "label": "Model link 2 URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Series Compare"
+    }
+  ]
+}
+{% endschema %}

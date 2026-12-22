@@ -1,8 +1,47 @@
+{%- if section.settings.only_collection_handle == blank or collection.handle == section.settings.only_collection_handle -%}
 {% render 'aotos-flux-below-assets', once: true, with_js: true %}
 
-<section class="fxb fxb-faq support-faq-container" style="--fxb-bg: #fff; --fxb-pt: {{ section.settings.padding_top | default: 80, allow_false: true }}; --fxb-pb: {{ section.settings.padding_bottom | default: 80, allow_false: true }}; --fxb-pt-m: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }}; --fxb-pb-m: {{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }};">
+{%- style -%}
+  #FluxFaq-{{ section.id }} .fxb-title--with-sub {
+    margin-bottom: calc(12 * var(--rem));
+  }
+
+  #FluxFaq-{{ section.id }} .fxb-faq__subheading {
+    max-width: calc(640 * var(--rem));
+    margin: 0 auto calc(36 * var(--rem));
+    text-align: center;
+    font-size: calc(14 * var(--rem));
+    line-height: 1.55;
+    color: #666666;
+  }
+
+  @media screen and (max-width: 768px) {
+    #FluxFaq-{{ section.id }} .fxb-title--with-sub {
+      margin-bottom: 10px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    #FluxFaq-{{ section.id }} .fxb-faq__subheading {
+      max-width: 100%;
+      margin: 0 auto 24px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    #FluxFaq-{{ section.id }} .fxb-faq__item summary {
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+  }
+{%- endstyle -%}
+
+<section id="FluxFaq-{{ section.id }}" class="fxb fxb-faq support-faq-container" style="--fxb-bg: {{ section.settings.bg_color | default: '#ffffff' }}; --fxb-pt: {{ section.settings.padding_top | default: 80, allow_false: true }}; --fxb-pb: {{ section.settings.padding_bottom | default: 80, allow_false: true }}; --fxb-pt-m: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }}; --fxb-pb-m: {{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }};">
   <div class="fxb-shell">
-    <h2 class="fxb-title aotos-section-title">{{ section.settings.faq_title | escape }}</h2>
+    <h2 class="fxb-title aotos-section-title{% if section.settings.faq_subheading != blank %} fxb-title--with-sub{% endif %}">{{ section.settings.faq_title | escape }}</h2>
+    {%- if section.settings.faq_subheading != blank -%}
+      <p class="fxb-faq__subheading">{{ section.settings.faq_subheading | escape }}</p>
+    {%- endif -%}
     {%- for block in section.blocks -%}
       {%- liquid
         assign faq_product = block.settings.related_product
@@ -18,12 +57,16 @@
     {%- endfor -%}
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Flux FAQ",
   "settings": [
+    { "type": "text", "id": "only_collection_handle", "label": "Only show on collection handle (optional)" },
     { "type": "text", "id": "faq_title", "label": "Title", "default": "Frequently Asked Questions" },
+    { "type": "textarea", "id": "faq_subheading", "label": "Subheading" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#ffffff" },
     { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 4, "default": 80 },
     { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 4, "default": 80 },
     { "type": "range", "id": "padding_top_mobile", "label": "Padding top mobile", "min": 0, "max": 160, "step": 4, "default": 88 },

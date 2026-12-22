@@ -105,11 +105,145 @@
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 88
       }
+    },
+    "series_compare": {
+      "type": "collection-series-compare",
+      "blocks": {
+        "series_t26": {
+          "type": "series",
+          "settings": {
+            "badge": "Urban & Agile",
+            "title": "FLUX T26 Series",
+            "price_label": "From $1,399",
+            "tagline": "Lighter compact chassis engineered for city streets, easy handling, and responsive daily riding.",
+            "models_line": "FLUX T26 · FLUX T26 Pro · T26 Pro + Drone",
+            "spec_1_label": "Power & Range",
+            "spec_1_value": "750W–2,000W peak · Up to 40–55 mi",
+            "spec_2_label": "Weight & Payload",
+            "spec_2_value": "84–93 lbs · 265 lbs max load",
+            "spec_3_label": "Suspension & Cockpit",
+            "spec_3_value": "Front hydraulic fork · 1.9\" TFT + NFC unlock",
+            "scenarios_heading": "Best For",
+            "scenario_1": "Daily city commuting, neighborhood errands, and campus rides",
+            "scenario_2": "Riders who want a lighter, nimbler frame that's easier to maneuver and park",
+            "scenario_3": "Quick NFC tap unlock, included storage bag, and Wheelie Assist (T26 Pro)",
+            "link_1_label": "Explore T26",
+            "link_1_url": "/products/flux-t26",
+            "link_2_label": "Explore T26 Pro",
+            "link_2_url": "/products/flux-t26-pro"
+          }
+        },
+        "series_x26": {
+          "type": "series",
+          "settings": {
+            "badge": "All-Terrain Flagship",
+            "title": "FLUX X26 Series",
+            "price_label": "From $1,699",
+            "tagline": "Full-size heavy-duty platform with dual hydraulic suspension and our largest smart navigation cockpit.",
+            "models_line": "FLUX X26 · FLUX X26 Pro",
+            "spec_1_label": "Power & Range",
+            "spec_1_value": "1,200W–2,000W peak · Up to 50–70 mi",
+            "spec_2_label": "Weight & Payload",
+            "spec_2_value": "104–112 lbs · 330 lbs max load",
+            "spec_3_label": "Suspension & Cockpit",
+            "spec_3_value": "Dual hydraulic (front + rear) · 5.5\" smart TFT",
+            "scenarios_heading": "Best For",
+            "scenario_1": "Longer commutes, weekend trail riding, steep climbs, and rougher pavement",
+            "scenario_2": "Heavier riders or carrying extra cargo with a 330 lbs load rating",
+            "scenario_3": "Riders who want dual suspension, a 5.5\" cockpit, and 4G GPS + TPMS (X26 Pro)",
+            "link_1_label": "Explore X26",
+            "link_1_url": "/products/flux-x26",
+            "link_2_label": "Explore X26 Pro",
+            "link_2_url": "/products/flux-x26-pro"
+          }
+        }
+      },
+      "block_order": [
+        "series_t26",
+        "series_x26"
+      ],
+      "settings": {
+        "only_collection_handle": "smart-electric-bicycle",
+        "heading": "T26 vs X26 — Find Your FLUX Series",
+        "subheading": "Two purpose-built frame platforms for different riding styles. Compare scenarios at a glance or explore every model side by side.",
+        "cta_label": "Compare All eBikes",
+        "cta_url": "/pages/compare-ebikes",
+        "cta_caption": "Side-by-side specs, cockpit hardware, range, and pricing for all 5 FLUX models.",
+        "bg_color": "#ffffff",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "collection_faq": {
+      "type": "aotos-flux-faq",
+      "blocks": {
+        "cfaq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I choose between the FLUX T26 and FLUX X26 series?",
+            "related_product": "",
+            "answer": "<p>Choose the FLUX T26 series if you want a lighter, nimbler urban frame (84–93 lbs, 265 lbs max load, front hydraulic fork, and a 1.9\" TFT display with NFC tap unlock). Choose the FLUX X26 series for longer distances, rougher roads, or heavier loads — it adds a full-size frame (104–112 lbs, 330 lbs max load), dual hydraulic suspension, a 5.5\" smart TFT cockpit, and up to 70 miles of range plus 4G GPS &amp; TPMS on the X26 Pro.</p>"
+          }
+        },
+        "cfaq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What rider height and weight do AOTOS FLUX eBikes fit?",
+            "related_product": "",
+            "answer": "<p>All AOTOS FLUX models fit riders from 5'2\" to 6'7\" (158–201 cm). Seat height is 33.0 in (838 mm) on the T26 series and 33.5 in (851 mm) on the X26 series. Maximum payload is 265 lbs (120 kg) on T26 / T26 Pro and 330 lbs (150 kg) on X26 / X26 Pro.</p>"
+          }
+        },
+        "cfaq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How are AOTOS eBikes shipped, and is assembly difficult?",
+            "related_product": "",
+            "answer": "<p>We offer free shipping within the contiguous US. Every bike arrives mostly pre-assembled with the required tools and a step-by-step manual so most riders complete setup in about 30–45 minutes, backed by lifetime customer support and online setup guides.</p>"
+          }
+        },
+        "cfaq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are the batteries removable, and how long does charging take?",
+            "related_product": "",
+            "answer": "<p>Yes. Every FLUX battery can be charged on the bike or removed for indoor charging from a standard wall outlet. Approximate full charge times with the included original charger are ~8 hours for T26 (48V 14.5Ah), ~7 hours for T26 Pro (48V 19Ah) and X26 (48V 18Ah), and ~6 hours for X26 Pro (48V 21Ah with 4.5A charger).</p>"
+          }
+        },
+        "cfaq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are AOTOS eBikes weather-resistant, and what warranty & return policy is included?",
+            "related_product": "",
+            "answer": "<p>All FLUX eBikes come with hydraulic disc brakes and an IPX5 water-resistance rating for everyday rain and splashes (plus an IPX6-sealed battery on the X26 Pro). Every purchase includes a 2-Year Limited Warranty on main components, 30-day returns on unused bikes, and lifetime customer support.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "cfaq_1",
+        "cfaq_2",
+        "cfaq_3",
+        "cfaq_4",
+        "cfaq_5"
+      ],
+      "settings": {
+        "only_collection_handle": "smart-electric-bicycle",
+        "faq_title": "Electric Bike Buying FAQs",
+        "faq_subheading": "Essential answers on choosing your series, rider sizing, charging, delivery, and warranty.",
+        "bg_color": "#ffffff",
+        "padding_top": 64,
+        "padding_bottom": 72,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 72
+      }
     }
   },
   "order": [
     "image_banner_HTF3zQ",
     "product-grid",
+    "series_compare",
+    "collection_faq",
     "why-choose"
   ]
 }
