@@ -23,6 +23,10 @@
           "type": "title",
           "settings": {}
         },
+        "judge_me_reviews_preview_badge_CjPMDe": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
         "title_meta": {
           "type": "title_meta",
           "settings": {
@@ -39,10 +43,6 @@
             "review_count": 86,
             "review_text": "reviews"
           }
-        },
-        "judge_me_reviews_preview_badge_CjPMDe": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
         },
         "text": {
           "type": "text",
@@ -70,9 +70,9 @@
             "perk_text": "",
             "perk_pill": "",
             "scarcity_kicker": "ONLY 200 SETS",
-            "scarcity_count": "<p><strong>42 Left</strong> · No Restock</p>",
+            "scarcity_count": "<p><strong>124Left</strong> · No Restock</p>",
             "scarcity_note": "",
-            "scarcity_progress": 79,
+            "scarcity_progress": 46,
             "scarcity_includes": "Includes T26 Pro + Mini Drone + Bag",
             "scarcity_value_chip": "+$300 vs. Bike"
           }
