@@ -192,9 +192,9 @@
         "cfaq_1": {
           "type": "faq_item",
           "settings": {
-            "question": "How do I choose between the FLUX T26 and FLUX X26 series?",
+            "question": "How do I choose between the FLUX T26 and FLUX X26 electric bike series?",
             "related_product": "",
-            "answer": "<p>Choose the FLUX T26 series if you want a lighter, nimbler urban frame (84–93 lbs, 265 lbs max load, front hydraulic fork, and a 1.9\" TFT display with NFC tap unlock). Choose the FLUX X26 series for longer distances, rougher roads, or heavier loads — it adds a full-size frame (104–112 lbs, 330 lbs max load), dual hydraulic suspension, a 5.5\" smart TFT cockpit, and up to 70 miles of range plus 4G GPS &amp; TPMS on the X26 Pro.</p>"
+            "answer": "<p>Choose the FLUX T26 series (<a href=\"/products/flux-t26\">FLUX T26</a> and <a href=\"/products/flux-t26-pro\">FLUX T26 Pro</a>) for lighter urban agility—featuring an 84–93 lbs chassis, 265 lbs payload, front hydraulic fork, and 1.9\" TFT with NFC unlock. Choose the FLUX X26 series (<a href=\"/products/flux-x26\">FLUX X26</a> and <a href=\"/products/flux-x26-pro\">FLUX X26 Pro</a>) for all-terrain comfort and maximum range, with a 330 lbs load rating, dual hydraulic suspension, 5.5\" smart TFT cockpit, and up to 70 miles of range. You can also <a href=\"/pages/compare-ebikes\">compare all AOTOS eBikes side by side</a>.</p>"
           }
         },
         "cfaq_2": {
@@ -202,31 +202,31 @@
           "settings": {
             "question": "What rider height and weight do AOTOS FLUX eBikes fit?",
             "related_product": "",
-            "answer": "<p>All AOTOS FLUX models fit riders from 5'2\" to 6'7\" (158–201 cm). Seat height is 33.0 in (838 mm) on the T26 series and 33.5 in (851 mm) on the X26 series. Maximum payload is 265 lbs (120 kg) on T26 / T26 Pro and 330 lbs (150 kg) on X26 / X26 Pro.</p>"
+            "answer": "<p>Every AOTOS FLUX electric bike is engineered to fit riders from 5'2\" to 6'7\" (158–201 cm). Seat height is 33.0 in (838 mm) on the T26 series and 33.5 in (851 mm) on the X26 series. Maximum payload capacity is 265 lbs (120 kg) on T26 models and 330 lbs (150 kg) on X26 models.</p>"
           }
         },
         "cfaq_3": {
           "type": "faq_item",
           "settings": {
-            "question": "How are AOTOS eBikes shipped, and is assembly difficult?",
+            "question": "How are AOTOS electric bikes shipped, and is assembly easy?",
             "related_product": "",
-            "answer": "<p>We offer free shipping within the contiguous US. Every bike arrives mostly pre-assembled with the required tools and a step-by-step manual so most riders complete setup in about 30–45 minutes, backed by lifetime customer support and online setup guides.</p>"
+            "answer": "<p>AOTOS offers free contiguous US shipping on all FLUX eBikes—see full delivery details in our <a href=\"/pages/shipping-policy\">Shipping Policy</a>. Each bike arrives mostly pre-assembled with the required tools and step-by-step instructions so most riders finish setup in 30–45 minutes, backed by our <a href=\"/pages/user-manuals\">User Manuals</a> and lifetime customer support.</p>"
           }
         },
         "cfaq_4": {
           "type": "faq_item",
           "settings": {
-            "question": "Are the batteries removable, and how long does charging take?",
+            "question": "Are AOTOS FLUX eBike batteries removable, and how long does charging take?",
             "related_product": "",
-            "answer": "<p>Yes. Every FLUX battery can be charged on the bike or removed for indoor charging from a standard wall outlet. Approximate full charge times with the included original charger are ~8 hours for T26 (48V 14.5Ah), ~7 hours for T26 Pro (48V 19Ah) and X26 (48V 18Ah), and ~6 hours for X26 Pro (48V 21Ah with 4.5A charger).</p>"
+            "answer": "<p>Yes—all FLUX 48V lithium-ion batteries are removable so you can charge on the bike or indoors at a standard wall outlet. Full charge time with the included charger is roughly 8 hours on <a href=\"/products/flux-t26\">FLUX T26</a> (14.5Ah), 7 hours on <a href=\"/products/flux-t26-pro\">FLUX T26 Pro</a> (19Ah) and <a href=\"/products/flux-x26\">FLUX X26</a> (18Ah), and 6 hours on <a href=\"/products/flux-x26-pro\">FLUX X26 Pro</a> (21Ah with 4.5A fast charger).</p>"
           }
         },
         "cfaq_5": {
           "type": "faq_item",
           "settings": {
-            "question": "Are AOTOS eBikes weather-resistant, and what warranty & return policy is included?",
+            "question": "Are AOTOS eBikes water-resistant, and what warranty and return policy is included?",
             "related_product": "",
-            "answer": "<p>All FLUX eBikes come with hydraulic disc brakes and an IPX5 water-resistance rating for everyday rain and splashes (plus an IPX6-sealed battery on the X26 Pro). Every purchase includes a 2-Year Limited Warranty on main components, 30-day returns on unused bikes, and lifetime customer support.</p>"
+            "answer": "<p>All AOTOS FLUX electric bikes feature hydraulic disc brakes and an IPX5 water-resistance rating for everyday rain and splashes (plus an IPX6-sealed battery on FLUX X26 Pro). Every purchase includes a 2-Year Limited Warranty on main components (<a href=\"/pages/warranty-policy\">Warranty Policy</a>), 30-day returns on unused bikes (<a href=\"/pages/return-refund-policy\">Return &amp; Refund Policy</a>), and lifetime support.</p>"
           }
         }
       },
@@ -239,6 +239,7 @@
       ],
       "settings": {
         "only_collection_handle": "smart-electric-bicycle",
+        "enable_faq_schema": true,
         "faq_title": "Electric Bike Buying FAQs",
         "faq_subheading": "Essential answers on choosing your series, rider sizing, charging, delivery, and warranty.",
         "bg_color": "#ffffff",

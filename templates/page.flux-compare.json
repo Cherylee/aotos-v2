@@ -663,7 +663,7 @@
           "settings": {
             "question": "Which AOTOS eBike is best for daily commuting?",
             "related_product": "",
-            "answer": "<p>FLUX T26 is the lightest and easiest choice for everyday city commuting (84 lbs, up to 40 miles range, NFC tap unlock, and a complimentary under-frame storage bag). Step up to FLUX T26 Pro (2,000W peak, 100 Nm torque, up to 55 miles) for steeper hills or longer commutes, or choose FLUX X26 / X26 Pro if you prefer dual hydraulic suspension and a 5.5\" cockpit on rougher roads.</p>"
+            "answer": "<p><a href=\"/products/flux-t26\">FLUX T26</a> is the best everyday city commuter in the lineup—lightest at 84 lbs, with up to 40 miles of range, NFC tap unlock, and a complimentary under-frame storage bag. For steeper hills or longer routes, upgrade to <a href=\"/products/flux-t26-pro\">FLUX T26 Pro</a> (2,000W peak, 100 Nm torque, up to 55 miles), or choose <a href=\"/products/flux-x26\">FLUX X26</a> / <a href=\"/products/flux-x26-pro\">FLUX X26 Pro</a> for dual hydraulic suspension and a 5.5\" navigation cockpit on rough pavement.</p>"
           }
         },
         "q_2": {
@@ -671,7 +671,7 @@
           "settings": {
             "question": "What is the difference between the FLUX T26 and X26 series?",
             "related_product": "",
-            "answer": "<p>The T26 series uses a lighter, compact urban chassis (84–93 lbs, 265 lbs max payload, front hydraulic fork, 1.9\" TFT with NFC tap unlock, included storage bag, and Wheelie Assist on T26 Pro). The X26 series is a full-size all-terrain platform (104–112 lbs, 330 lbs max payload, dual hydraulic front fork + rear shock, 5.5\" smart TFT cockpit, larger batteries, and built-in 4G GPS &amp; TPMS on X26 Pro).</p>"
+            "answer": "<p>The T26 series is a lighter, compact urban electric bike platform (84–93 lbs, 265 lbs payload, front hydraulic fork, 1.9\" TFT with NFC unlock, included storage bag, and Wheelie Assist on <a href=\"/products/flux-t26-pro\">FLUX T26 Pro</a>). The X26 series is a full-size all-terrain platform (104–112 lbs, 330 lbs payload, dual hydraulic front fork + rear shock, 5.5\" smart TFT cockpit, and larger batteries plus 4G GPS &amp; TPMS on <a href=\"/products/flux-x26-pro\">FLUX X26 Pro</a>). Browse the full lineup in our <a href=\"/collections/smart-electric-bicycle\">Electric Bikes collection</a>.</p>"
           }
         },
         "q_3": {
@@ -679,7 +679,7 @@
           "settings": {
             "question": "Which AOTOS eBike has the longest range?",
             "related_product": "",
-            "answer": "<p>FLUX X26 Pro delivers the longest range in the lineup at up to 70 miles (112 km) per charge from its 48V 21Ah (1,008 Wh) IPX6-sealed battery. Next are FLUX T26 Pro and T26 Pro + Drone at up to 55 miles (88 km), FLUX X26 at up to 50 miles (80 km), and FLUX T26 at up to 40 miles (64 km) under optimal test conditions.</p>"
+            "answer": "<p><a href=\"/products/flux-x26-pro\">FLUX X26 Pro</a> has the longest range at up to 70 miles (112 km) per charge from its 48V 21Ah (1,008 Wh) IPX6-sealed battery. Next are <a href=\"/products/flux-t26-pro\">FLUX T26 Pro</a> and the Mini Drone bundle at up to 55 miles (88 km), <a href=\"/products/flux-x26\">FLUX X26</a> at up to 50 miles (80 km), and <a href=\"/products/flux-t26\">FLUX T26</a> at up to 40 miles (64 km) under optimal test conditions.</p>"
           }
         },
         "q_4": {
@@ -687,7 +687,7 @@
           "settings": {
             "question": "What is the difference between rated and peak motor power?",
             "related_product": "",
-            "answer": "<p>Rated power (500W on T26; 750W on T26 Pro, X26, and X26 Pro) is the continuous output the motor sustains reliably during steady riding. Peak power (750W on T26, 1,200W on X26, and 2,000W on T26 Pro &amp; X26 Pro) is the short-term burst available in BOOST mode (up to 10 seconds per activation) for stronger acceleration and steeper hill climbs.</p>"
+            "answer": "<p>Rated motor power (500W on FLUX T26; 750W on FLUX T26 Pro, X26, and X26 Pro) is the continuous wattage the motor sustains reliably during steady cruising without overheating. Peak motor power (750W on T26, 1,200W on X26, and 2,000W on T26 Pro &amp; X26 Pro) is the short-term burst delivered in BOOST mode (up to 10 seconds per activation) for rapid acceleration and steep hill climbs.</p>"
           }
         },
         "q_5": {
@@ -695,7 +695,7 @@
           "settings": {
             "question": "Which AOTOS eBike comes with GPS tracking?",
             "related_product": "",
-            "answer": "<p>FLUX X26 Pro is the only AOTOS model with built-in 4G + GPS anti-theft tracking, plus a physical lock and live TPMS tire pressure monitoring. It includes one year of complimentary 4G/GPS connectivity, with optional renewal starting at $2.90/month or $29/year via the AOTOS app. Other FLUX models (T26, T26 Pro, and X26) offer Bluetooth nearby connectivity in the app.</p>"
+            "answer": "<p><a href=\"/products/flux-x26-pro\">FLUX X26 Pro</a> is the only AOTOS electric bike with built-in 4G + GPS anti-theft tracking, paired with a physical lock and live TPMS tire pressure monitoring. It includes one year of complimentary 4G/GPS connectivity, with optional renewal starting at $2.90/month or $29/year in the AOTOS app. Other FLUX models (T26, T26 Pro, and X26) support Bluetooth nearby connectivity via the app.</p>"
           }
         },
         "q_6": {
@@ -703,7 +703,7 @@
           "settings": {
             "question": "What warranty does an AOTOS eBike include?",
             "related_product": "",
-            "answer": "<p>Every AOTOS FLUX eBike carries a 2-Year Limited Warranty on main components with reliable local repair support, plus lifetime customer support, free contiguous US shipping, and 30-day returns on unused bikes.</p>"
+            "answer": "<p>Every AOTOS FLUX electric bike includes a 2-Year Limited Warranty on main components with reliable local repair support, plus free contiguous US shipping, 30-day returns on unused bikes, and lifetime support. Review full terms in our <a href=\"/pages/warranty-policy\">Warranty Policy</a>, <a href=\"/pages/shipping-policy\">Shipping Policy</a>, <a href=\"/pages/return-refund-policy\">Return &amp; Refund Policy</a>, or visit <a href=\"/pages/support\">AOTOS Support</a>.</p>"
           }
         }
       },
@@ -717,6 +717,7 @@
       ],
       "settings": {
         "only_collection_handle": "",
+        "enable_faq_schema": true,
         "faq_title": "Frequently Asked Questions",
         "faq_subheading": "Quick answers to the most common questions when comparing AOTOS FLUX eBikes.",
         "bg_color": "#ffffff",
