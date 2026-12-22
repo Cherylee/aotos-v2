@@ -813,7 +813,7 @@
           "settings": {
             "box_tab": "tab1",
             "title": "FLUX T26",
-            "image": "shopify://shop_images/aotos.webp",
+            "image": "shopify://shop_images/EB0201.jpg",
             "link": ""
           }
         },
@@ -822,7 +822,17 @@
           "settings": {
             "box_tab": "tab1",
             "title": "Charger",
-            "image": "shopify://shop_images/2_1.webp",
+            "image": "shopify://shop_images/EB0203.jpg",
+            "link": "",
+            "link_label": "Download"
+          }
+        },
+        "item_MXE3EL": {
+          "type": "item",
+          "settings": {
+            "box_tab": "tab1",
+            "title": "Storage Bag",
+            "image": "shopify://shop_images/EB02PRO05.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -831,7 +841,8 @@
           "type": "item",
           "settings": {
             "box_tab": "tab1",
-            "title": "Adapter",
+            "title": "Pedal",
+            "image": "shopify://shop_images/EB0205.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -841,6 +852,7 @@
           "settings": {
             "box_tab": "tab1",
             "title": "User Manual",
+            "image": "shopify://shop_images/EB0202.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -849,7 +861,8 @@
           "type": "item",
           "settings": {
             "box_tab": "tab1",
-            "title": "Accessories",
+            "title": "Water Bottle Cage",
+            "image": "shopify://shop_images/EB0204.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -1018,6 +1031,7 @@
         "spec_item_4WUrE9",
         "box_featured",
         "box_item_1",
+        "item_MXE3EL",
         "box_item_2",
         "box_item_3",
         "box_item_4",
