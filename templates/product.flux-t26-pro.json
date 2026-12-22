@@ -879,6 +879,16 @@
             "link_label": "Download"
           }
         },
+        "item_nPcMk4": {
+          "type": "item",
+          "settings": {
+            "box_tab": "tab1",
+            "title": "Storage Bag",
+            "image": "shopify://shop_images/EB02PRO05.jpg",
+            "link": "",
+            "link_label": "Download"
+          }
+        },
         "box_item_2": {
           "type": "item",
           "settings": {
@@ -907,15 +917,6 @@
             "image": "shopify://shop_images/EB02PRO03.jpg",
             "link": "",
             "link_label": "Download"
-          }
-        },
-        "box_featured_x26": {
-          "type": "featured",
-          "settings": {
-            "box_tab": "tab2",
-            "title": "FLUX T26 Pro",
-            "image": "shopify://shop_images/aotos.webp",
-            "link": ""
           }
         },
         "box_item_x26_1": {
@@ -952,6 +953,7 @@
           "settings": {
             "box_tab": "tab2",
             "title": "Accessories",
+            "image": "shopify://shop_images/EB02PRO05.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -1081,10 +1083,10 @@
         "spec_item_4WUrE9",
         "box_featured",
         "box_item_1",
+        "item_nPcMk4",
         "box_item_2",
         "box_item_3",
         "box_item_4",
-        "box_featured_x26",
         "box_item_x26_1",
         "box_item_x26_2",
         "box_item_x26_3",
