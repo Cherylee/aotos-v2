@@ -368,13 +368,15 @@
         "slide_ceJe8k"
       ],
       "custom_css": [
-        "@media (max-width:749px){.sc-hero__slide:has([srcset*=\"bb_1.webp\"]) .sc-hero__inner{transform:translateY(-65px)}}",
-        "@media (max-width:768px){.sc-hero__slide:has([href$=\"flux-x26-pro\"]) .sc-hero__accent,.sc-hero__slide:has(video) .sc-hero__overlay{display:none}}",
-        ".sc-hero__slide:has(picture) .sc-hero__overlay{display:block;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.45) 48%,transparent 72%)}",
-        ".sc-hero__slide:has(picture) .sc-hero__inner{text-shadow:0 2px 10px rgba(0,0,0,.8)}"
+        "@media (max-width: 749px) {.sc-hero__slide:has([srcset*=\"bb_1.webp\"]) .sc-hero__inner {transform: translateY(-65px); }}",
+        "@media (max-width: 768px) {.sc-hero__slide:has([href$=\"flux-x26-pro\"]) .sc-hero__accent, .sc-hero__slide:has(video) .sc-hero__overlay {display: none; }}",
+        ".sc-hero__slide:has(picture) .sc-hero__overlay {display: block; background: linear-gradient( 90deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.45) 48%, transparent 72% );}",
+        ".sc-hero__slide:has(picture) .sc-hero__inner {text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);}"
       ],
       "name": "Safety Certified Hero",
       "settings": {
+        "seo_h1": "AOTOS FLUX Electric Bikes — Smart Moped-Style & Fat-Tire eBikes",
+        "use_h1_for_slide": true,
         "height": "adapt",
         "height_mobile": "adapt",
         "content_mobile": "center",
@@ -385,9 +387,7 @@
         "padding_top": 80,
         "padding_bottom": 80,
         "padding_top_mobile": 88,
-        "padding_bottom_mobile": 88,
-        "seo_h1": "AOTOS FLUX Electric Bikes — Smart Moped-Style & Fat-Tire eBikes",
-        "use_h1_for_slide": false
+        "padding_bottom_mobile": 88
       }
     },
     "home_trust_bar": {
@@ -552,6 +552,8 @@
       ],
       "name": "Safety Certified Hero",
       "settings": {
+        "seo_h1": "",
+        "use_h1_for_slide": true,
         "height": "700",
         "height_mobile": "1000",
         "content_mobile": "center",
