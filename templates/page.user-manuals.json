@@ -99,14 +99,98 @@
             "costco_updated": "",
             "costco_size": ""
           }
+        },
+        "bike_l2": {
+          "type": "bike",
+          "settings": {
+            "badge": "L2",
+            "series": "SMART RIDEABLE SUITCASE",
+            "model": "AOTOS L2",
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-2432566.png",
+            "aotos_version_label": "AOTOS VERSION",
+            "aotos_pdf": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/AOTOS_L2_User_Manual.pdf?v=1787918501",
+            "aotos_version": "",
+            "aotos_updated": "",
+            "aotos_size": "1.39 MB",
+            "aotos_cover": "shopify://shop_images/aotos-user-manual_1.svg",
+            "costco_version_label": "COSTCO VERSION",
+            "costco_pdf": "",
+            "costco_version": "",
+            "costco_updated": "",
+            "costco_size": ""
+          }
+        },
+        "bike_e3": {
+          "type": "bike",
+          "settings": {
+            "badge": "E3",
+            "series": "ELECTRIC SCOOTER",
+            "model": "AOTOS E3",
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-2735787.png",
+            "aotos_version_label": "AOTOS VERSION",
+            "aotos_pdf": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/B.01.003.0949_E3_100x150mm_120_70_1.pdf?v=1797819061",
+            "aotos_version": "",
+            "aotos_updated": "",
+            "aotos_size": "0.9 MB",
+            "aotos_cover": "shopify://shop_images/aotos-user-manual_1.svg",
+            "costco_version_label": "COSTCO VERSION",
+            "costco_pdf": "",
+            "costco_version": "",
+            "costco_updated": "",
+            "costco_size": ""
+          }
+        },
+        "bike_gt01_pro": {
+          "type": "bike",
+          "settings": {
+            "badge": "GT01 PRO",
+            "series": "ELECTRIC SCOOTER",
+            "model": "AOTOS GT01 Pro",
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-7333411.png",
+            "aotos_version_label": "AOTOS VERSION",
+            "aotos_pdf": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/GT01_PRO.pdf?v=1797819062",
+            "aotos_version": "",
+            "aotos_updated": "",
+            "aotos_size": "5 MB",
+            "aotos_cover": "shopify://shop_images/aotos-user-manual_1.svg",
+            "costco_version_label": "COSTCO VERSION",
+            "costco_pdf": "",
+            "costco_version": "",
+            "costco_updated": "",
+            "costco_size": ""
+          }
+        },
+        "bike_m1": {
+          "type": "bike",
+          "settings": {
+            "badge": "M1",
+            "series": "ELECTRIC SCOOTER",
+            "model": "AOTOS M1",
+            "image": "shopify://shop_images/aotos-flux-x26-series-ebike-1802083.png",
+            "aotos_version_label": "AOTOS VERSION",
+            "aotos_pdf": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/M1.pdf?v=1797819062",
+            "aotos_version": "",
+            "aotos_updated": "",
+            "aotos_size": "5.85 MB",
+            "aotos_cover": "shopify://shop_images/aotos-user-manual_1.svg",
+            "costco_version_label": "COSTCO VERSION",
+            "costco_pdf": "",
+            "costco_version": "",
+            "costco_updated": "",
+            "costco_size": ""
+          }
         }
       },
       "block_order": [
         "bike_eb03",
-        "bike_eb02"
+        "bike_eb02",
+        "bike_l2",
+        "bike_e3",
+        "bike_gt01_pro",
+        "bike_m1"
       ],
       "settings": {
-        "step1_title": "Select your e-bike",
+        "step1_title": "Select your product",
         "step1_hint": "Check the model name on the frame or your order confirmation.",
         "step2_title": "Download User Manual",
         "channel_aotos": "AOTOS.com",
