@@ -142,7 +142,7 @@
           "type": "dispatch_line",
           "settings": {
             "stock_text": "In Stock",
-            "shipping_text": "Free 1–3 Day U.S. Shipping"
+            "shipping_text": "Free 3-8 Day U.S. Shipping"
           }
         },
         "complete_your_ride": {
@@ -153,12 +153,16 @@
             "status_empty": "Optional",
             "product_1": "aotos-flux-t26-battery-pack",
             "title_1": "Extra Battery Pack",
+            "variant_id_1": "",
             "product_2": "aotos-helmet",
             "title_2": "AOTOS Helmet",
+            "variant_id_2": "",
             "product_3": "aotos-flux-x26-series-ebike-charger",
             "title_3": "Extra Battery Charger",
+            "variant_id_3": "",
             "product_4": "l2-smart-rideable-suitcase",
-            "title_4": "L2 Rideable Suitcase"
+            "title_4": "L2 Rideable Suitcase",
+            "variant_id_4": ""
           }
         },
         "perks": {
