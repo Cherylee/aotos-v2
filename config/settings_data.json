@@ -218,6 +218,11 @@
           "agent_activator_font_size": 13,
           "agent_border_radius": 16
         }
+      },
+      "14614293069653150715": {
+        "type": "shopify://apps/awin-affiliate-marketing/blocks/awin-tracking-embed/01a0d37a-d839-76c7-b7a0-3e69c49eab8b",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {

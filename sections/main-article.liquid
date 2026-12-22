@@ -244,9 +244,9 @@
   #Article-{{ section.id }} .article-template__content h2 {
     margin: calc(32 * var(--rem)) 0 calc(12 * var(--rem));
     color: #000000;
-    font-size: calc(18 * var(--rem));
+    font-size: calc(20 * var(--rem));
     font-weight: 700;
-    line-height: calc(22 * var(--rem));
+    line-height: 1.3;
   }
 
   #Article-{{ section.id }} .article-template__content h3,
@@ -837,9 +837,9 @@
 
     #Article-{{ section.id }} .article-template__content h2 {
       margin: calc(44 * var(--rem)) 0 calc(20 * var(--rem));
-      font-size: var(--aotos-section-title-size);
+      font-size: calc(28 * var(--rem));
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.3;
     }
 
     #Article-{{ section.id }} .article-template__content h3,
@@ -1541,12 +1541,8 @@
     var content = root.querySelector('.article-template__content');
     if (!content) return;
 
-    var allHeadings = content.querySelectorAll('h1');
-    if (allHeadings.length < 2) return;
-
-    var parent = allHeadings[0].parentNode;
-    var headings = Array.prototype.filter.call(allHeadings, function (heading) {
-      return heading.parentNode === parent;
+    var headings = Array.prototype.filter.call(content.querySelectorAll('h2'), function (heading) {
+      return heading.textContent.trim() !== '';
     });
     if (headings.length < 2) return;
 
@@ -1566,25 +1562,39 @@
     nav.setAttribute('aria-label', tocTitle || 'Contents');
     toc.appendChild(nav);
 
-    parent.insertBefore(toc, headings[0]);
+    headings[0].parentNode.insertBefore(toc, headings[0]);
 
+    var parent = headings[0].parentNode;
+    var sameParent = headings.every(function (heading) {
+      return heading.parentNode === parent;
+    });
     var sections = [];
     headings.forEach(function (heading, index) {
       var id = 'sec-' + (index + 1);
-      var sec = document.createElement('section');
-      sec.id = id;
-      sec.className = 'aotos-article-sec';
-      sec.setAttribute('tabindex', '-1');
-      parent.insertBefore(sec, heading);
+      var target = heading;
 
-      var stop = headings[index + 1] || null;
-      var node = heading;
-      while (node && node !== stop) {
-        var following = node.nextSibling;
-        sec.appendChild(node);
-        node = following;
+      if (sameParent) {
+        var sec = document.createElement('section');
+        sec.id = id;
+        sec.className = 'aotos-article-sec';
+        sec.setAttribute('tabindex', '-1');
+        parent.insertBefore(sec, heading);
+
+        var stop = headings[index + 1] || null;
+        var node = heading;
+        while (node && node !== stop) {
+          var following = node.nextSibling;
+          sec.appendChild(node);
+          node = following;
+        }
+        target = sec;
+      } else {
+        heading.id = id;
+        heading.classList.add('aotos-article-sec');
+        heading.setAttribute('tabindex', '-1');
       }
-      sections.push(sec);
+
+      sections.push(target);
 
       var link = document.createElement('a');
       link.className = 'aotos-toc__link';
@@ -1661,7 +1671,7 @@
       "id": "toc_title",
       "label": "目录标题",
       "default": "Contents",
-      "info": "正文有 2 个及以上 H1 时自动生成目录"
+      "info": "正文有 2 个及以上 H2 时自动生成目录"
     },
     {
       "type": "text",

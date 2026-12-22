@@ -913,8 +913,8 @@
           "type": "featured",
           "settings": {
             "box_tab": "tab1",
-            "title": "FLUX T26",
-            "image": "shopify://shop_images/aotos.webp",
+            "title": "FLUX T26 Pro",
+            "image": "shopify://shop_images/EB02PRO01.jpg",
             "link": ""
           }
         },
@@ -923,7 +923,17 @@
           "settings": {
             "box_tab": "tab1",
             "title": "Charger",
-            "image": "shopify://shop_images/2_1.webp",
+            "image": "shopify://shop_images/EB02PRO02.jpg",
+            "link": "",
+            "link_label": "Download"
+          }
+        },
+        "item_nPcMk4": {
+          "type": "item",
+          "settings": {
+            "box_tab": "tab1",
+            "title": "Storage Bag",
+            "image": "shopify://shop_images/EB02PRO05.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -932,7 +942,8 @@
           "type": "item",
           "settings": {
             "box_tab": "tab1",
-            "title": "Adapter",
+            "title": "Water Bottle Cage",
+            "image": "shopify://shop_images/EB02PRO04.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -942,6 +953,7 @@
           "settings": {
             "box_tab": "tab1",
             "title": "User Manual",
+            "image": "shopify://shop_images/EB02PRO06.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -950,22 +962,15 @@
           "type": "item",
           "settings": {
             "box_tab": "tab1",
-            "title": "Accessories",
+            "title": "Pedal",
+            "image": "shopify://shop_images/EB02PRO03.jpg",
             "link": "",
             "link_label": "Download"
           }
         },
-        "box_featured_x26": {
-          "type": "featured",
-          "settings": {
-            "box_tab": "tab2",
-            "title": "FLUX T26 Pro",
-            "image": "shopify://shop_images/aotos.webp",
-            "link": ""
-          }
-        },
         "box_item_x26_1": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "box_tab": "tab2",
             "title": "Charger",
@@ -997,6 +1002,7 @@
           "settings": {
             "box_tab": "tab2",
             "title": "Accessories",
+            "image": "shopify://shop_images/EB02PRO05.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -1126,10 +1132,10 @@
         "spec_item_4WUrE9",
         "box_featured",
         "box_item_1",
+        "item_nPcMk4",
         "box_item_2",
         "box_item_3",
         "box_item_4",
-        "box_featured_x26",
         "box_item_x26_1",
         "box_item_x26_2",
         "box_item_x26_3",
@@ -1152,7 +1158,7 @@
         "title": "Specs & Geometry",
         "bg_color": "#f5f5f5",
         "geometry_image": "shopify://shop_images/b.jpg",
-        "box_layout": "list",
+        "box_layout": "cards",
         "show_box_tabs": false,
         "box_tab_1": "FLUX T26",
         "box_tab_2": "FLUX T26 Pro",

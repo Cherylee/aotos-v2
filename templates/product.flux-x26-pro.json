@@ -815,7 +815,7 @@
           "settings": {
             "box_tab": "tab1",
             "title": "FLUX X26 Pro",
-            "image": "shopify://shop_images/aotos.webp",
+            "image": "shopify://shop_images/EB03PRO01.jpg",
             "link": ""
           }
         },
@@ -823,8 +823,8 @@
           "type": "item",
           "settings": {
             "box_tab": "tab1",
-            "title": "Charger",
-            "image": "shopify://shop_images/2_1.webp",
+            "title": "Battery",
+            "image": "shopify://shop_images/EB03PRO02.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -833,7 +833,28 @@
           "type": "item",
           "settings": {
             "box_tab": "tab1",
-            "title": "Adapter",
+            "title": "Charger",
+            "image": "shopify://shop_images/EB03PRO03.jpg",
+            "link": "",
+            "link_label": "Download"
+          }
+        },
+        "item_Rd7BUb": {
+          "type": "item",
+          "settings": {
+            "box_tab": "tab1",
+            "title": "Folding Lock",
+            "image": "shopify://shop_images/EB03PRO07.jpg",
+            "link": "",
+            "link_label": "Download"
+          }
+        },
+        "item_9iDQQL": {
+          "type": "item",
+          "settings": {
+            "box_tab": "tab1",
+            "title": "Bike Tire Pressure Gauge",
+            "image": "shopify://shop_images/EB03PRO06.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -843,6 +864,7 @@
           "settings": {
             "box_tab": "tab1",
             "title": "User Manual",
+            "image": "shopify://shop_images/EB03PRO05.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -851,7 +873,8 @@
           "type": "item",
           "settings": {
             "box_tab": "tab1",
-            "title": "Accessories",
+            "title": "Storage Bag",
+            "image": "shopify://shop_images/EB03PRO04.jpg",
             "link": "",
             "link_label": "Download"
           }
@@ -1035,6 +1058,8 @@
         "box_featured",
         "box_item_1",
         "box_item_2",
+        "item_Rd7BUb",
+        "item_9iDQQL",
         "box_item_3",
         "box_item_4",
         "box_featured_x26",
@@ -1062,7 +1087,7 @@
         "title": "Specs & Geometry",
         "bg_color": "#f5f5f5",
         "geometry_image": "shopify://shop_images/e68160140fed42559d7070c6299792f5.png",
-        "box_layout": "list",
+        "box_layout": "cards",
         "show_box_tabs": false,
         "box_tab_1": "FLUX X26 Pro",
         "box_tab_2": "FLUX X26",

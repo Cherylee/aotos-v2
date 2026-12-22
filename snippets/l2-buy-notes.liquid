@@ -1,22 +1,48 @@
 {{ 'l2-page.css' | asset_url | stylesheet_tag }}
 {%- if part == 'notices' -%}
   <div id="l2-variant-notices">
-    {%- comment -%} Expired Nov 5, 2026 pre-order notice removed {%- endcomment -%}
+    <div class="l2-buy__notice" data-variant-id="46385187619035" hidden>
+      <strong>Available for Pre-Order</strong>
+      <p>Estimated ship date: Nov 5, 2026</p>
+    </div>
+    <div class="l2-buy__notice is-muted" data-variant-id="46382811185371" hidden>
+      <strong>Available for Pre-Order</strong>
+    </div>
   </div>
+  <script>
+    (function () {
+      var root = document.getElementById('l2-variant-notices');
+      if (!root || root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+      function sync() {
+        var input = document.querySelector('product-info [name="id"]');
+        var id = input ? String(input.value) : '';
+        root.querySelectorAll('[data-variant-id]').forEach(function (el) {
+          el.hidden = el.getAttribute('data-variant-id') !== id;
+        });
+      }
+      document.addEventListener('change', sync);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', sync);
+      } else {
+        sync();
+      }
+    })();
+  </script>
 {%- else -%}
   {%- liquid
     if promo_title == nil
-      assign l2_promo_title = 'Unlock Exclusive VIP Holiday Offer'
+      assign l2_promo_title = '$399 USD after $100 off'
     else
       assign l2_promo_title = promo_title
     endif
     if promo_sub == nil
-      assign l2_promo_sub = ''
+      assign l2_promo_sub = 'Discount applied automatically in cart. Final total shown at checkout.'
     else
       assign l2_promo_sub = promo_sub
     endif
     if chip_1 == nil
-      assign l2_chip_1 = ''
+      assign l2_chip_1 = 'Auto $100 Off'
     else
       assign l2_chip_1 = chip_1
     endif
@@ -62,17 +88,7 @@
   {%- if l2_show_promo -%}
     <div class="l2-buy__promo">
       {%- if l2_promo_title != blank -%}
-        <p>
-          <button
-            type="button"
-            id="l2VipOpenBtn"
-            class="l2-vip-trigger"
-            aria-haspopup="dialog"
-            aria-controls="l2VipModal"
-          >
-            {{ l2_promo_title | escape }} &rarr;
-          </button>
-        </p>
+        <p><strong>{{ l2_promo_title | escape }}</strong></p>
       {%- endif -%}
       {%- if l2_promo_sub != blank -%}
         <p>{{ l2_promo_sub | escape | newline_to_br }}</p>
@@ -101,176 +117,9 @@
       {%- if fly_body != blank -%}
         {{ fly_body }}
       {%- else -%}
-        <p>Dimensions: 14.2 &times; 9.9 &times; 21.7 in. Product weight: 17.3 lbs. Battery: 37V, 2.5Ah, removable.</p>
+        <p>Dimensions: 14.2 × 9.9 × 21.7 in. Product weight: 17.3 lbs. Battery: 37V, 2.5Ah, removable.</p>
         <p>Carry-on dimensions, weight limits and electric luggage rules vary by airline. Confirm acceptance with your airline before travel. Remove the battery before checking the suitcase.</p>
       {%- endif -%}
     </details>
   {%- endif -%}
-
-  <!-- AOTOS L2 Private VIP Offer Modal (Connected to Klaviyo List VSqdce) -->
-  <style>
-    .l2-vip-trigger{background:none;border:0;padding:0;margin:0;color:#FF6501;font-weight:700;font-size:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:4px}
-    .l2-vip-trigger:hover{opacity:.85}
-    .l2-vip-trigger:focus-visible{outline:2px solid #FF6501;outline-offset:3px;border-radius:4px}
-    #l2VipModal{border:0;padding:0;margin:auto;background:transparent;max-width:460px;width:calc(100% - 32px);overflow:visible}
-    #l2VipModal::backdrop{background:rgba(14,17,22,.68);backdrop-filter:blur(4px)}
-    .l2-vip-card{position:relative;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.32);font-family:inherit;color:#111418}
-    .l2-vip-hd{background:#0E1116;color:#fff;padding:24px 28px 20px;text-align:center}
-    .l2-vip-badge{display:inline-block;background:rgba(255,101,1,.18);color:#FF6501;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:10px}
-    .l2-vip-hd h2{margin:0;font-size:24px;line-height:1.25;font-weight:800;color:#fff}
-    .l2-vip-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
-    .l2-vip-close:hover{background:rgba(255,255,255,.26)}
-    .l2-vip-bd{padding:24px 28px 26px;text-align:center}
-    .l2-vip-bd p{margin:0 0 18px;font-size:14.5px;line-height:1.6;color:#4B5563}
-    .l2-vip-form{display:flex;flex-direction:column;gap:12px}
-    .l2-vip-input{width:100%;box-sizing:border-box;height:46px;padding:0 16px;border:1.5px solid #D1D5DB;border-radius:12px;font-size:15px;color:#111418;outline:none}
-    .l2-vip-input:focus{border-color:#FF6501}
-    .l2-vip-submit{height:48px;border:0;border-radius:999px;background:#FF6501;color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:opacity .15s}
-    .l2-vip-submit:hover{opacity:.92}
-    .l2-vip-submit:disabled{opacity:.6;cursor:wait}
-    .l2-vip-status{margin:10px 0 0;font-size:13px;min-height:18px;color:#B91C1C}
-    .l2-vip-status.is-ok{color:#047857;font-weight:600}
-    .l2-vip-fine{margin:12px 0 0;font-size:11.5px;color:#9CA3AF}
-  </style>
-
-  <dialog id="l2VipModal" aria-labelledby="l2VipTitle">
-    <div class="l2-vip-card">
-      <button type="button" class="l2-vip-close" id="l2VipCloseBtn" aria-label="Close">&times;</button>
-      <div class="l2-vip-hd">
-        <span class="l2-vip-badge">AOTOS VIP Privilege</span>
-        <h2 id="l2VipTitle">Unlock Your Private Holiday Offer</h2>
-      </div>
-      <div class="l2-vip-bd">
-        <p id="l2VipDesc">Enter your email below and we’ll instantly send your private VIP savings code for the <strong>Aotos L2 Smart Rideable Suitcase</strong> straight to your inbox.</p>
-        <form id="l2VipForm" class="l2-vip-form" novalidate>
-          <input type="email" id="l2VipEmail" class="l2-vip-input" placeholder="Enter your email address" autocomplete="email" required>
-          <button type="submit" id="l2VipSubmit" class="l2-vip-submit">Send My Private VIP Code</button>
-        </form>
-        <div id="l2VipStatus" class="l2-vip-status" role="status" aria-live="polite"></div>
-        <div class="l2-vip-fine">Private online-only offer &bull; Unsubscribe anytime</div>
-      </div>
-    </div>
-  </dialog>
-
-  <script>
-    (function () {
-      var modal = document.getElementById('l2VipModal');
-      var openBtn = document.getElementById('l2VipOpenBtn');
-      var closeBtn = document.getElementById('l2VipCloseBtn');
-      var form = document.getElementById('l2VipForm');
-      var emailEl = document.getElementById('l2VipEmail');
-      var submitBtn = document.getElementById('l2VipSubmit');
-      var statusEl = document.getElementById('l2VipStatus');
-      if (!modal || !form || modal.dataset.bound === '1') return;
-      modal.dataset.bound = '1';
-
-      var STORAGE_KEY = 'aotos_l2_vip_dismissed_v1';
-      var SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
-      var KLAVIYO_COMPANY = 'RepsEv';
-      var KLAVIYO_LIST_ID = 'VSqdce';
-
-      function isSuppressed() {
-        try {
-          var ts = Number(localStorage.getItem(STORAGE_KEY) || 0);
-          return ts && (Date.now() - ts < SEVEN_DAYS);
-        } catch (e) { return false; }
-      }
-      function markSuppressed() {
-        try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch (e) {}
-      }
-      function openModal(manual) {
-        if (!manual && isSuppressed()) return;
-        if (modal.open) return;
-        if (typeof modal.showModal === 'function') modal.showModal();
-        else modal.setAttribute('open', '');
-      }
-      function closeModal() {
-        markSuppressed();
-        if (typeof modal.close === 'function') modal.close();
-        else modal.removeAttribute('open');
-      }
-
-      if (openBtn) openBtn.addEventListener('click', function () { openModal(true); });
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeModal();
-      });
-
-      // Auto-trigger on high intent only (12s delay / 45% scroll / desktop exit-intent)
-      if (!isSuppressed()) {
-        var autoFired = false;
-        function fireAuto() {
-          if (autoFired || isSuppressed()) return;
-          autoFired = true;
-          openModal(false);
-        }
-        setTimeout(fireAuto, 12000);
-        window.addEventListener('scroll', function onScroll() {
-          var docH = document.documentElement.scrollHeight - window.innerHeight;
-          if (docH > 200 && (window.scrollY / docH) >= 0.45) {
-            window.removeEventListener('scroll', onScroll);
-            fireAuto();
-          }
-        }, { passive: true });
-        document.addEventListener('mouseleave', function onLeave(e) {
-          if (e.clientY <= 4) {
-            document.removeEventListener('mouseleave', onLeave);
-            fireAuto();
-          }
-        });
-      }
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var email = (emailEl.value || '').trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          statusEl.className = 'l2-vip-status';
-          statusEl.textContent = 'Please enter a valid email address.';
-          return;
-        }
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-        statusEl.className = 'l2-vip-status';
-        statusEl.textContent = '';
-
-        var payload = {
-          data: {
-            type: 'subscription',
-            attributes: {
-              custom_source: 'L2 PDP VIP Modal',
-              profile: {
-                data: {
-                  type: 'profile',
-                  attributes: {
-                    email: email,
-                    properties: { l2_vip_interest: true }
-                  }
-                }
-              }
-            },
-            relationships: {
-              list: { data: { type: 'list', id: KLAVIYO_LIST_ID } }
-            }
-          }
-        };
-
-        fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + KLAVIYO_COMPANY, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'revision': '2024-10-15' },
-          body: JSON.stringify(payload)
-        }).then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          markSuppressed();
-          form.style.display = 'none';
-          statusEl.className = 'l2-vip-status is-ok';
-          statusEl.textContent = 'Check your inbox! Your private VIP offer is on its way.';
-        }).catch(function () {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send My Private VIP Code';
-          statusEl.className = 'l2-vip-status';
-          statusEl.textContent = 'Something went wrong. Please try again in a moment.';
-        });
-      });
-    })();
-  </script>
 {%- endif -%}
