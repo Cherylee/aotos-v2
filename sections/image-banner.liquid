@@ -253,7 +253,7 @@
           sizes="100vw"
           width="1600"
           height="{{ 1600 | divided_by: poster_pc.aspect_ratio | round }}"
-          alt=""
+          alt="{{ poster_pc.alt | default: section.settings.heading | default: product.title | default: shop.name | escape }}"
           {% if fetch_priority == 'high' %}
             loading="eager"
             fetchpriority="high"
@@ -270,7 +270,7 @@
           sizes="100vw"
           width="1100"
           height="{{ 1100 | divided_by: poster_mob.aspect_ratio | round }}"
-          alt=""
+          alt="{{ poster_mob.alt | default: section.settings.heading | default: product.title | default: shop.name | escape }}"
           {% if fetch_priority == 'high' %}
             loading="eager"
             fetchpriority="high"
@@ -321,7 +321,7 @@
             sizes="100vw"
             width="1600"
             height="{{ pc_tag_h }}"
-            alt=""
+            alt="{{ banner_img_pc.alt | default: section.settings.heading | default: product.title | default: shop.name | escape }}"
             {% if fetch_priority == 'high' %}
               loading="eager"
               fetchpriority="high"
@@ -337,7 +337,7 @@
           sizes="100vw"
           width="1600"
           height="{{ pc_tag_h }}"
-          alt=""
+          alt="{{ banner_img_pc.alt | default: section.settings.heading | default: product.title | default: shop.name | escape }}"
           {% if fetch_priority == 'high' %}
             loading="eager"
             fetchpriority="high"

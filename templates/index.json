@@ -17,7 +17,7 @@
           "settings": {
             "image": "shopify://shop_images/AOTOS_Xmas_Family_T26Pro_HoverDrone_Bow_PC_2060x773_372b47fe-cd4d-4df2-8058-7f02229f7b60.webp",
             "image_mobile": "shopify://shop_images/AOTOS_Xmas_Family_T26Pro_HoverDrone_Bow_Mobile_750x1000_2d94c4c9-1c5b-4d07-8a63-70b5e5466f5c.webp",
-            "image_alt": "",
+            "image_alt": "AOTOS FLUX T26 Pro Electric Bike Holiday Sale Banner",
             "badge": "shopify://shop_images/oui.webp",
             "show_accent": false,
             "accent_color": "theme",
@@ -385,7 +385,9 @@
         "padding_top": 80,
         "padding_bottom": 80,
         "padding_top_mobile": 88,
-        "padding_bottom_mobile": 88
+        "padding_bottom_mobile": 88,
+        "seo_h1": "AOTOS FLUX Electric Bikes — Smart Moped-Style & Fat-Tire eBikes",
+        "use_h1_for_slide": false
       }
     },
     "home_trust_bar": {
@@ -492,7 +494,7 @@
           "settings": {
             "video": "shopify://files/videos/AOTOS_Homepage_Desktop.mp4",
             "video_mobile": "shopify://files/videos/AOTOS_Homepage_Mobile.mp4",
-            "image_alt": "",
+            "image_alt": "AOTOS FLUX T26 Pro Electric Bike with Mini Drone Video",
             "show_accent": false,
             "accent_color": "theme",
             "eyebrow": "RIDE IT. CAPTURE IT.",

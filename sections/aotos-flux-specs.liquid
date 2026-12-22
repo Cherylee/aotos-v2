@@ -29,7 +29,7 @@
       <div class="fxb-specs__geo">
         {%- if geo != blank -%}
           {%- assign geo_h = 640 | divided_by: geo.aspect_ratio | round -%}
-          <img src="{{ geo | image_url: width: 640 }}" srcset="{{ geo | image_url: width: 360 }} 360w, {{ geo | image_url: width: 640 }} 640w, {{ geo | image_url: width: 960 }} 960w" sizes="(max-width: 768px) 92vw, 480px" width="640" height="{{ geo_h }}" alt="" loading="lazy">
+          <img src="{{ geo | image_url: width: 640 }}" srcset="{{ geo | image_url: width: 360 }} 360w, {{ geo | image_url: width: 640 }} 640w, {{ geo | image_url: width: 960 }} 960w" sizes="(max-width: 768px) 92vw, 480px" width="640" height="{{ geo_h }}" alt="{{ geo.alt | default: product.title | append: ' geometry and dimensions' | escape }}" loading="lazy">
         {%- endif -%}
         <div>
           {%- for block in section.blocks -%}

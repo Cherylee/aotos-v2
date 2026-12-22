@@ -712,6 +712,9 @@
   id="sc-hero-{{ section.id }}"
   style="--sc-hero-overlay: {{ sc_overlay }};"
 >
+  {%- if section.settings.seo_h1 != blank -%}
+    <h1 class="visually-hidden">{{ section.settings.seo_h1 | escape }}</h1>
+  {%- endif -%}
   {%- if section.blocks.size > 0 -%}
     {%- for block in section.blocks -%}
       {%- liquid
@@ -727,7 +730,7 @@
         if slide_poster_mob == blank
           assign slide_poster_mob = slide_poster
         endif
-        assign slide_alt = block.settings.image_alt | default: block.settings.heading | default: sc_hero_title
+        assign slide_alt = block.settings.image_alt | default: slide_image.alt | default: block.settings.heading | default: sc_hero_title | default: shop.name
         assign slide_eager = false
         if forloop.first and section.index == 1
           assign slide_eager = true
@@ -757,7 +760,7 @@
                   sizes="100vw"
                   width="1600"
                   height="{{ 1600 | divided_by: slide_poster.aspect_ratio | round }}"
-                  alt=""
+                  alt="{{ slide_alt | escape }}"
                   {% if slide_eager %}
                     loading="eager"
                     fetchpriority="high"
@@ -774,7 +777,7 @@
                 sizes="100vw"
                 width="1600"
                 height="{{ 1600 | divided_by: slide_poster.aspect_ratio | round }}"
-                alt=""
+                alt="{{ slide_alt | escape }}"
                 {% if slide_eager %}
                   loading="eager"
                   fetchpriority="high"
@@ -865,7 +868,7 @@
               sizes="(max-width: 768px) 32vw, 18vw"
               width="720"
               height="{{ 720 | divided_by: sc_badge.aspect_ratio | round }}"
-              alt="{{ sc_badge.alt | escape }}"
+              alt="{{ sc_badge.alt | default: 'AOTOS Red Dot Winner 2026' | escape }}"
               {% if section.index == 1 and forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
             >
           {%- endif -%}
@@ -876,8 +879,10 @@
             <p class="sc-hero__eyebrow is-color-{{ block.settings.eyebrow_color | default: 'white' }}" style="--sc-weight: {{ block.settings.eyebrow_weight | default: 400 }};">{{ block.settings.eyebrow | escape }}</p>
           {%- endif -%}
           {%- if block.settings.heading != blank -%}
-            {%- if forloop.first and section.index == 1 -%}
+            {%- if forloop.first and section.index == 1 and section.settings.use_h1_for_slide != false and section.settings.seo_h1 == blank -%}
               <h1 class="sc-hero__title is-color-{{ block.settings.title_color | default: 'white' }}" style="--sc-weight: {{ block.settings.title_weight | default: 600 }};">{{ block.settings.heading | escape }}</h1>
+            {%- elsif forloop.first and section.index == 1 -%}
+              <p class="sc-hero__title is-color-{{ block.settings.title_color | default: 'white' }}" style="--sc-weight: {{ block.settings.title_weight | default: 600 }};">{{ block.settings.heading | escape }}</p>
             {%- else -%}
               <h2 class="sc-hero__title is-color-{{ block.settings.title_color | default: 'white' }}" style="--sc-weight: {{ block.settings.title_weight | default: 600 }};">{{ block.settings.heading | escape }}</h2>
             {%- endif -%}
@@ -1271,6 +1276,17 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "text",
+      "id": "seo_h1",
+      "label": "SEO H1 heading (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_h1_for_slide",
+      "label": "Use H1 for first slide heading",
+      "default": true
+    },
     {
       "type": "select",
       "id": "height",

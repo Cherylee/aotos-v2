@@ -22,7 +22,7 @@
         {%- assign story_poster = story_image | default: story_video.preview_image -%}
         {%- if story_poster != blank -%}
           {%- assign story_h = 1200 | divided_by: story_poster.aspect_ratio | round -%}
-          <img src="{{ story_poster | image_url: width: 1200 }}" srcset="{{ story_poster | image_url: width: 600 }} 600w, {{ story_poster | image_url: width: 900 }} 900w, {{ story_poster | image_url: width: 1200 }} 1200w, {{ story_poster | image_url: width: 1600 }} 1600w" sizes="(max-width: 768px) 92vw, 1100px" width="1200" height="{{ story_h }}" alt="" loading="lazy">
+          <img src="{{ story_poster | image_url: width: 1200 }}" srcset="{{ story_poster | image_url: width: 600 }} 600w, {{ story_poster | image_url: width: 900 }} 900w, {{ story_poster | image_url: width: 1200 }} 1200w, {{ story_poster | image_url: width: 1600 }} 1600w" sizes="(max-width: 768px) 92vw, 1100px" width="1200" height="{{ story_h }}" alt="{{ story_poster.alt | default: section.settings.title | default: product.title | escape }}" loading="lazy">
         {%- endif -%}
         {% render 'aotos-video', video: story_video, autoplay: false, loop: true, muted: true, preload: 'none' %}
         <button type="button" class="fxb-story__mute" data-fxb-mute aria-pressed="false" aria-label="Mute">
@@ -30,7 +30,7 @@
         </button>
       {%- elsif story_image != blank -%}
         {%- assign story_h = 1200 | divided_by: story_image.aspect_ratio | round -%}
-        <img src="{{ story_image | image_url: width: 1200 }}" srcset="{{ story_image | image_url: width: 600 }} 600w, {{ story_image | image_url: width: 900 }} 900w, {{ story_image | image_url: width: 1200 }} 1200w, {{ story_image | image_url: width: 1600 }} 1600w" sizes="(max-width: 768px) 92vw, 1100px" width="1200" height="{{ story_h }}" alt="" loading="lazy">
+        <img src="{{ story_image | image_url: width: 1200 }}" srcset="{{ story_image | image_url: width: 600 }} 600w, {{ story_image | image_url: width: 900 }} 900w, {{ story_image | image_url: width: 1200 }} 1200w, {{ story_image | image_url: width: 1600 }} 1600w" sizes="(max-width: 768px) 92vw, 1100px" width="1200" height="{{ story_h }}" alt="{{ story_image.alt | default: section.settings.title | default: product.title | escape }}" loading="lazy">
       {%- endif -%}
     </div>
   </div>
