@@ -1,0 +1,356 @@
+{%- style -%}
+  #AotosVs-{{ section.id }} {
+    background: #ffffff;
+    padding-top: calc({{ section.settings.padding_top | default: 56, allow_false: true }} * var(--rem));
+    padding-bottom: calc({{ section.settings.padding_bottom | default: 64, allow_false: true }} * var(--rem));
+    color: #111111;
+  }
+
+  #AotosVs-{{ section.id }} *,
+  #AotosVs-{{ section.id }} *::before,
+  #AotosVs-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  #AotosVs-{{ section.id }} .avs-shell {
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  #AotosVs-{{ section.id }} .avs-head {
+    text-align: center;
+    max-width: calc(760 * var(--rem));
+    margin: 0 auto calc(40 * var(--rem));
+  }
+
+  #AotosVs-{{ section.id }} .avs-kicker {
+    display: inline-block;
+    margin-bottom: calc(10 * var(--rem));
+    font-size: calc(12 * var(--rem));
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--aotos-theme-color, #ff6501);
+  }
+
+  #AotosVs-{{ section.id }} .avs-title {
+    margin: 0 0 calc(12 * var(--rem));
+    font-size: calc(38 * var(--rem));
+    font-weight: 700;
+    line-height: 1.18;
+    color: #111111;
+  }
+
+  #AotosVs-{{ section.id }} .avs-subtitle {
+    margin: 0;
+    font-size: calc(15 * var(--rem));
+    line-height: 1.55;
+    color: #666666;
+  }
+
+  #AotosVs-{{ section.id }} .avs-verdicts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(20 * var(--rem));
+    margin-bottom: calc(36 * var(--rem));
+  }
+
+  #AotosVs-{{ section.id }} .avs-verdict {
+    background: #f7f7f8;
+    border: 1px solid #e6e6ea;
+    border-radius: calc(16 * var(--rem));
+    padding: calc(24 * var(--rem));
+  }
+
+  #AotosVs-{{ section.id }} .avs-verdict--aotos {
+    background: #fff9f5;
+    border-color: rgba(255, 101, 1, 0.35);
+  }
+
+  #AotosVs-{{ section.id }} .avs-verdict__tag {
+    display: inline-block;
+    margin-bottom: calc(8 * var(--rem));
+    font-size: calc(11 * var(--rem));
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #666666;
+  }
+
+  #AotosVs-{{ section.id }} .avs-verdict--aotos .avs-verdict__tag {
+    color: var(--aotos-theme-color, #ff6501);
+  }
+
+  #AotosVs-{{ section.id }} .avs-verdict__title {
+    margin: 0 0 calc(8 * var(--rem));
+    font-size: calc(20 * var(--rem));
+    font-weight: 700;
+    color: #111111;
+  }
+
+  #AotosVs-{{ section.id }} .avs-verdict__text {
+    margin: 0;
+    font-size: calc(13.5 * var(--rem));
+    line-height: 1.55;
+    color: #444444;
+  }
+
+  #AotosVs-{{ section.id }} .avs-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e6e6ea;
+    border-radius: calc(16 * var(--rem));
+    margin-bottom: calc(36 * var(--rem));
+  }
+
+  #AotosVs-{{ section.id }} .avs-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+  }
+
+  #AotosVs-{{ section.id }} .avs-table th,
+  #AotosVs-{{ section.id }} .avs-table td {
+    padding: calc(14 * var(--rem)) calc(18 * var(--rem));
+    text-align: left;
+    border-bottom: 1px solid #ececef;
+    font-size: calc(13.5 * var(--rem));
+    line-height: 1.45;
+  }
+
+  #AotosVs-{{ section.id }} .avs-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  #AotosVs-{{ section.id }} .avs-table th {
+    background: #f7f7f8;
+    font-weight: 700;
+    color: #111111;
+  }
+
+  #AotosVs-{{ section.id }} .avs-table td:first-child {
+    width: 28%;
+    font-weight: 600;
+    color: #555555;
+  }
+
+  #AotosVs-{{ section.id }} .avs-table .is-aotos {
+    background: rgba(255, 101, 1, 0.04);
+    font-weight: 600;
+    color: #111111;
+  }
+
+  #AotosVs-{{ section.id }} .avs-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(14 * var(--rem));
+  }
+
+  #AotosVs-{{ section.id }} .avs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(46 * var(--rem));
+    padding: 0 calc(28 * var(--rem));
+    border-radius: 999px;
+    font-size: calc(14.5 * var(--rem));
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  #AotosVs-{{ section.id }} .avs-btn--primary {
+    background: var(--aotos-theme-color, #ff6501);
+    color: #ffffff;
+  }
+
+  #AotosVs-{{ section.id }} .avs-btn--secondary {
+    background: #ffffff;
+    border: 1px solid #d4d4d8;
+    color: #111111;
+  }
+
+  @media (hover: hover) {
+    #AotosVs-{{ section.id }} .avs-btn--primary:hover {
+      background: #e55a00;
+    }
+    #AotosVs-{{ section.id }} .avs-btn--secondary:hover {
+      border-color: #111111;
+      background: #111111;
+      color: #ffffff;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    #AotosVs-{{ section.id }} {
+      padding: {{ section.settings.padding_top_mobile | default: 36, allow_false: true }}px 20px {{ section.settings.padding_bottom_mobile | default: 44, allow_false: true }}px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-shell {
+      width: 100%;
+    }
+
+    #AotosVs-{{ section.id }} .avs-head {
+      margin-bottom: 24px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-kicker {
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-title {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-subtitle {
+      font-size: 14px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-verdicts {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-verdict {
+      padding: 18px 16px;
+      border-radius: 12px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-verdict__tag {
+      font-size: 11px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-verdict__title {
+      font-size: 18px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-verdict__text {
+      font-size: 13.5px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-table-wrap {
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-table th,
+    #AotosVs-{{ section.id }} .avs-table td {
+      padding: 11px 12px;
+      font-size: 13px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-ctas {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #AotosVs-{{ section.id }} .avs-btn {
+      width: 100%;
+      max-width: 320px;
+      min-height: 46px;
+      font-size: 15px;
+    }
+  }
+{%- endstyle -%}
+
+<section id="AotosVs-{{ section.id }}" class="avs-section">
+  <div class="avs-shell">
+    <div class="avs-head">
+      {%- if section.settings.kicker != blank -%}
+        <span class="avs-kicker">{{ section.settings.kicker | escape }}</span>
+      {%- endif -%}
+      <h1 class="avs-title">{{ section.settings.heading | default: page.title | escape }}</h1>
+      {%- if section.settings.subheading != blank -%}
+        <p class="avs-subtitle">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="avs-verdicts">
+      <div class="avs-verdict avs-verdict--aotos">
+        <span class="avs-verdict__tag">{{ section.settings.aotos_tag | default: 'Best Overall Value' | escape }}</span>
+        <h2 class="avs-verdict__title">{{ section.settings.aotos_name | escape }}</h2>
+        <p class="avs-verdict__text">{{ section.settings.aotos_verdict | escape }}</p>
+      </div>
+      <div class="avs-verdict">
+        <span class="avs-verdict__tag">{{ section.settings.comp_tag | default: 'Alternative' | escape }}</span>
+        <h2 class="avs-verdict__title">{{ section.settings.comp_name | escape }}</h2>
+        <p class="avs-verdict__text">{{ section.settings.comp_verdict | escape }}</p>
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="avs-table-wrap">
+        <table class="avs-table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th class="is-aotos">{{ section.settings.aotos_name | escape }}</th>
+              <th>{{ section.settings.comp_name | escape }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for block in section.blocks -%}
+              <tr {{ block.shopify_attributes }}>
+                <td>{{ block.settings.label | escape }}</td>
+                <td class="is-aotos">{{ block.settings.aotos_value | escape }}</td>
+                <td>{{ block.settings.comp_value | escape }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+
+    <div class="avs-ctas">
+      {%- if section.settings.primary_cta_label != blank and section.settings.primary_cta_url != blank -%}
+        <a href="{{ section.settings.primary_cta_url }}" class="avs-btn avs-btn--primary">{{ section.settings.primary_cta_label | escape }}</a>
+      {%- endif -%}
+      {%- if section.settings.secondary_cta_label != blank and section.settings.secondary_cta_url != blank -%}
+        <a href="{{ section.settings.secondary_cta_url }}" class="avs-btn avs-btn--secondary">{{ section.settings.secondary_cta_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AOTOS VS Competitor",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "2026 Head-to-Head Comparison" },
+    { "type": "text", "id": "heading", "label": "H1 Heading" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" },
+    { "type": "text", "id": "aotos_tag", "label": "AOTOS verdict badge", "default": "AOTOS Pick" },
+    { "type": "text", "id": "aotos_name", "label": "AOTOS model name", "default": "AOTOS FLUX T26 Pro" },
+    { "type": "textarea", "id": "aotos_verdict", "label": "Who should choose AOTOS" },
+    { "type": "text", "id": "comp_tag", "label": "Competitor badge", "default": "Competitor" },
+    { "type": "text", "id": "comp_name", "label": "Competitor name", "default": "Typical Moped-Style Competitor" },
+    { "type": "textarea", "id": "comp_verdict", "label": "Who should choose competitor" },
+    { "type": "text", "id": "primary_cta_label", "label": "Primary CTA label", "default": "Shop FLUX T26 Pro" },
+    { "type": "url", "id": "primary_cta_url", "label": "Primary CTA URL" },
+    { "type": "text", "id": "secondary_cta_label", "label": "Secondary CTA label", "default": "Compare All AOTOS eBikes" },
+    { "type": "url", "id": "secondary_cta_url", "label": "Secondary CTA URL" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 4, "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 4, "default": 64 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top mobile (px)", "min": 0, "max": 100, "step": 4, "default": 36 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom mobile (px)", "min": 0, "max": 100, "step": 4, "default": 44 }
+  ],
+  "blocks": [
+    {
+      "type": "spec_row",
+      "name": "Spec row",
+      "limit": 12,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Spec label" },
+        { "type": "text", "id": "aotos_value", "label": "AOTOS value" },
+        { "type": "text", "id": "comp_value", "label": "Competitor value" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "AOTOS VS Competitor" }]
+}
+{% endschema %}

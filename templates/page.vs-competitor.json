@@ -1,0 +1,151 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "vs_main": {
+      "type": "aotos-vs-competitor",
+      "blocks": {
+        "r1": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Motor Power (Rated / Peak)",
+            "aotos_value": "750W rated / 2,000W peak (BOOST)",
+            "comp_value": "Edit competitor spec"
+          }
+        },
+        "r2": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Max Torque",
+            "aotos_value": "100 Nm",
+            "comp_value": "Edit competitor spec"
+          }
+        },
+        "r3": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Battery & Max Range",
+            "aotos_value": "48V 19Ah (912 Wh) · Up to 55 mi",
+            "comp_value": "Edit competitor spec"
+          }
+        },
+        "r4": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Top Speed",
+            "aotos_value": "28 mph (BOOST)",
+            "comp_value": "Edit competitor spec"
+          }
+        },
+        "r5": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Brakes & Suspension",
+            "aotos_value": "Hydraulic disc · Front hydraulic fork",
+            "comp_value": "Edit competitor spec"
+          }
+        },
+        "r6": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Smart Features",
+            "aotos_value": "1.9\" TFT · NFC Unlock · Wheelie Assist",
+            "comp_value": "Edit competitor spec"
+          }
+        },
+        "r7": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Warranty",
+            "aotos_value": "2-Year Limited Warranty",
+            "comp_value": "Edit competitor spec"
+          }
+        },
+        "r8": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Price",
+            "aotos_value": "$1,899 ($1,799 w/ promo)",
+            "comp_value": "Edit competitor price"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8"
+      ],
+      "settings": {
+        "kicker": "2026 Head-to-Head Comparison",
+        "heading": "AOTOS FLUX T26 Pro vs Competitor",
+        "subheading": "Compare motor power, battery range, brakes, smart features, warranty, and real-world value side by side.",
+        "aotos_tag": "AOTOS Performance Pick",
+        "aotos_name": "AOTOS FLUX T26 Pro",
+        "aotos_verdict": "Choose AOTOS FLUX T26 Pro for 2,000W peak BOOST power, 100 Nm torque, keyless NFC unlock, app-enabled Wheelie Assist, and a 2-year warranty.",
+        "comp_tag": "Alternative",
+        "comp_name": "Competitor Model",
+        "comp_verdict": "Customize this card in the Theme Editor with the exact rider profile who may prefer the alternative model.",
+        "primary_cta_label": "Shop FLUX T26 Pro",
+        "primary_cta_url": "/products/flux-t26-pro",
+        "secondary_cta_label": "Compare All AOTOS eBikes",
+        "secondary_cta_url": "/pages/compare-ebikes",
+        "padding_top": 56,
+        "padding_bottom": 64,
+        "padding_top_mobile": 36,
+        "padding_bottom_mobile": 44
+      }
+    },
+    "vs_faq": {
+      "type": "aotos-flux-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does AOTOS FLUX T26 Pro compare to other moped-style eBikes under $2,000?",
+            "related_product": "",
+            "answer": "<p><a href=\"/products/flux-t26-pro\">FLUX T26 Pro</a> delivers 750W rated / 2,000W peak power in BOOST, 100 Nm torque, a 48V 19Ah battery for up to 55 miles of range, hydraulic disc brakes, NFC unlock, and a 2-year limited warranty. Compare all five FLUX models on our <a href=\"/pages/compare-ebikes\">eBike comparison page</a>.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which AOTOS eBike offers dual suspension and built-in GPS tracking?",
+            "related_product": "",
+            "answer": "<p>Step up to <a href=\"/products/flux-x26-pro\">FLUX X26 Pro</a> for dual hydraulic suspension (front fork + rear shock), a 5.5\" smart TFT cockpit, up to 70 miles of range, built-in 4G + GPS anti-theft tracking, and live TPMS.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "only_collection_handle": "",
+        "enable_faq_schema": true,
+        "faq_title": "Comparison FAQs",
+        "faq_subheading": "Key questions shoppers ask when comparing moped-style electric bikes.",
+        "bg_color": "#f7f7f8",
+        "padding_top": 56,
+        "padding_bottom": 64,
+        "padding_top_mobile": 44,
+        "padding_bottom_mobile": 56
+      }
+    }
+  },
+  "order": [
+    "vs_main",
+    "vs_faq"
+  ]
+}

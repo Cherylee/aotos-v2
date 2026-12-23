@@ -248,12 +248,74 @@
         "padding_top_mobile": 56,
         "padding_bottom_mobile": 72
       }
+    },
+    "riding_scenarios": {
+      "type": "collection-riding-scenarios",
+      "blocks": {
+        "style_1": {
+          "type": "style_card",
+          "settings": {
+            "kicker": "Moped-Style Commuter",
+            "title": "FLUX T26",
+            "meta": "84 lbs · Up to 40 mi · NFC Tap Unlock · Under $1,500",
+            "link_label": "Explore T26",
+            "link_url": "/products/flux-t26"
+          }
+        },
+        "style_2": {
+          "type": "style_card",
+          "settings": {
+            "kicker": "2,000W Street Power",
+            "title": "FLUX T26 Pro",
+            "meta": "2,000W peak · Up to 55 mi · Wheelie Assist · Under $2,000",
+            "link_label": "Explore T26 Pro",
+            "link_url": "/products/flux-t26-pro"
+          }
+        },
+        "style_3": {
+          "type": "style_card",
+          "settings": {
+            "kicker": "All-Terrain Fat-Tire",
+            "title": "FLUX X26",
+            "meta": "Dual hydraulic suspension · 330 lb load · 5.5\" TFT",
+            "link_label": "Explore X26",
+            "link_url": "/products/flux-x26"
+          }
+        },
+        "style_4": {
+          "type": "style_card",
+          "settings": {
+            "kicker": "70-Mile Long Range",
+            "title": "FLUX X26 Pro",
+            "meta": "70 mi range · 2,000W peak · 4G GPS + TPMS",
+            "link_label": "Explore X26 Pro",
+            "link_url": "/products/flux-x26-pro"
+          }
+        }
+      },
+      "block_order": [
+        "style_1",
+        "style_2",
+        "style_3",
+        "style_4"
+      ],
+      "settings": {
+        "only_collection_handle": "smart-electric-bicycle",
+        "heading": "Shop by Riding Style",
+        "subheading": "Pick the moped-style, fat-tire, commuter, or long-range electric bike built for your ride.",
+        "bg_color": "#f7f7f8",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
     }
   },
   "order": [
     "image_banner_HTF3zQ",
     "product-grid",
     "series_compare",
+    "riding_scenarios",
     "collection_faq",
     "why-choose"
   ]
