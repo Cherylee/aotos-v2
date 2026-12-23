@@ -232,6 +232,23 @@
             "value": "Hydraulic disc brakes",
             "variant_values": "Flux X26 Pro: Hydraulic disc brakes\nFlux X26: Hydraulic disc brakes"
           }
+        },
+        "buybox_faq": {
+          "type": "buybox_faq",
+          "settings": {
+            "title": "Quick FAQs",
+            "open_by_default": false,
+            "q_1": "Why choose FLUX X26 over the T26 series?",
+            "a_1": "<p>FLUX X26 gives you a full-size 330 lbs payload frame, dual hydraulic suspension (front fork + rear shock), a 5.5\" smart TFT cockpit, and 750W rated / 1,200W peak power for street and trail comfort.</p>",
+            "q_2": "What is the range and battery charging time?",
+            "a_2": "<p>Up to 50 miles per charge from the removable 48V 18Ah (864 Wh) battery. A full charge takes approximately 7 hours with the included 3.0A charger.</p>",
+            "q_3": "What rider height and terrain is X26 built for?",
+            "a_3": "<p>Fits riders from 5'2\" to 6'7\" (158–201 cm) with a 33.5\" seat height and 104 lbs weight. Built with hydraulic disc brakes for rough city pavement and weekend trail rides.</p>",
+            "q_4": "What shipping, return, and warranty terms apply?",
+            "a_4": "<p>Includes free contiguous US shipping, 30-day returns on unused bikes, a <a href=\"/pages/warranty-policy\">2-Year Limited Warranty</a> on main components, and lifetime customer support.</p>",
+            "footer_label": "Compare all FLUX eBikes",
+            "footer_url": "/pages/compare-ebikes"
+          }
         }
       },
       "block_order": [
@@ -250,6 +267,7 @@
         "dispatch_line",
         "complete_your_ride",
         "perks",
+        "buybox_faq",
         "accordion_box",
         "spec_motor",
         "spec_torque",

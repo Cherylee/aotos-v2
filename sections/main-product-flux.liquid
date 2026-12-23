@@ -732,6 +732,8 @@
               </summary>
               <div class="product-features-accordion__content rte">{{ block.settings.content }}</div>
             </details>
+          {%- when 'buybox_faq' -%}
+            {%- render 'aotos-product-flux-buybox-faq', block: block, section: section -%}
         {%- endcase -%}
       {%- endfor -%}
     </div>
@@ -1058,6 +1060,25 @@
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "richtext", "id": "content", "label": "Content" },
         { "type": "checkbox", "id": "open_by_default", "label": "Open by default", "default": false }
+      ]
+    },
+    {
+      "type": "buybox_faq",
+      "name": "Buy-box FAQ",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Quick FAQs" },
+        { "type": "checkbox", "id": "open_by_default", "label": "Open by default", "default": false },
+        { "type": "text", "id": "q_1", "label": "Question 1" },
+        { "type": "richtext", "id": "a_1", "label": "Answer 1" },
+        { "type": "text", "id": "q_2", "label": "Question 2" },
+        { "type": "richtext", "id": "a_2", "label": "Answer 2" },
+        { "type": "text", "id": "q_3", "label": "Question 3" },
+        { "type": "richtext", "id": "a_3", "label": "Answer 3" },
+        { "type": "text", "id": "q_4", "label": "Question 4" },
+        { "type": "richtext", "id": "a_4", "label": "Answer 4" },
+        { "type": "text", "id": "footer_label", "label": "Footer link label" },
+        { "type": "url", "id": "footer_url", "label": "Footer link URL" }
       ]
     }
   ],

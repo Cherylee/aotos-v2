@@ -1,0 +1,298 @@
+<style>
+  .aotos-buybox-faq {
+    width: 100%;
+    margin-bottom: calc(14 * var(--rem));
+    border: 1px solid #dddddd;
+    border-radius: calc(12 * var(--rem));
+    background: #ffffff;
+    color: #111111;
+    overflow: hidden;
+  }
+
+  .aotos-buybox-faq *,
+  .aotos-buybox-faq *::before,
+  .aotos-buybox-faq *::after {
+    box-sizing: border-box;
+  }
+
+  .aotos-buybox-faq__summary {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--rem));
+    min-height: calc(46 * var(--rem));
+    padding: calc(10 * var(--rem)) calc(14 * var(--rem));
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    background: #fafafa;
+    transition: background 0.16s ease;
+  }
+
+  .aotos-buybox-faq__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .aotos-buybox-faq__summary:hover {
+      background: #f3f3f5;
+    }
+  }
+
+  .aotos-buybox-faq__icon {
+    flex-shrink: 0;
+    width: calc(18 * var(--rem));
+    height: calc(18 * var(--rem));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #111111;
+  }
+
+  .aotos-buybox-faq__icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .aotos-buybox-faq__title {
+    flex: 1;
+    min-width: 0;
+    font-size: calc(13 * var(--rem));
+    font-weight: 600;
+    line-height: 1.3;
+    color: #111111;
+  }
+
+  .aotos-buybox-faq__chevron {
+    flex-shrink: 0;
+    width: calc(16 * var(--rem));
+    height: calc(16 * var(--rem));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #555555;
+    transition: transform 0.2s ease;
+  }
+
+  .aotos-buybox-faq__chevron svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .aotos-buybox-faq[open] > .aotos-buybox-faq__summary {
+    border-bottom: 1px solid #ececef;
+    background: #f7f7f8;
+  }
+
+  .aotos-buybox-faq[open] > .aotos-buybox-faq__summary .aotos-buybox-faq__chevron {
+    transform: rotate(180deg);
+  }
+
+  .aotos-buybox-faq__body {
+    padding: calc(4 * var(--rem)) calc(14 * var(--rem)) calc(10 * var(--rem));
+  }
+
+  .aotos-buybox-faq__item {
+    border-bottom: 1px solid #efefef;
+  }
+
+  .aotos-buybox-faq__item:last-of-type {
+    border-bottom: none;
+  }
+
+  .aotos-buybox-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(10 * var(--rem));
+    padding: calc(10 * var(--rem)) 0;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    font-size: calc(12.5 * var(--rem));
+    font-weight: 600;
+    line-height: 1.38;
+    color: #111111;
+  }
+
+  .aotos-buybox-faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .aotos-buybox-faq__plus {
+    flex-shrink: 0;
+    width: calc(12 * var(--rem));
+    height: calc(12 * var(--rem));
+    color: #666666;
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+
+  .aotos-buybox-faq__item[open] > .aotos-buybox-faq__q .aotos-buybox-faq__plus {
+    transform: rotate(45deg);
+    color: var(--aotos-theme-color, #ff6501);
+  }
+
+  .aotos-buybox-faq__answer {
+    padding: 0 0 calc(10 * var(--rem));
+    font-size: calc(12 * var(--rem));
+    line-height: 1.5;
+    color: #555555;
+  }
+
+  .aotos-buybox-faq__answer p {
+    margin: 0;
+  }
+
+  .aotos-buybox-faq__answer p + p {
+    margin-top: calc(6 * var(--rem));
+  }
+
+  .aotos-buybox-faq__answer a {
+    color: #111111;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .aotos-buybox-faq__answer a:hover {
+      color: var(--aotos-theme-color, #ff6501);
+    }
+  }
+
+  .aotos-buybox-faq__footer {
+    margin-top: calc(6 * var(--rem));
+    padding-top: calc(10 * var(--rem));
+    border-top: 1px solid #efefef;
+  }
+
+  .aotos-buybox-faq__link {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(4 * var(--rem));
+    font-size: calc(12 * var(--rem));
+    font-weight: 600;
+    color: var(--aotos-theme-color, #ff6501);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .aotos-buybox-faq__link:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .aotos-buybox-faq {
+      margin-bottom: 12px;
+      border-radius: 12px;
+    }
+
+    .aotos-buybox-faq__summary {
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 14px;
+    }
+
+    .aotos-buybox-faq__icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .aotos-buybox-faq__title {
+      font-size: 13.5px;
+    }
+
+    .aotos-buybox-faq__chevron {
+      width: 16px;
+      height: 16px;
+    }
+
+    .aotos-buybox-faq__body {
+      padding: 2px 14px 10px;
+    }
+
+    .aotos-buybox-faq__q {
+      gap: 10px;
+      padding: 11px 0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .aotos-buybox-faq__plus {
+      width: 12px;
+      height: 12px;
+    }
+
+    .aotos-buybox-faq__answer {
+      padding: 0 0 11px;
+      font-size: 12.5px;
+      line-height: 1.52;
+    }
+
+    .aotos-buybox-faq__answer p + p {
+      margin-top: 6px;
+    }
+
+    .aotos-buybox-faq__footer {
+      margin-top: 4px;
+      padding-top: 10px;
+    }
+
+    .aotos-buybox-faq__link {
+      gap: 4px;
+      font-size: 12.5px;
+    }
+  }
+</style>
+
+<details class="aotos-buybox-faq" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+  <summary class="aotos-buybox-faq__summary">
+    <span class="aotos-buybox-faq__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M9.6 9.5a2.4 2.4 0 114.2 1.6c-.8.7-1.8 1.2-1.8 2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="16.8" r="1" fill="#ff6501"/>
+      </svg>
+    </span>
+    <span class="aotos-buybox-faq__title">{{ block.settings.title | default: 'Quick FAQs' | escape }}</span>
+    <span class="aotos-buybox-faq__chevron" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none">
+        <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </summary>
+
+  <div class="aotos-buybox-faq__body">
+    {%- for i in (1..4) -%}
+      {%- liquid
+        assign q_key = 'q_' | append: i
+        assign a_key = 'a_' | append: i
+        assign q_text = block.settings[q_key]
+        assign a_html = block.settings[a_key]
+      -%}
+      {%- if q_text != blank and a_html != blank -%}
+        <details class="aotos-buybox-faq__item">
+          <summary class="aotos-buybox-faq__q">
+            <span>{{ q_text | escape }}</span>
+            <svg class="aotos-buybox-faq__plus" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M6 1.5v9M1.5 6h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </summary>
+          <div class="aotos-buybox-faq__answer">{{ a_html }}</div>
+        </details>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if block.settings.footer_label != blank and block.settings.footer_url != blank -%}
+      <div class="aotos-buybox-faq__footer">
+        <a href="{{ block.settings.footer_url }}" class="aotos-buybox-faq__link">
+          <span>{{ block.settings.footer_label | escape }}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</details>
