@@ -21,7 +21,7 @@
           {%- endif -%}
           {%- if bg != blank -%}
             {%- assign bg_h = 1400 | divided_by: bg.aspect_ratio | round -%}
-            <img src="{{ bg | image_url: width: 1400 }}" srcset="{{ bg | image_url: width: 800 }} 800w, {{ bg | image_url: width: 1400 }} 1400w, {{ bg | image_url: width: 1800 }} 1800w" sizes="(max-width: 768px) 100vw, 1100px" width="1400" height="{{ bg_h }}" alt="" loading="lazy">
+            <img src="{{ bg | image_url: width: 1400 }}" srcset="{{ bg | image_url: width: 800 }} 800w, {{ bg | image_url: width: 1400 }} 1400w, {{ bg | image_url: width: 1800 }} 1800w" sizes="(max-width: 768px) 100vw, 1100px" width="1400" height="{{ bg_h }}" alt="{{ bg.alt | default: section.settings.title | default: 'AOTOS FLUX eBike safety certification' | escape }}" loading="lazy">
           {%- endif -%}
         </picture>
       {%- endif -%}
@@ -62,7 +62,7 @@
               {%- endif -%}
               {%- if modal != blank -%}
                 {%- assign modal_h = 1120 | divided_by: modal.aspect_ratio | round -%}
-                <img src="{{ modal | image_url: width: 1120 }}" srcset="{{ modal | image_url: width: 560 }} 560w, {{ modal | image_url: width: 1120 }} 1120w" sizes="(max-width: 768px) 92vw, 720px" width="1120" height="{{ modal_h }}" alt="" loading="lazy">
+                <img src="{{ modal | image_url: width: 1120 }}" srcset="{{ modal | image_url: width: 560 }} 560w, {{ modal | image_url: width: 1120 }} 1120w" sizes="(max-width: 768px) 92vw, 720px" width="1120" height="{{ modal_h }}" alt="{{ modal.alt | default: section.settings.title | default: 'AOTOS safety certification details' | escape }}" loading="lazy">
               {%- endif -%}
             </picture>
           {%- endif -%}

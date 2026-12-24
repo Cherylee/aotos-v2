@@ -1,0 +1,183 @@
+{%- style -%}
+  #CollectionSeoIntro-{{ section.id }} {
+    background: {{ section.settings.bg_color | default: '#ffffff' }};
+    padding-top: calc({{ section.settings.padding_top | default: 48, allow_false: true }} * var(--rem));
+    padding-bottom: calc({{ section.settings.padding_bottom | default: 24, allow_false: true }} * var(--rem));
+    color: #111111;
+  }
+
+  #CollectionSeoIntro-{{ section.id }} .csi-shell {
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: {{ section.settings.align | default: 'left' }};
+  }
+
+  #CollectionSeoIntro-{{ section.id }} .csi-kicker {
+    display: inline-block;
+    margin-bottom: calc(10 * var(--rem));
+    font-size: calc(12 * var(--rem));
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--aotos-theme-color, #ff6501);
+  }
+
+  #CollectionSeoIntro-{{ section.id }} .csi-title {
+    margin: 0 0 calc(12 * var(--rem));
+    font-size: calc(36 * var(--rem));
+    font-weight: 700;
+    line-height: 1.18;
+    color: #111111;
+  }
+
+  #CollectionSeoIntro-{{ section.id }} .csi-body {
+    max-width: calc(780 * var(--rem));
+    font-size: calc(14.5 * var(--rem));
+    line-height: 1.62;
+    color: #555555;
+  }
+
+  #CollectionSeoIntro-{{ section.id }} .csi-body p {
+    margin: 0 0 calc(8 * var(--rem));
+  }
+
+  #CollectionSeoIntro-{{ section.id }} .csi-body a {
+    color: #111111;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #CollectionSeoIntro-{{ section.id }} .csi-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(10 * var(--rem));
+    margin-top: calc(18 * var(--rem));
+  }
+
+  #CollectionSeoIntro-{{ section.id }} .csi-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(36 * var(--rem));
+    padding: 0 calc(16 * var(--rem));
+    border-radius: 999px;
+    border: 1px solid #d9d9de;
+    background: #f7f7f8;
+    color: #111111;
+    font-size: calc(12.5 * var(--rem));
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+
+  @media (hover: hover) {
+    #CollectionSeoIntro-{{ section.id }} .csi-pill:hover {
+      border-color: var(--aotos-theme-color, #ff6501);
+      background: var(--aotos-theme-color, #ff6501);
+      color: #ffffff;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    #CollectionSeoIntro-{{ section.id }} {
+      padding: {{ section.settings.padding_top_mobile | default: 32, allow_false: true }}px 20px {{ section.settings.padding_bottom_mobile | default: 16, allow_false: true }}px;
+    }
+
+    #CollectionSeoIntro-{{ section.id }} .csi-shell {
+      width: 100%;
+    }
+
+    #CollectionSeoIntro-{{ section.id }} .csi-kicker {
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    #CollectionSeoIntro-{{ section.id }} .csi-title {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    #CollectionSeoIntro-{{ section.id }} .csi-body {
+      font-size: 14px;
+    }
+
+    #CollectionSeoIntro-{{ section.id }} .csi-pills {
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    #CollectionSeoIntro-{{ section.id }} .csi-pill {
+      min-height: 36px;
+      padding: 0 14px;
+      font-size: 12.5px;
+    }
+  }
+{%- endstyle -%}
+
+<section id="CollectionSeoIntro-{{ section.id }}" class="csi-section">
+  <div class="csi-shell">
+    {%- if section.settings.kicker != blank -%}
+      <span class="csi-kicker">{{ section.settings.kicker | escape }}</span>
+    {%- endif -%}
+    <h1 class="csi-title">
+      {%- if section.settings.heading != blank -%}
+        {{ section.settings.heading | escape }}
+      {%- else -%}
+        {{ collection.title | escape }}
+      {%- endif -%}
+    </h1>
+    {%- if section.settings.body != blank -%}
+      <div class="csi-body">{{ section.settings.body }}</div>
+    {%- elsif collection.description != blank -%}
+      <div class="csi-body">{{ collection.description }}</div>
+    {%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="csi-pills">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.label != blank and block.settings.url != blank -%}
+            <a href="{{ block.settings.url }}" class="csi-pill" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection SEO Intro",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "AOTOS FLUX Lineup" },
+    { "type": "text", "id": "heading", "label": "Heading (leave blank for collection title)" },
+    { "type": "richtext", "id": "body", "label": "SEO intro copy" },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#ffffff" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 4, "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 80, "step": 4, "default": 24 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top mobile (px)", "min": 0, "max": 80, "step": 4, "default": 32 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom mobile (px)", "min": 0, "max": 60, "step": 4, "default": 16 }
+  ],
+  "blocks": [
+    {
+      "type": "link_pill",
+      "name": "Quick link pill",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "url", "label": "URL" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection SEO Intro" }]
+}
+{% endschema %}

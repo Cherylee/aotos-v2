@@ -39,9 +39,9 @@
               <div class="fxb-experts__media">
                 {%- if cover != blank -%}
                   {%- assign cover_h = 640 | divided_by: cover.aspect_ratio | round -%}
-                  <img src="{{ cover | image_url: width: 640 }}" srcset="{{ cover | image_url: width: 360 }} 360w, {{ cover | image_url: width: 640 }} 640w" sizes="(max-width: 768px) 82vw, 340px" width="640" height="{{ cover_h }}" alt="" loading="lazy">
+                  <img src="{{ cover | image_url: width: 640 }}" srcset="{{ cover | image_url: width: 360 }} 360w, {{ cover | image_url: width: 640 }} 640w" sizes="(max-width: 768px) 82vw, 340px" width="640" height="{{ cover_h }}" alt="{{ cover.alt | default: block.settings.title | default: block.settings.author_name | default: product.title | append: ' review video' | escape }}" loading="lazy">
                 {%- elsif yt_id != blank -%}
-                  <img src="https://img.youtube.com/vi/{{ yt_id }}/hqdefault.jpg" srcset="https://img.youtube.com/vi/{{ yt_id }}/mqdefault.jpg 320w, https://img.youtube.com/vi/{{ yt_id }}/hqdefault.jpg 480w" sizes="(max-width: 768px) 82vw, 340px" width="480" height="360" alt="" loading="lazy">
+                  <img src="https://img.youtube.com/vi/{{ yt_id }}/hqdefault.jpg" srcset="https://img.youtube.com/vi/{{ yt_id }}/mqdefault.jpg 320w, https://img.youtube.com/vi/{{ yt_id }}/hqdefault.jpg 480w" sizes="(max-width: 768px) 82vw, 340px" width="480" height="360" alt="{{ block.settings.title | default: block.settings.author_name | default: product.title | append: ' review video' | escape }}" loading="lazy">
                 {%- endif -%}
                 {%- if yt_id != blank -%}
                   <button type="button" class="fxb-experts__play" data-fxb-yt="{{ yt_id }}" aria-label="{{ block.settings.title | escape }}">
@@ -56,7 +56,7 @@
                 <h3 class="fxb-experts__name">{{ block.settings.title }}</h3>
                 <div class="fxb-experts__author">
                   {%- if author != blank -%}
-                    <img src="{{ author | image_url: width: 64 }}" width="64" height="64" alt="" loading="lazy">
+                    <img src="{{ author | image_url: width: 64 }}" width="64" height="64" alt="{{ author.alt | default: block.settings.author_name | default: 'AOTOS eBike reviewer' | escape }}" loading="lazy">
                   {%- endif -%}
                   <span>{{ block.settings.author_name }}</span>
                 </div>
@@ -78,7 +78,7 @@
               <div class="fxb-experts__media">
                 {%- if cover != blank -%}
                   {%- assign cover_h = 420 | divided_by: cover.aspect_ratio | round -%}
-                  <img src="{{ cover | image_url: width: 420 }}" srcset="{{ cover | image_url: width: 280 }} 280w, {{ cover | image_url: width: 420 }} 420w, {{ cover | image_url: width: 640 }} 640w" sizes="(max-width: 768px) 46vw, 260px" width="420" height="{{ cover_h }}" alt="" loading="lazy">
+                  <img src="{{ cover | image_url: width: 420 }}" srcset="{{ cover | image_url: width: 280 }} 280w, {{ cover | image_url: width: 420 }} 420w, {{ cover | image_url: width: 640 }} 640w" sizes="(max-width: 768px) 46vw, 260px" width="420" height="{{ cover_h }}" alt="{{ cover.alt | default: product.title | append: ' rider showcase' | escape }}" loading="lazy">
                 {%- endif -%}
                 {%- if block.settings.video != blank -%}
                   {% render 'aotos-video', video: block.settings.video, autoplay: false, loop: false, muted: false, preload: 'none' %}

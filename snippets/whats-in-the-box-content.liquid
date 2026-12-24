@@ -362,7 +362,7 @@
 <section class="whats-in-the-box{% if witb_embed %} witb--embed{% endif %}" id="whats-in-the-box-{{ witb_id }}">
   <div class="witb-shell">
     {%- if section.settings.title != blank -%}
-      <h2 class="witb-title aotos-section-title">{{ section.settings.title | escape }}</h2>
+      <h3 class="witb-title aotos-section-title">{{ section.settings.title | escape }}</h3>
     {%- endif -%}
 
     {%- if has_box_cards and section.settings.show_box_tabs != true -%}

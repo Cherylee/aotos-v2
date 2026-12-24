@@ -240,6 +240,23 @@
             "value": "Hydraulic disc brakes",
             "variant_values": "Flux T26: Hydraulic disc brakes"
           }
+        },
+        "buybox_faq": {
+          "type": "buybox_faq",
+          "settings": {
+            "title": "Quick FAQs",
+            "open_by_default": false,
+            "q_1": "What rider height and weight does FLUX T26 fit?",
+            "a_1": "<p>Fits riders from 5'2\" to 6'7\" (158–201 cm) with a 33.0\" seat height and up to 265 lbs (120 kg) max payload on a nimble 84 lbs urban frame.</p>",
+            "q_2": "What is the range and battery charging time?",
+            "a_2": "<p>Up to 40 miles per charge from the removable 48V 14.5Ah (696 Wh) battery. A full charge takes approximately 8 hours with the included charger.</p>",
+            "q_3": "What comes in the box, and is assembly easy?",
+            "a_3": "<p>Arrives mostly pre-assembled with the battery, charger, tools, user manual, and a complimentary under-frame storage bag. Most riders finish setup in 30–45 minutes.</p>",
+            "q_4": "What shipping, return, and warranty terms apply?",
+            "a_4": "<p>Includes free contiguous US shipping, 30-day returns on unused bikes, a <a href=\"/pages/warranty-policy\">2-Year Limited Warranty</a> on main components, and lifetime customer support.</p>",
+            "footer_label": "Compare all FLUX eBikes",
+            "footer_url": "/pages/compare-ebikes"
+          }
         }
       },
       "block_order": [
@@ -259,6 +276,7 @@
         "dispatch_line",
         "complete_your_ride",
         "perks",
+        "buybox_faq",
         "accordion_box",
         "spec_motor",
         "spec_torque",

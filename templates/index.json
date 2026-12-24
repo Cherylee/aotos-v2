@@ -17,7 +17,7 @@
           "settings": {
             "image": "shopify://shop_images/AOTOS_Xmas_Family_T26Pro_HoverDrone_Bow_PC_2060x773_372b47fe-cd4d-4df2-8058-7f02229f7b60.webp",
             "image_mobile": "shopify://shop_images/AOTOS_Xmas_Family_T26Pro_HoverDrone_Bow_Mobile_750x1000_2d94c4c9-1c5b-4d07-8a63-70b5e5466f5c.webp",
-            "image_alt": "",
+            "image_alt": "AOTOS FLUX T26 Pro Electric Bike Holiday Sale Banner",
             "badge": "shopify://shop_images/oui.webp",
             "show_accent": false,
             "accent_color": "theme",
@@ -368,13 +368,15 @@
         "slide_ceJe8k"
       ],
       "custom_css": [
-        "@media (max-width:749px){.sc-hero__slide:has([srcset*=\"bb_1.webp\"]) .sc-hero__inner{transform:translateY(-65px)}}",
-        "@media (max-width:768px){.sc-hero__slide:has([href$=\"flux-x26-pro\"]) .sc-hero__accent,.sc-hero__slide:has(video) .sc-hero__overlay{display:none}}",
-        ".sc-hero__slide:has(picture) .sc-hero__overlay{display:block;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.45) 48%,transparent 72%)}",
-        ".sc-hero__slide:has(picture) .sc-hero__inner{text-shadow:0 2px 10px rgba(0,0,0,.8)}"
+        "@media (max-width: 749px) {.sc-hero__slide:has([srcset*=\"bb_1.webp\"]) .sc-hero__inner {transform: translateY(-65px); }}",
+        "@media (max-width: 768px) {.sc-hero__slide:has([href$=\"flux-x26-pro\"]) .sc-hero__accent, .sc-hero__slide:has(video) .sc-hero__overlay {display: none; }}",
+        ".sc-hero__slide:has(picture) .sc-hero__overlay {display: block; background: linear-gradient( 90deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.45) 48%, transparent 72% );}",
+        ".sc-hero__slide:has(picture) .sc-hero__inner {text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);}"
       ],
       "name": "Safety Certified Hero",
       "settings": {
+        "seo_h1": "AOTOS FLUX Electric Bikes — Smart Moped-Style & Fat-Tire eBikes",
+        "use_h1_for_slide": true,
         "height": "adapt",
         "height_mobile": "adapt",
         "content_mobile": "center",
@@ -492,7 +494,7 @@
           "settings": {
             "video": "shopify://files/videos/AOTOS_Homepage_Desktop.mp4",
             "video_mobile": "shopify://files/videos/AOTOS_Homepage_Mobile.mp4",
-            "image_alt": "",
+            "image_alt": "AOTOS FLUX T26 Pro Electric Bike with Mini Drone Video",
             "show_accent": false,
             "accent_color": "theme",
             "eyebrow": "RIDE IT. CAPTURE IT.",
@@ -550,6 +552,8 @@
       ],
       "name": "Safety Certified Hero",
       "settings": {
+        "seo_h1": "",
+        "use_h1_for_slide": true,
         "height": "700",
         "height_mobile": "1000",
         "content_mobile": "center",

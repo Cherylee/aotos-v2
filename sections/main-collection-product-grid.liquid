@@ -771,9 +771,9 @@
         <form class="facets-vertical-form" id="FacetSortForm">
           <div class="facet-filters sorting caption">
             <div class="facet-filters__field">
-              <h2 class="facet-filters__label caption-large text-body">
+              <div class="facet-filters__label caption-large text-body">
                 <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
-              </h2>
+              </div>
               <div class="select">
                 {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
                 <select
@@ -801,7 +801,7 @@
           </div>
 
           <div class="product-count-vertical light" role="status">
-            <h2 class="product-count__text text-body">
+            <div class="product-count__text text-body">
               <span id="ProductCountDesktop">
                 {%- if collection.results_count -%}
                   {{
@@ -817,7 +817,7 @@
                   }}
                 {%- endif -%}
               </span>
-            </h2>
+            </div>
             {%- render 'loading-spinner' -%}
           </div>
         </form>
@@ -836,7 +836,7 @@
           data-id="{{ section.id }}"
         >
           <nav class="aotos-collection-cats" aria-label="Categories">
-            <h2 class="aotos-collection-cats__title">Categories</h2>
+            <p class="aotos-collection-cats__title">Categories</p>
             <ul class="aotos-collection-cats__list" id="AotosCollectionCats-{{ section.id }}">
               {%- if collections.all != blank -%}
                 <li>
