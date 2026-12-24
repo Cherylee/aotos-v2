@@ -1,0 +1,279 @@
+{{ 'support-center-hub.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'support-center-hub.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign faq_count = 0
+  assign has_related = false
+  for block in section.blocks
+    if block.type == 'faq_item'
+      assign faq_count = faq_count | plus: 1
+    elsif block.type == 'related_link'
+      assign has_related = true
+    endif
+  endfor
+-%}
+
+<div class="sup-v1" id="sup-hub-faq-{{ section.id }}">
+  <section
+    class="sup-v1__sec"
+    id="v1-faq"
+    aria-labelledby="sup-faq-heading"
+    style="--sup-pt: {{ section.settings.padding_top | default: 64, allow_false: true }}; --sup-pb: {{ section.settings.padding_bottom | default: 64, allow_false: true }}; --sup-pt-m: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }}; --sup-pb-m: {{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }};"
+  >
+    <div class="sup-v1__wrap">
+      <div class="sup-v1__sec-head">
+        <div>
+          {%- if section.settings.title != blank -%}
+            <h2 class="sup-v1__h2" id="sup-faq-heading">{{ section.settings.title | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.subtitle != blank -%}
+            <p class="sup-v1__sec-sub">{{ section.settings.subtitle | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="sup-v1__faq-bar">
+        <div class="sup-v1__faq-tabs" role="group" aria-label="{{ section.settings.filter_aria_label | default: 'Filter FAQ category' | escape }}">
+          <button type="button" class="sup-v1__faq-tab is-active" data-faq-cat-btn="all" aria-pressed="true">
+            {{ section.settings.cat_all_label | default: 'All' | escape }} ({{ faq_count }})
+          </button>
+          <button type="button" class="sup-v1__faq-tab" data-faq-cat-btn="orders" aria-pressed="false">
+            {{ section.settings.cat_orders_label | default: 'Orders & Shipping' | escape }}
+          </button>
+          <button type="button" class="sup-v1__faq-tab" data-faq-cat-btn="warranty" aria-pressed="false">
+            {{ section.settings.cat_warranty_label | default: 'Warranty & Returns' | escape }}
+          </button>
+          <button type="button" class="sup-v1__faq-tab" data-faq-cat-btn="setup" aria-pressed="false">
+            {{ section.settings.cat_setup_label | default: 'Setup & App' | escape }}
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="sup-v1__toggle-all"
+          commandfor="sup-faq-accordion"
+          command="--toggle-all"
+          data-sup-toggle-all
+          aria-expanded="false"
+        >
+          <span class="sup-lbl-expand">{{ section.settings.expand_label | default: 'Expand all' | escape }}</span>
+          <span class="sup-lbl-collapse">{{ section.settings.collapse_label | default: 'Collapse all' | escape }}</span>
+        </button>
+      </div>
+
+      <div class="sup-v1__faq-list" id="sup-faq-accordion">
+        {%- assign faq_idx = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'faq_item' -%}
+            {%- liquid
+              assign faq_idx = faq_idx | plus: 1
+              assign cat = block.settings.category | default: 'setup'
+              case cat
+                when 'orders'
+                  assign cat_label = section.settings.cat_orders_label | default: 'Orders & Shipping'
+                when 'warranty'
+                  assign cat_label = section.settings.cat_warranty_label | default: 'Warranty & Returns'
+                else
+                  assign cat_label = section.settings.cat_setup_label | default: 'Setup & App'
+              endcase
+            -%}
+            <details
+              class="sup-v1__faq-item"
+              id="faq-{{ faq_idx }}"
+              data-faq-item
+              data-faq-cat="{{ cat }}"
+              data-faq-cat-label="{{ cat_label | escape }}"
+              {{ block.shopify_attributes }}
+            >
+              <summary>{{ block.settings.question | escape }}</summary>
+              <div class="sup-v1__faq-body">{{ block.settings.answer }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if has_related -%}
+        <nav class="sup-v1__related" aria-label="{{ section.settings.related_aria_label | default: 'Related products and policies' | escape }}">
+          {%- if section.settings.related_label != blank -%}
+            <strong>{{ section.settings.related_label | escape }}</strong>
+          {%- endif -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'related_link' and block.settings.label != blank -%}
+              <a href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Support Hub FAQs",
+  "tag": "section",
+  "class": "section-support-hub-faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Heading",
+      "default": "AOTOS eBike Support FAQs"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "Clear answers on U.S. shipping, order tracking, 30-day returns, 2-year warranty, assembly, and Class 2 legality."
+    },
+    {
+      "type": "header",
+      "content": "Category Tabs"
+    },
+    {
+      "type": "text",
+      "id": "filter_aria_label",
+      "label": "Filter Group ARIA Label",
+      "default": "Filter FAQ category"
+    },
+    {
+      "type": "text",
+      "id": "cat_all_label",
+      "label": "Tab: All",
+      "default": "All"
+    },
+    {
+      "type": "text",
+      "id": "cat_orders_label",
+      "label": "Tab: Orders & Shipping",
+      "default": "Orders & Shipping"
+    },
+    {
+      "type": "text",
+      "id": "cat_warranty_label",
+      "label": "Tab: Warranty & Returns",
+      "default": "Warranty & Returns"
+    },
+    {
+      "type": "text",
+      "id": "cat_setup_label",
+      "label": "Tab: Setup & App",
+      "default": "Setup & App"
+    },
+    {
+      "type": "text",
+      "id": "expand_label",
+      "label": "Expand All Label",
+      "default": "Expand all"
+    },
+    {
+      "type": "text",
+      "id": "collapse_label",
+      "label": "Collapse All Label",
+      "default": "Collapse all"
+    },
+    {
+      "type": "header",
+      "content": "Related Links"
+    },
+    {
+      "type": "text",
+      "id": "related_label",
+      "label": "Related Links Heading",
+      "default": "Related Links:"
+    },
+    {
+      "type": "text",
+      "id": "related_aria_label",
+      "label": "Related Links ARIA Label",
+      "default": "Related products and policies"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Padding Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "limit": 30,
+      "settings": [
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "options": [
+            { "value": "orders", "label": "Orders & Shipping" },
+            { "value": "warranty", "label": "Warranty & Returns" },
+            { "value": "setup", "label": "Setup & App" }
+          ],
+          "default": "setup"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "When will my order ship?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Orders are typically processed within 1–2 business days.</p>"
+        }
+      ]
+    },
+    {
+      "type": "related_link",
+      "name": "Related Link",
+      "limit": 10,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Link Text", "default": "FLUX T26 Pro" },
+        { "type": "url", "id": "url", "label": "URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Support Hub FAQs"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,252 @@
+{{ 'support-center-hub.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'support-center-hub.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign hero_img = section.settings.image_desktop
+  assign hero_img_mob = section.settings.image_mobile | default: hero_img
+-%}
+
+<div class="sup-v1" id="sup-hub-hero-{{ section.id }}">
+  <section class="sup-v1__hero" aria-label="{{ section.settings.hero_aria_label | default: 'AOTOS Support Center search' | escape }}">
+    {%- if hero_img != blank or hero_img_mob != blank -%}
+      <div class="sup-v1__hero-media">
+        <picture>
+          {%- if hero_img_mob != blank -%}
+            <source
+              media="(max-width: 768px)"
+              srcset="{{ hero_img_mob | image_url: width: 750 }} 750w, {{ hero_img_mob | image_url: width: 1100 }} 1100w, {{ hero_img_mob | image_url: width: 1600 }} 1600w"
+              sizes="100vw"
+            >
+          {%- endif -%}
+          {%- if hero_img != blank -%}
+            <img
+              src="{{ hero_img | image_url: width: 1500 }}"
+              srcset="{{ hero_img | image_url: width: 960 }} 960w, {{ hero_img | image_url: width: 1500 }} 1500w, {{ hero_img | image_url: width: 1920 }} 1920w"
+              sizes="100vw"
+              width="1500"
+              height="{{ 1500 | divided_by: hero_img.aspect_ratio | round }}"
+              alt="{{ section.settings.image_alt | default: section.settings.title | escape }}"
+              loading="eager"
+              fetchpriority="high"
+            >
+          {%- endif -%}
+        </picture>
+      </div>
+    {%- endif -%}
+
+    <div class="sup-v1__hero-inner">
+      {%- if section.settings.crumb_home_label != blank or section.settings.crumb_current_label != blank -%}
+        <nav class="sup-v1__crumb" aria-label="Breadcrumb">
+          {%- if section.settings.crumb_home_label != blank -%}
+            <a href="{{ section.settings.crumb_home_url | default: '/' }}">{{ section.settings.crumb_home_label | escape }}</a>
+            <span aria-hidden="true">/</span>
+          {%- endif -%}
+          <span aria-current="page">{{ section.settings.crumb_current_label | default: 'Support Center' | escape }}</span>
+        </nav>
+      {%- endif -%}
+
+      <div class="sup-v1__hero-copy">
+        {%- if section.settings.title != blank -%}
+          <h1 class="sup-v1__hero-h1">{{ section.settings.title | escape }}</h1>
+        {%- endif -%}
+        {%- if section.settings.subtitle != blank -%}
+          <p class="sup-v1__hero-sub">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+
+        <div class="sup-v1__search-wrap" data-global-search-wrap>
+          <div class="sup-v1__search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input
+              type="search"
+              data-global-search
+              placeholder="{{ section.settings.search_placeholder | default: 'Search manuals, E07, battery, or warranty...' | escape }}"
+              aria-label="{{ section.settings.search_aria_label | default: 'Search AOTOS support resources' | escape }}"
+            >
+          </div>
+          <div class="sup-v1__sr-panel" data-global-results hidden role="region" aria-label="Search results"></div>
+        </div>
+
+        {%- assign has_quick_links = false -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'quick_link' and block.settings.label != blank -%}
+            {%- assign has_quick_links = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if has_quick_links -%}
+          <div class="sup-v1__hero-links">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'quick_link' and block.settings.label != blank -%}
+                <a
+                  href="{{ block.settings.url | default: '#' }}"
+                  class="sup-v1__hero-link"
+                  {% if block.settings.jump_mt != blank %}data-jump-mt="{{ block.settings.jump_mt | escape }}"{% endif %}
+                  {{ block.shopify_attributes }}
+                >{{ block.settings.label | escape }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- assign has_trust_items = false -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'trust_item' and block.settings.text != blank -%}
+        {%- assign has_trust_items = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if has_trust_items -%}
+      <div class="sup-v1__hero-trust">
+        <div class="sup-v1__wrap sup-v1__trust-row">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'trust_item' and block.settings.text != blank -%}
+              <span class="sup-v1__trust-item" {{ block.shopify_attributes }}>
+                <span class="sup-v1__trust-mark" aria-hidden="true"></span>
+                <span>{{ block.settings.text | escape }}</span>
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Support Hub Hero",
+  "tag": "section",
+  "class": "section-support-hub-hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop Hero Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Hero Image Alt Text",
+      "default": "AOTOS FLUX electric bikes riding on urban street"
+    },
+    {
+      "type": "text",
+      "id": "hero_aria_label",
+      "label": "Section ARIA Label",
+      "default": "AOTOS Support Center search"
+    },
+    {
+      "type": "text",
+      "id": "crumb_home_label",
+      "label": "Breadcrumb Home Label",
+      "default": "Home"
+    },
+    {
+      "type": "url",
+      "id": "crumb_home_url",
+      "label": "Breadcrumb Home Link"
+    },
+    {
+      "type": "text",
+      "id": "crumb_current_label",
+      "label": "Breadcrumb Current Label",
+      "default": "Support Center"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Heading (H1)",
+      "default": "AOTOS Support Center"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Official eBike & scooter user manuals (PDF), battery charging guides, E01–E29 error code troubleshooting, and warranty support."
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder",
+      "default": "Search manuals, E07, battery, or warranty..."
+    },
+    {
+      "type": "text",
+      "id": "search_aria_label",
+      "label": "Search ARIA Label",
+      "default": "Search AOTOS support resources"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quick_link",
+      "name": "Quick Jump Link",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link Text",
+          "default": "User Manuals"
+        },
+        {
+          "type": "text",
+          "id": "url",
+          "label": "Target URL or Anchor",
+          "default": "#v1-manuals"
+        },
+        {
+          "type": "select",
+          "id": "jump_mt",
+          "label": "Auto-switch Maintenance Tab",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "battery", "label": "Battery & Charging" },
+            { "value": "errors", "label": "Error Codes" }
+          ],
+          "default": ""
+        }
+      ]
+    },
+    {
+      "type": "trust_item",
+      "name": "Trust Bar Item",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Trust Text",
+          "default": "U.S. Local Support"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Support Hub Hero",
+      "blocks": [
+        { "type": "quick_link", "settings": { "label": "User Manuals", "url": "#v1-manuals", "jump_mt": "" } },
+        { "type": "quick_link", "settings": { "label": "Battery & Charging", "url": "#v1-maintenance", "jump_mt": "battery" } },
+        { "type": "quick_link", "settings": { "label": "Error Codes E01–E29", "url": "#v1-maintenance", "jump_mt": "errors" } },
+        { "type": "quick_link", "settings": { "label": "FAQs", "url": "#v1-faq", "jump_mt": "" } },
+        { "type": "trust_item", "settings": { "text": "U.S. Local Support" } },
+        { "type": "trust_item", "settings": { "text": "2-Year eBike Warranty" } },
+        { "type": "trust_item", "settings": { "text": "Official PDF Manuals" } },
+        { "type": "trust_item", "settings": { "text": "24H Business Response" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,168 @@
+{{ 'support-center-hub.css' | asset_url | stylesheet_tag }}
+
+<div class="sup-v1" id="sup-hub-handoff-{{ section.id }}">
+  <section
+    class="sup-v1__handoff-band"
+    aria-labelledby="v1-handoff-h2-{{ section.id }}"
+    style="--sup-pt: {{ section.settings.padding_top | default: 52, allow_false: true }}; --sup-pb: {{ section.settings.padding_bottom | default: 64, allow_false: true }}; --sup-pt-m: {{ section.settings.padding_top_mobile | default: 72, allow_false: true }}; --sup-pb-m: {{ section.settings.padding_bottom_mobile | default: 120, allow_false: true }};"
+  >
+    <div class="sup-v1__wrap">
+      <div class="sup-v1__handoff-card">
+        <div>
+          {%- if section.settings.title != blank -%}
+            <h2 id="v1-handoff-h2-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.description != blank -%}
+            <p>{{ section.settings.description | escape }}</p>
+          {%- endif -%}
+          {%- if section.blocks.size > 0 -%}
+            <div class="sup-v1__handoff-meta">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'meta_item' and block.settings.text != blank -%}
+                  <span {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="sup-v1__handoff-actions">
+          {%- if section.settings.primary_label != blank -%}
+            <a href="{{ section.settings.primary_url | default: '/pages/contact' }}" class="sup-v1__btn-primary">
+              {{ section.settings.primary_label | escape }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M9 7h8v8"/>
+              </svg>
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.email != blank or section.settings.phone != blank -%}
+            <div class="sup-v1__direct-links">
+              {%- if section.settings.email != blank -%}
+                <a href="mailto:{{ section.settings.email | escape }}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                  <span>{{ section.settings.email | escape }}</span>
+                </a>
+              {%- endif -%}
+              {%- if section.settings.phone != blank -%}
+                <a href="tel:{{ section.settings.phone | escape }}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+                  </svg>
+                  <span>{{ section.settings.phone | escape }}</span>
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Support Hub Contact CTA",
+  "tag": "section",
+  "class": "section-support-hub-handoff",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Still Need AOTOS Customer Support?"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Reach our U.S. support team on the Contact page for order changes, warranty claims, replacement parts, or persistent display error codes."
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary Button Label",
+      "default": "Contact Support"
+    },
+    {
+      "type": "url",
+      "id": "primary_url",
+      "label": "Primary Button URL"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Support Email",
+      "default": "support@aotos.com"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Support Phone",
+      "default": "888-330-3799"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Padding Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 120
+    }
+  ],
+  "blocks": [
+    {
+      "type": "meta_item",
+      "name": "Service Meta Item",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Mon–Fri, 9:00 AM–6:00 PM ET" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Support Hub Contact CTA",
+      "blocks": [
+        { "type": "meta_item", "settings": { "text": "Mon–Fri, 9:00 AM–6:00 PM ET" } },
+        { "type": "meta_item", "settings": { "text": "Within 24 business hours" } },
+        { "type": "meta_item", "settings": { "text": "U.S. Warehouse" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

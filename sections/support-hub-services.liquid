@@ -1,0 +1,187 @@
+{{ 'support-center-hub.css' | asset_url | stylesheet_tag }}
+
+<div class="sup-v1" id="sup-hub-services-{{ section.id }}">
+  <section
+    class="sup-v1__services-band"
+    aria-label="{{ section.settings.aria_label | default: 'AOTOS owner services' | escape }}"
+    style="--sup-pt: {{ section.settings.padding_top | default: 30, allow_false: true }}; --sup-pb: {{ section.settings.padding_bottom | default: 30, allow_false: true }}; --sup-pt-m: {{ section.settings.padding_top_mobile | default: 40, allow_false: true }}; --sup-pb-m: {{ section.settings.padding_bottom_mobile | default: 40, allow_false: true }};"
+  >
+    <div class="sup-v1__wrap">
+      <div class="sup-v1__services">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'service_card' -%}
+            <a href="{{ block.settings.url | default: '#' }}" class="sup-v1__svc" {{ block.shopify_attributes }}>
+              <span class="sup-v1__svc-head">
+                {%- case block.settings.icon -%}
+                  {%- when 'warranty' -%}
+                    <svg viewBox="0 0 28 28" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 25s9-4.5 9-11.2V6.3L14 3 5 6.3v7.5C5 20.5 14 25 14 25Z" stroke="#111215"/>
+                      <path d="m10.2 14 2.6 2.6 5.2-5.4" stroke="#ff6501" stroke-width="2"/>
+                    </svg>
+                  {%- when 'returns' -%}
+                    <svg viewBox="0 0 28 28" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 14a9 9 0 1 0 3.2-6.9L5 10" stroke="#111215"/>
+                      <path d="M5 4.5V10h5.5" stroke="#ff6501" stroke-width="1.9"/>
+                    </svg>
+                  {%- when 'dealer' -%}
+                    <svg viewBox="0 0 28 28" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22.5 12c0 6.8-8.5 13-8.5 13S5.5 18.8 5.5 12a8.5 8.5 0 0 1 17 0Z" stroke="#111215"/>
+                      <circle cx="14" cy="12" r="3.2" stroke="#ff6501" stroke-width="1.9"/>
+                    </svg>
+                  {%- else -%}
+                    <svg viewBox="0 0 28 28" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M24 9.5a2 2 0 0 0-1-1.7l-8-4.5a2 2 0 0 0-2 0l-8 4.5A2 2 0 0 0 4 9.5v9a2 2 0 0 0 1 1.7l8 4.5a2 2 0 0 0 2 0l8-4.5a2 2 0 0 0 1-1.7Z" stroke="#111215"/>
+                      <path d="m4.5 8.5 9.5 5.3 9.5-5.3" stroke="#111215"/>
+                      <path d="M14 25V13.8" stroke="#111215"/>
+                      <circle cx="20.5" cy="18.5" r="2.2" stroke="#ff6501" fill="#fff"/>
+                    </svg>
+                {%- endcase -%}
+                <svg class="sup-v1__svc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"/><path d="M9 7h8v8"/>
+                </svg>
+              </span>
+              <span class="sup-v1__svc-body">
+                <strong>{{ block.settings.title | escape }}</strong>
+                <span class="sup-v1__svc-desc">{{ block.settings.description | escape }}</span>
+              </span>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Support Hub Services",
+  "tag": "section",
+  "class": "section-support-hub-services",
+  "settings": [
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Section ARIA Label",
+      "default": "AOTOS owner services"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Padding Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service_card",
+      "name": "Service Card",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "tracking", "label": "Order Tracking" },
+            { "value": "warranty", "label": "Warranty Shield" },
+            { "value": "returns", "label": "Returns Arrow" },
+            { "value": "dealer", "label": "Dealer Pin" }
+          ],
+          "default": "tracking"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Order Tracking"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Check live carrier updates with your order or tracking number."
+        },
+        {
+          "type": "text",
+          "id": "url",
+          "label": "Link URL",
+          "default": "/apps/17TRACK"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Support Hub Services",
+      "blocks": [
+        {
+          "type": "service_card",
+          "settings": {
+            "icon": "tracking",
+            "title": "Order Tracking",
+            "description": "Check live carrier updates with your order or tracking number.",
+            "url": "/apps/17TRACK"
+          }
+        },
+        {
+          "type": "service_card",
+          "settings": {
+            "icon": "warranty",
+            "title": "2-Year Warranty",
+            "description": "Review coverage terms for eBike frames, motors, batteries & parts.",
+            "url": "/pages/warranty-policy"
+          }
+        },
+        {
+          "type": "service_card",
+          "settings": {
+            "icon": "returns",
+            "title": "30-Day Returns",
+            "description": "Eligibility rules, return shipping steps, and refund timelines.",
+            "url": "/pages/return-refund-policy"
+          }
+        },
+        {
+          "type": "service_card",
+          "settings": {
+            "icon": "dealer",
+            "title": "Dealer Locator",
+            "description": "Find nearby authorized AOTOS dealers for service and test rides.",
+            "url": "/pages/find-a-dealer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

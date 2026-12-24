@@ -1,0 +1,506 @@
+{{ 'support-center-hub.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'support-center-hub.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign err_count = 0
+  for block in section.blocks
+    if block.type == 'error_code' and block.settings.code != blank
+      assign err_count = err_count | plus: 1
+    endif
+  endfor
+-%}
+
+<div class="sup-v1" id="sup-hub-maintenance-{{ section.id }}">
+  <section
+    class="sup-v1__sec sup-v1__sec--tint"
+    id="v1-maintenance"
+    aria-labelledby="v1-mt-h2-{{ section.id }}"
+    style="--sup-pt: {{ section.settings.padding_top | default: 64, allow_false: true }}; --sup-pb: {{ section.settings.padding_bottom | default: 64, allow_false: true }}; --sup-pt-m: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }}; --sup-pb-m: {{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }};"
+  >
+    <div class="sup-v1__wrap">
+      <div class="sup-v1__sec-head">
+        <div>
+          {%- if section.settings.title != blank -%}
+            <h2 class="sup-v1__h2" id="v1-mt-h2-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.subtitle != blank -%}
+            <p class="sup-v1__sec-sub">{{ section.settings.subtitle | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- capture default_ctx -%}The Battery & E01–E29 guide below applies to FLUX T26 / X26 e-bikes. Viewing {model}.{%- endcapture -%}
+      {%- assign ctx_tpl = section.settings.context_template | default: default_ctx -%}
+      <div
+        class="sup-v1__context-note"
+        data-ebike-context-note
+        data-context-template="{{ ctx_tpl | escape }}"
+        hidden
+      >
+        <span data-ebike-context-text></span>
+        <span class="sup-v1__context-actions">
+          <a href="#" target="_blank" rel="noopener" data-ebike-context-manual>Open PDF</a>
+          <button type="button" data-ebike-context-reset>{{ section.settings.context_reset_label | default: 'Show All Models' | escape }}</button>
+        </span>
+      </div>
+
+      <div class="sup-v1__mt-tabs" role="tablist" aria-label="{{ section.settings.tablist_aria_label | default: 'Maintenance categories' | escape }}">
+        <button
+          type="button"
+          class="sup-v1__mt-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-mt-tab="battery"
+        >
+          {{ section.settings.tab_battery_label | default: 'Batteries and Charging' | escape }}
+        </button>
+        <button
+          type="button"
+          class="sup-v1__mt-tab"
+          role="tab"
+          aria-selected="false"
+          data-mt-tab="errors"
+        >
+          {{ section.settings.tab_errors_label | default: 'Error Codes & Troubleshooting' | escape }}
+          {%- if section.settings.tab_errors_meta != blank -%}
+            <span class="sup-v1__mt-tab-meta">{{ section.settings.tab_errors_meta | escape }}</span>
+          {%- endif -%}
+        </button>
+      </div>
+
+      <!-- Panel: Battery -->
+      <div data-mt-panel="battery" role="tabpanel">
+        {%- assign has_steps = false -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'charging_step' -%}
+            {%- assign has_steps = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if has_steps -%}
+          <div class="sup-v1__seq" aria-label="{{ section.settings.seq_aria_label | default: 'Safe eBike charging sequence' | escape }}">
+            {%- assign step_num = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'charging_step' -%}
+                {%- assign step_num = step_num | plus: 1 -%}
+                <div class="sup-v1__step" {{ block.shopify_attributes }}>
+                  <span class="sup-v1__step-num">{{ block.settings.number | default: step_num | escape }}</span>
+                  <strong>{{ block.settings.title | escape }}</strong>
+                  <span class="sup-v1__step-desc">{{ block.settings.description | escape }}</span>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="sup-v1__bat-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'battery_card' -%}
+              {%- assign card_id = block.settings.card_id | default: block.id | handleize -%}
+              <article
+                class="sup-v1__bat-card"
+                id="{{ card_id }}"
+                data-bat-card
+                data-search-meta="{{ section.settings.tab_battery_label | default: 'Battery & Charging' | escape }}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="sup-v1__bat-head">
+                  {%- case block.settings.icon -%}
+                    {%- when 'thermometer' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z" stroke="#111215"/>
+                        <circle cx="11.5" cy="17.5" r="1.6" fill="#ff6501" stroke="none"/>
+                        <path d="M11.5 10v6" stroke="#ff6501"/>
+                      </svg>
+                    {%- when 'clock' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" stroke="#111215"/>
+                        <path d="M12 7v5l3.2 2" stroke="#ff6501" stroke-width="1.9"/>
+                      </svg>
+                    {%- when 'lock' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="11" width="16" height="10" rx="2" stroke="#111215"/>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#111215"/>
+                        <circle cx="12" cy="16" r="1.4" fill="#ff6501" stroke="none"/>
+                      </svg>
+                    {%- else -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="7" width="17" height="10" rx="2" stroke="#111215"/>
+                        <path d="M22 10.5v3" stroke="#111215"/>
+                        <path d="m10.8 9.2-2.4 3.1h3l-1 2.5" stroke="#ff6501" stroke-width="1.9"/>
+                      </svg>
+                  {%- endcase -%}
+                  <h3>{{ block.settings.title | escape }}</h3>
+                </div>
+                {%- if block.settings.body != blank -%}
+                  {{ block.settings.body }}
+                {%- endif -%}
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if section.settings.safety_left != blank or section.settings.safety_right != blank -%}
+          <div class="sup-v1__safety">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0Z" stroke="#111215"/>
+              <path d="M12 9v4.5" stroke="#ff6501" stroke-width="2"/>
+              <circle cx="12" cy="17" r="1" fill="#ff6501" stroke="none"/>
+            </svg>
+            <div>{{ section.settings.safety_left }}</div>
+            <div>{{ section.settings.safety_right }}</div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Panel: Error Codes -->
+      <div data-mt-panel="errors" role="tabpanel" hidden>
+        <div class="sup-v1__err-toolbar">
+          <div class="sup-v1__filter-tabs" role="group" aria-label="{{ section.settings.err_filter_aria_label | default: 'Filter error codes by category' | escape }}">
+            <button type="button" class="sup-v1__filter-btn is-active" data-err-cat-btn="all" aria-pressed="true">
+              {{ section.settings.filter_all_label | default: 'All Codes' | escape }} ({{ err_count }})
+            </button>
+            <button type="button" class="sup-v1__filter-btn" data-err-cat-btn="battery" aria-pressed="false">
+              {{ section.settings.filter_battery_label | default: 'Battery & Charging' | escape }}
+            </button>
+            <button type="button" class="sup-v1__filter-btn" data-err-cat-btn="motor" aria-pressed="false">
+              {{ section.settings.filter_motor_label | default: 'Motor & Controller' | escape }}
+            </button>
+            <button type="button" class="sup-v1__filter-btn" data-err-cat-btn="controls" aria-pressed="false">
+              {{ section.settings.filter_controls_label | default: 'Throttle & Brakes' | escape }}
+            </button>
+            <button type="button" class="sup-v1__filter-btn" data-err-cat-btn="comms" aria-pressed="false">
+              {{ section.settings.filter_comms_label | default: 'Comms & Sensors' | escape }}
+            </button>
+          </div>
+          <input
+            type="search"
+            class="sup-v1__err-search"
+            data-err-search
+            placeholder="{{ section.settings.search_placeholder | default: 'Filter code or issue (e.g. E07, BMS)' | escape }}"
+            aria-label="{{ section.settings.search_aria_label | default: 'Filter error codes' | escape }}"
+          >
+        </div>
+
+        {%- assign has_quick_tips = false -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'quick_tip' and block.settings.text != blank -%}
+            {%- assign has_quick_tips = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if has_quick_tips -%}
+          <div class="sup-v1__quickbar">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'quick_tip' and block.settings.text != blank -%}
+                <div class="sup-v1__quickchip" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="sup-v1__err-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'error_code' and block.settings.code != blank -%}
+              {%- liquid
+                assign cat = block.settings.category | default: 'battery'
+                case cat
+                  when 'motor'
+                    assign cat_tag = 'Motor'
+                    assign cat_meta = section.settings.filter_motor_label | default: 'Motor & Controller'
+                  when 'controls'
+                    assign cat_tag = 'Controls'
+                    assign cat_meta = section.settings.filter_controls_label | default: 'Throttle & Brakes'
+                  when 'comms'
+                    assign cat_tag = 'Comms'
+                    assign cat_meta = section.settings.filter_comms_label | default: 'Comms & Sensors'
+                  else
+                    assign cat_tag = 'Battery'
+                    assign cat_meta = section.settings.filter_battery_label | default: 'Battery & Charging'
+                endcase
+              -%}
+              <article
+                class="sup-v1__err-row"
+                id="err-{{ block.settings.code | escape }}"
+                data-err-item
+                data-err-cat="{{ cat }}"
+                data-err-cat-label="{{ cat_meta | escape }}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="sup-v1__err-head">
+                  <span class="sup-v1__code">{{ block.settings.code | escape }}</span>
+                  <strong class="sup-v1__err-name">{{ block.settings.name | escape }}</strong>
+                  <span class="sup-v1__err-cat-tag">{{ cat_tag | escape }}</span>
+                </div>
+                {%- if block.settings.fix != blank -%}
+                  <p class="sup-v1__err-fix">{{ block.settings.fix | escape }}</p>
+                {%- endif -%}
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <p class="sup-v1__empty" data-err-empty hidden>
+          {{ section.settings.empty_text | default: 'No matching error code found. Try E01, E07, E14, or clear the filter.' | escape }}
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Support Hub Maintenance",
+  "tag": "section",
+  "class": "section-support-hub-maintenance",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Heading",
+      "default": "eBike Battery Care & Display Error Codes (E01–E29)"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "Essential charging sequence, winter storage care, and fault diagnostics for FLUX T26, T26 Pro, X26, and X26 Pro electric bikes."
+    },
+    {
+      "type": "header",
+      "content": "Non-eBike Context Banner"
+    },
+    {
+      "type": "text",
+      "id": "context_template",
+      "label": "Context Note Template ({model})",
+      "default": "The Battery & E01–E29 guide below applies to FLUX T26 / X26 e-bikes. Viewing {model}."
+    },
+    {
+      "type": "text",
+      "id": "context_reset_label",
+      "label": "Reset Button Label",
+      "default": "Show All Models"
+    },
+    {
+      "type": "header",
+      "content": "Tabs"
+    },
+    {
+      "type": "text",
+      "id": "tablist_aria_label",
+      "label": "Tablist ARIA Label",
+      "default": "Maintenance categories"
+    },
+    {
+      "type": "text",
+      "id": "tab_battery_label",
+      "label": "Battery Tab Label",
+      "default": "Batteries and Charging"
+    },
+    {
+      "type": "text",
+      "id": "tab_errors_label",
+      "label": "Error Codes Tab Label",
+      "default": "Error Codes & Troubleshooting"
+    },
+    {
+      "type": "text",
+      "id": "tab_errors_meta",
+      "label": "Error Codes Tab Badge",
+      "default": "E01–E29"
+    },
+    {
+      "type": "header",
+      "content": "Battery Panel"
+    },
+    {
+      "type": "text",
+      "id": "seq_aria_label",
+      "label": "Sequence Strip ARIA Label",
+      "default": "Safe eBike charging sequence"
+    },
+    {
+      "type": "richtext",
+      "id": "safety_left",
+      "label": "Safety Notice Left",
+      "default": "<p><strong>Use Original Charger &amp; Battery Only.</strong> Third-party chargers or modified voltage inputs can damage cells/BMS, void warranty, or pose a fire risk.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "safety_right",
+      "label": "Safety Notice Right",
+      "default": "<p><strong>Stop Immediately If Damaged.</strong> Discontinue riding and charging right away if the battery shows visible casing damage, was dropped/crashed, leaks, or acts abnormally — never open the casing.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Error Codes Panel"
+    },
+    {
+      "type": "text",
+      "id": "err_filter_aria_label",
+      "label": "Filter Group ARIA Label",
+      "default": "Filter error codes by category"
+    },
+    {
+      "type": "text",
+      "id": "filter_all_label",
+      "label": "Filter: All",
+      "default": "All Codes"
+    },
+    {
+      "type": "text",
+      "id": "filter_battery_label",
+      "label": "Filter: Battery",
+      "default": "Battery & Charging"
+    },
+    {
+      "type": "text",
+      "id": "filter_motor_label",
+      "label": "Filter: Motor",
+      "default": "Motor & Controller"
+    },
+    {
+      "type": "text",
+      "id": "filter_controls_label",
+      "label": "Filter: Controls",
+      "default": "Throttle & Brakes"
+    },
+    {
+      "type": "text",
+      "id": "filter_comms_label",
+      "label": "Filter: Comms",
+      "default": "Comms & Sensors"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder",
+      "default": "Filter code or issue (e.g. E07, BMS)"
+    },
+    {
+      "type": "text",
+      "id": "search_aria_label",
+      "label": "Search ARIA Label",
+      "default": "Filter error codes"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty Results Text",
+      "default": "No matching error code found. Try E01, E07, E14, or clear the filter."
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Padding Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "charging_step",
+      "name": "Charging Step",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "number", "label": "Step Number", "default": "1" },
+        { "type": "text", "id": "title", "label": "Step Title", "default": "Power OFF" },
+        { "type": "text", "id": "description", "label": "Step Description", "default": "Switch battery to OFF (O) and turn off display." }
+      ]
+    },
+    {
+      "type": "battery_card",
+      "name": "Battery Care Card",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "card_id", "label": "Anchor ID (slug)", "default": "bat-sequence" },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "battery", "label": "Battery Bolt" },
+            { "value": "thermometer", "label": "Thermometer" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "lock", "label": "Padlock" }
+          ],
+          "default": "battery"
+        },
+        { "type": "text", "id": "title", "label": "Card Title", "default": "Safe Charging & Unplugging Order" },
+        { "type": "richtext", "id": "body", "label": "Card Content", "default": "<ul><li>Switch the battery to <strong>OFF (O)</strong> before charging.</li></ul>" }
+      ]
+    },
+    {
+      "type": "quick_tip",
+      "name": "Error Quick Tip",
+      "limit": 6,
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Quick Tip Text", "default": "<p><strong>Safety First:</strong> Power off the bike before checking connectors.</p>" }
+      ]
+    },
+    {
+      "type": "error_code",
+      "name": "Error Code",
+      "limit": 40,
+      "settings": [
+        { "type": "text", "id": "code", "label": "Code", "default": "E01" },
+        { "type": "text", "id": "name", "label": "Title", "default": "Cell / Total Overvoltage" },
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "options": [
+            { "value": "battery", "label": "Battery & Charging" },
+            { "value": "motor", "label": "Motor & Controller" },
+            { "value": "controls", "label": "Throttle & Brakes" },
+            { "value": "comms", "label": "Comms & Sensors" }
+          ],
+          "default": "battery"
+        },
+        { "type": "textarea", "id": "fix", "label": "Troubleshooting Steps", "default": "1. Unplug the charger immediately and turn off the battery." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Support Hub Maintenance"
+    }
+  ]
+}
+{% endschema %}
