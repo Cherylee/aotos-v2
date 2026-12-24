@@ -1,0 +1,387 @@
+{{ 'support-center-hub.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'support-center-hub.js' | asset_url }}" defer></script>
+
+{%- assign manual_count = section.blocks.size -%}
+
+<div class="sup-v1" id="sup-hub-manuals-{{ section.id }}">
+  <section
+    class="sup-v1__sec"
+    id="v1-manuals"
+    aria-labelledby="v1-manuals-h2-{{ section.id }}"
+    style="--sup-pt: {{ section.settings.padding_top | default: 64, allow_false: true }}; --sup-pb: {{ section.settings.padding_bottom | default: 64, allow_false: true }}; --sup-pt-m: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }}; --sup-pb-m: {{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }};"
+  >
+    <div class="sup-v1__wrap">
+      <div class="sup-v1__sec-head">
+        <div>
+          {%- if section.settings.title != blank -%}
+            <h2 class="sup-v1__h2" id="v1-manuals-h2-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.subtitle != blank -%}
+            <p class="sup-v1__sec-sub">{{ section.settings.subtitle | escape }}</p>
+          {%- endif -%}
+        </div>
+        <span class="sup-v1__count" data-manual-count>{{ manual_count }} manuals</span>
+      </div>
+
+      <div class="sup-v1__models" role="group" aria-label="{{ section.settings.filter_aria_label | default: 'Filter by product model' | escape }}">
+        <button
+          type="button"
+          class="sup-v1__model is-active"
+          data-model-btn="all"
+          data-model-cat="all"
+          data-model-full="{{ section.settings.all_label | default: 'All Products' | escape }}"
+          data-model-short="{{ section.settings.all_label | default: 'All Products' | escape }}"
+          aria-pressed="true"
+        >
+          <span class="sup-v1__model-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </span>
+          <span class="sup-v1__model-name">{{ section.settings.all_label | default: 'All Products' | escape }}</span>
+          <span class="sup-v1__model-sub">
+            {%- if section.settings.all_sublabel != blank -%}
+              {{ section.settings.all_sublabel | escape }}
+            {%- else -%}
+              All {{ manual_count }} Manuals
+            {%- endif -%}
+          </span>
+        </button>
+
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'manual_item' -%}
+            {%- assign model_key = block.settings.model_id | default: block.id | handleize -%}
+            <button
+              type="button"
+              class="sup-v1__model"
+              data-model-btn="{{ model_key }}"
+              data-model-cat="{{ block.settings.category | default: 'ebike' }}"
+              data-model-full="{{ block.settings.full_name | default: block.settings.model_name | escape }}"
+              data-model-short="{{ block.settings.model_name | escape }}"
+              aria-pressed="false"
+              {{ block.shopify_attributes }}
+            >
+              <span class="sup-v1__model-thumb">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 240 }}"
+                    srcset="{{ block.settings.image | image_url: width: 160 }} 160w, {{ block.settings.image | image_url: width: 240 }} 240w, {{ block.settings.image | image_url: width: 360 }} 360w"
+                    sizes="(max-width: 768px) 120px, 120px"
+                    width="240"
+                    height="{{ 240 | divided_by: block.settings.image.aspect_ratio | round }}"
+                    alt="{{ block.settings.image_alt | default: block.settings.full_name | default: block.settings.model_name | escape }}"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+              </span>
+              <span class="sup-v1__model-name">{{ block.settings.model_name | escape }}</span>
+              <span class="sup-v1__model-sub">{{ block.settings.model_sub | escape }}</span>
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="sup-v1__manuals">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'manual_item' -%}
+            {%- assign model_key = block.settings.model_id | default: block.id | handleize -%}
+            <a
+              href="{{ block.settings.pdf_url | default: '#' }}"
+              target="_blank"
+              rel="noopener"
+              class="sup-v1__manual"
+              id="man-{{ model_key }}"
+              data-manual-model="{{ model_key }}"
+              data-search-title="{{ block.settings.search_title | default: block.settings.manual_title | escape }}"
+              data-search-meta="{{ block.settings.search_meta | default: block.settings.manual_meta | escape }}"
+            >
+              <span class="sup-v1__manual-photo">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 160 }}"
+                    srcset="{{ block.settings.image | image_url: width: 120 }} 120w, {{ block.settings.image | image_url: width: 160 }} 160w, {{ block.settings.image | image_url: width: 240 }} 240w"
+                    sizes="(max-width: 768px) 54px, 60px"
+                    width="160"
+                    height="{{ 160 | divided_by: block.settings.image.aspect_ratio | round }}"
+                    alt="{{ block.settings.image_alt | default: block.settings.full_name | default: block.settings.model_name | escape }}"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+              </span>
+              <span class="sup-v1__manual-info">
+                <strong>{{ block.settings.manual_title | escape }}</strong>
+                <span class="sup-v1__manual-meta">{{ block.settings.manual_meta | escape }}</span>
+              </span>
+              <span class="sup-v1__manual-dl">{{ block.settings.button_label | default: 'Download PDF' | escape }}</span>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Support Hub Manuals",
+  "tag": "section",
+  "class": "section-support-hub-manuals",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Heading",
+      "default": "AOTOS User Manuals & Setup Guides (PDF)"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "Select your FLUX electric bike, AOTOS scooter, or L2 suitcase to filter official setup and safety PDFs."
+    },
+    {
+      "type": "text",
+      "id": "filter_aria_label",
+      "label": "Filter ARIA Label",
+      "default": "Filter by product model"
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "All Tile Title",
+      "default": "All Products"
+    },
+    {
+      "type": "text",
+      "id": "all_sublabel",
+      "label": "All Tile Subtitle",
+      "default": "All 6 Manuals"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Padding Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "manual_item",
+      "name": "Product & Manual",
+      "limit": 20,
+      "settings": [
+        {
+          "type": "text",
+          "id": "model_id",
+          "label": "Model ID (unique slug)",
+          "default": "flux-t26"
+        },
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Product Category",
+          "options": [
+            { "value": "ebike", "label": "eBike (shows Battery & E01–E29 directly)" },
+            { "value": "scooter", "label": "Scooter (shows context note)" },
+            { "value": "mobility", "label": "Suitcase / Mobility (shows context note)" }
+          ],
+          "default": "ebike"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Thumbnail"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image Alt Text"
+        },
+        {
+          "type": "text",
+          "id": "model_name",
+          "label": "Model Tile Name",
+          "default": "FLUX T26"
+        },
+        {
+          "type": "text",
+          "id": "model_sub",
+          "label": "Model Tile Subtitle",
+          "default": "48V Fat-Tire eBike"
+        },
+        {
+          "type": "text",
+          "id": "full_name",
+          "label": "Full Model Name (Context Banner)",
+          "default": "FLUX T26 Series"
+        },
+        {
+          "type": "text",
+          "id": "manual_title",
+          "label": "Manual Card Title",
+          "default": "FLUX T26 Series User Manual (T26 & T26 Pro)"
+        },
+        {
+          "type": "text",
+          "id": "manual_meta",
+          "label": "Manual Card Meta",
+          "default": "FLUX T26 / T26 Pro · PDF · 4.62 MB"
+        },
+        {
+          "type": "text",
+          "id": "search_title",
+          "label": "Search Index Title",
+          "default": "FLUX T26 Series User Manual"
+        },
+        {
+          "type": "text",
+          "id": "search_meta",
+          "label": "Search Index Meta",
+          "default": "PDF · 4.62 MB"
+        },
+        {
+          "type": "url",
+          "id": "pdf_url",
+          "label": "PDF File URL"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Download PDF"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Support Hub Manuals",
+      "blocks": [
+        {
+          "type": "manual_item",
+          "settings": {
+            "model_id": "flux-t26",
+            "category": "ebike",
+            "model_name": "FLUX T26",
+            "model_sub": "48V Fat-Tire eBike",
+            "full_name": "FLUX T26 Series",
+            "manual_title": "FLUX T26 Series User Manual (T26 & T26 Pro)",
+            "manual_meta": "FLUX T26 / T26 Pro · PDF · 4.62 MB",
+            "search_title": "FLUX T26 Series User Manual",
+            "search_meta": "PDF · 4.62 MB",
+            "pdf_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/FLUX_T26_Series_User_Manual.pdf?v=1794884688"
+          }
+        },
+        {
+          "type": "manual_item",
+          "settings": {
+            "model_id": "flux-x26",
+            "category": "ebike",
+            "model_name": "FLUX X26",
+            "model_sub": "Dual-Suspension eBike",
+            "full_name": "FLUX X26 Series",
+            "manual_title": "FLUX X26 Series User Manual (X26 & X26 Pro)",
+            "manual_meta": "FLUX X26 / X26 Pro · PDF · 9.49 MB",
+            "search_title": "FLUX X26 Series User Manual",
+            "search_meta": "PDF · 9.49 MB",
+            "pdf_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/B010030973__compressed.pdf?v=1774277236"
+          }
+        },
+        {
+          "type": "manual_item",
+          "settings": {
+            "model_id": "l2",
+            "category": "mobility",
+            "model_name": "L2 Suitcase",
+            "model_sub": "Rideable Suitcase",
+            "full_name": "AOTOS L2 Suitcase",
+            "manual_title": "AOTOS L2 Smart Rideable Suitcase Manual",
+            "manual_meta": "AOTOS L2 · PDF · 1.39 MB",
+            "search_title": "AOTOS L2 User Manual",
+            "search_meta": "PDF · 1.39 MB",
+            "pdf_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/AOTOS_L2_User_Manual.pdf?v=1743152039"
+          }
+        },
+        {
+          "type": "manual_item",
+          "settings": {
+            "model_id": "e3",
+            "category": "scooter",
+            "model_name": "E3 Scooter",
+            "model_sub": "Electric Scooter",
+            "full_name": "AOTOS E3 Scooter",
+            "manual_title": "AOTOS E3 Electric Scooter User Manual",
+            "manual_meta": "AOTOS E3 · PDF · 0.9 MB",
+            "search_title": "AOTOS E3 User Manual",
+            "search_meta": "PDF · 0.9 MB",
+            "pdf_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/B.01.003.0949_E3_100x150mm_120_70_1.pdf?v=1797819061"
+          }
+        },
+        {
+          "type": "manual_item",
+          "settings": {
+            "model_id": "gt01",
+            "category": "scooter",
+            "model_name": "GT01 Pro",
+            "model_sub": "Pro Electric Scooter",
+            "full_name": "AOTOS GT01 Pro",
+            "manual_title": "AOTOS GT01 Pro Electric Scooter Manual",
+            "manual_meta": "AOTOS GT01 Pro · PDF · 5.0 MB",
+            "search_title": "AOTOS GT01 Pro User Manual",
+            "search_meta": "PDF · 5.0 MB",
+            "pdf_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/GT01_PRO.pdf?v=1797819062"
+          }
+        },
+        {
+          "type": "manual_item",
+          "settings": {
+            "model_id": "m1",
+            "category": "scooter",
+            "model_name": "M1 Scooter",
+            "model_sub": "Commuter Scooter",
+            "full_name": "AOTOS M1 Scooter",
+            "manual_title": "AOTOS M1 Electric Scooter User Manual",
+            "manual_meta": "AOTOS M1 · PDF · 5.85 MB",
+            "search_title": "AOTOS M1 User Manual",
+            "search_meta": "PDF · 5.85 MB",
+            "pdf_url": "https://cdn.shopify.com/s/files/1/0719/2736/5851/files/M1.pdf?v=1797819062"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

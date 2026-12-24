@@ -1,0 +1,187 @@
+{{ 'support-center-hub.css' | asset_url | stylesheet_tag }}
+
+<div class="sup-v1" id="sup-hub-app-{{ section.id }}">
+  <section
+    class="sup-v1__app-band"
+    id="v1-app"
+    aria-labelledby="v1-app-h2-{{ section.id }}"
+    style="--sup-pt: {{ section.settings.padding_top | default: 72, allow_false: true }}; --sup-pb: {{ section.settings.padding_bottom | default: 72, allow_false: true }}; --sup-pt-m: {{ section.settings.padding_top_mobile | default: 96, allow_false: true }}; --sup-pb-m: {{ section.settings.padding_bottom_mobile | default: 96, allow_false: true }};"
+  >
+    <div class="sup-v1__wrap sup-v1__app-grid">
+      <div>
+        {%- if section.settings.heading != blank -%}
+          <h2 class="sup-v1__app-h2" id="v1-app-h2-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="sup-v1__app-sub">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="sup-v1__app-specs">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'app_spec' -%}
+                <div {{ block.shopify_attributes }}>
+                  <strong>{{ block.settings.title | escape }}</strong>
+                  <span>{{ block.settings.subtitle | escape }}</span>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="sup-v1__store-row">
+          {%- if section.settings.google_play_link != blank and section.settings.google_play_badge != blank -%}
+            <a
+              href="{{ section.settings.google_play_link }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Download AOTOS App on Google Play"
+            >
+              <img
+                src="{{ section.settings.google_play_badge | image_url: width: 280 }}"
+                srcset="{{ section.settings.google_play_badge | image_url: width: 160 }} 160w, {{ section.settings.google_play_badge | image_url: width: 280 }} 280w"
+                sizes="(max-width: 768px) 160px, 142px"
+                width="280"
+                height="{{ 280 | divided_by: section.settings.google_play_badge.aspect_ratio | round }}"
+                alt="Get AOTOS App on Google Play"
+                loading="lazy"
+              >
+            </a>
+          {%- endif -%}
+          {%- if section.settings.app_store_link != blank and section.settings.app_store_badge != blank -%}
+            <a
+              href="{{ section.settings.app_store_link }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Download AOTOS App on the App Store"
+            >
+              <img
+                src="{{ section.settings.app_store_badge | image_url: width: 280 }}"
+                srcset="{{ section.settings.app_store_badge | image_url: width: 160 }} 160w, {{ section.settings.app_store_badge | image_url: width: 280 }} 280w"
+                sizes="(max-width: 768px) 160px, 142px"
+                width="280"
+                height="{{ 280 | divided_by: section.settings.app_store_badge.aspect_ratio | round }}"
+                alt="Download AOTOS App on the App Store"
+                loading="lazy"
+              >
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="sup-v1__app-video">
+        {%- if section.settings.video != blank -%}
+          {{ section.settings.video | video_tag: controls: true, muted: true, playsinline: true, preload: 'metadata', image_size: '1200x' }}
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Support Hub App",
+  "tag": "section",
+  "class": "section-support-hub-app",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "AOTOS App Setup & OTA Firmware Updates"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Pair your electric bike or scooter with the official AOTOS mobile app to track rides, adjust settings, and install wireless updates."
+    },
+    {
+      "type": "url",
+      "id": "google_play_link",
+      "label": "Google Play URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "google_play_badge",
+      "label": "Google Play Badge"
+    },
+    {
+      "type": "url",
+      "id": "app_store_link",
+      "label": "App Store URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "app_store_badge",
+      "label": "App Store Badge"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "App Feature Video"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Padding Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "app_spec",
+      "name": "App Feature Highlight",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Smart Unlock" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Pair and lock from your phone" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Support Hub App",
+      "blocks": [
+        { "type": "app_spec", "settings": { "title": "Smart Unlock", "subtitle": "Pair and lock from your phone" } },
+        { "type": "app_spec", "settings": { "title": "Live Controls", "subtitle": "Ride metrics and headlights" } },
+        { "type": "app_spec", "settings": { "title": "OTA Updates", "subtitle": "Firmware for supported models" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
