@@ -71,7 +71,7 @@
 
       <div class="sup-v1__app-video">
         {%- if section.settings.video != blank -%}
-          {{ section.settings.video | video_tag: controls: true, muted: true, playsinline: true, preload: 'metadata', image_size: '1200x' }}
+          {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1200x' }}
         {%- endif -%}
       </div>
     </div>

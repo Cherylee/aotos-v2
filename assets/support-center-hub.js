@@ -92,6 +92,14 @@
       }, 1800);
     }
 
+    function scrollRailItemIntoView(el) {
+      if (!el || !el.parentElement) return;
+      var rail = el.parentElement;
+      if (rail.scrollWidth <= rail.clientWidth + 2) return;
+      var targetLeft = el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2;
+      rail.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+
     // 1. Model filter (syncs Manuals + Maintenance contextual note)
     function applyModel(modelId) {
       var modelBtns = scope.querySelectorAll('[data-model-btn]');
@@ -342,6 +350,7 @@
       var modelBtn = e.target.closest('[data-model-btn]');
       if (modelBtn) {
         applyModel(modelBtn.dataset.modelBtn);
+        scrollRailItemIntoView(modelBtn);
         return;
       }
 
@@ -353,6 +362,7 @@
       var mtTab = e.target.closest('[data-mt-tab]');
       if (mtTab) {
         switchMtTab(mtTab.dataset.mtTab);
+        scrollRailItemIntoView(mtTab);
         return;
       }
 
@@ -371,6 +381,7 @@
           x.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         filterErrors();
+        scrollRailItemIntoView(errPill);
         return;
       }
 
@@ -386,6 +397,7 @@
           d.hidden = !(cat === 'all' || d.dataset.faqCat === cat);
         });
         syncToggleAllState();
+        scrollRailItemIntoView(faqPill);
         return;
       }
 
