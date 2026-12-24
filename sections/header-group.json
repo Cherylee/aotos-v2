@@ -378,6 +378,18 @@
             "badge_text_color": "#ffffff"
           }
         },
+        "nav_link_DWEmHY": {
+          "type": "nav_link",
+          "disabled": true,
+          "settings": {
+            "title": "Sale",
+            "link": "shopify://pages/christmas-sale",
+            "show_xmas_icon": false,
+            "badge_text": "",
+            "badge_bg_color": "#ff6501",
+            "badge_text_color": "#ffffff"
+          }
+        },
         "nav-flux": {
           "type": "nav_link",
           "disabled": true,
@@ -395,6 +407,17 @@
           "settings": {
             "title": "Dealer Locator",
             "link": "shopify://pages/find-a-dealer",
+            "show_xmas_icon": false,
+            "badge_text": "",
+            "badge_bg_color": "#ff6501",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        "nav_link_3TV8Yg": {
+          "type": "nav_link",
+          "settings": {
+            "title": "Support",
+            "link": "shopify://pages/support",
             "show_xmas_icon": false,
             "badge_text": "",
             "badge_bg_color": "#ff6501",
@@ -429,8 +452,10 @@
         "nav-home",
         "nav-products",
         "nav_link_3dLW4H",
+        "nav_link_DWEmHY",
         "nav-flux",
         "nav-dealer",
+        "nav_link_3TV8Yg",
         "nav-about"
       ],
       "settings": {
