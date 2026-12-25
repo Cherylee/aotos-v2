@@ -207,6 +207,7 @@
     var l2Img = l2Card.querySelector('.xmas-l2__img, .xmas-l2__media img');
     var l2Label = l2Card.querySelector('[data-xmas-l2-label]');
     var l2Cta = l2Card.querySelector('[data-xmas-l2-cta]');
+    var l2Links = Array.prototype.slice.call(l2Card.querySelectorAll('[data-xmas-l2-link]'));
     var l2Base = l2Cta ? (l2Cta.getAttribute('data-l2-base') || l2Cta.getAttribute('href') || '') : '';
     var l2Swatches = Array.prototype.slice.call(l2Card.querySelectorAll('[data-xmas-l2-swatch]'));
     l2Swatches.forEach(function (swatch) {
@@ -225,11 +226,86 @@
           else l2Img.removeAttribute('srcset');
           if (color) l2Img.alt = 'AOTOS L2 Smart Rideable Suitcase in ' + color;
         }
-        if (l2Cta) {
-          var variantId = swatch.getAttribute('data-l2-variant');
-          if (variantId && l2Base) l2Cta.href = l2Base + (l2Base.indexOf('?') >= 0 ? '&' : '?') + 'variant=' + variantId;
+        var variantId = swatch.getAttribute('data-l2-variant');
+        var variantUrl = variantId && l2Base ? l2Base + (l2Base.indexOf('?') >= 0 ? '&' : '?') + 'variant=' + variantId : '';
+        if (l2Cta && variantId) {
+          l2Cta.setAttribute('data-variant-id', variantId);
+          if (l2Cta.tagName === 'A' && variantUrl) l2Cta.href = variantUrl;
+        }
+        if (variantUrl) {
+          l2Links.forEach(function (link) {
+            link.href = variantUrl;
+          });
         }
       });
     });
   }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-xmas-atc]');
+    if (!button) return;
+    if (button.disabled || button.classList.contains('is-loading')) return;
+    var variantId = Number(button.getAttribute('data-variant-id'));
+    if (!variantId) return;
+
+    var originalLabel = button.textContent;
+    button.disabled = true;
+    button.classList.add('is-loading');
+    button.textContent = 'Adding...';
+
+    var cartDrawer = document.querySelector('cart-drawer');
+    var sectionsToRender = cartDrawer && typeof cartDrawer.getSectionsToRender === 'function'
+      ? cartDrawer.getSectionsToRender().map(function (s) { return s.id; })
+      : ['cart-drawer', 'cart-icon-bubble'];
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: JSON.stringify({
+        id: variantId,
+        quantity: 1,
+        sections: sectionsToRender.join(','),
+        sections_url: window.location.pathname
+      })
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      })
+      .then(function (result) {
+        var data = result.data || {};
+        if (!result.ok || data.status) {
+          showToast(data.description || data.message || 'Could not add item to cart.');
+          return;
+        }
+        if (typeof window.publish === 'function' && window.PUB_SUB_EVENTS && window.PUB_SUB_EVENTS.cartUpdate) {
+          window.publish(window.PUB_SUB_EVENTS.cartUpdate, {
+            source: 'xmas-atc',
+            productVariantId: String(variantId),
+            cartData: data
+          });
+        }
+        if (cartDrawer && typeof cartDrawer.renderContents === 'function' && data.sections) {
+          if (typeof cartDrawer.setActiveElement === 'function') cartDrawer.setActiveElement(button);
+          cartDrawer.classList.remove('is-empty');
+          cartDrawer.renderContents(data);
+          showToast((button.getAttribute('data-product-title') || 'Item') + ' added to cart!');
+        } else {
+          window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+        }
+      })
+      .catch(function () {
+        showToast('Network error adding item to cart. Please try again.');
+      })
+      .finally(function () {
+        button.disabled = false;
+        button.classList.remove('is-loading');
+        button.textContent = originalLabel;
+      });
+  });
 })();
