@@ -1,14 +1,26 @@
 {% render 'xmas-section-padding', top: 8, bottom: 72, top_mobile: 16, bottom_mobile: 144 %}
+{%- liquid
+  assign t26_product = all_products['flux-t26']
+  assign t26_variant = blank
+  if t26_product != blank
+    assign t26_variant = t26_product.selected_or_first_available_variant
+  endif
+  assign x26_product = all_products['flux-x26']
+  assign x26_variant = blank
+  if x26_product != blank
+    assign x26_variant = x26_product.selected_or_first_available_variant
+  endif
+-%}
 <section class="xmas-sec xmas-lineup xmas-pad" aria-label="Full holiday lineup and accessories">
   <div class="xmas-shell">
     <div class="xmas-lineup-grid">
       <article class="xmas-line">
         <div class="xmas-line__media">
           <span class="xmas-line__badge xmas-line__badge--crimson">SAVE $800</span>
-          {% render 'xmas-img', image: section.settings.t26_image, alt: 'AOTOS FLUX T26', width: 600, sizes: '(max-width: 768px) 82vw, 330px' %}
+          <a class="xmas-line__media-link" href="/products/flux-t26" aria-label="View AOTOS FLUX T26 details">{% render 'xmas-img', image: section.settings.t26_image, alt: 'AOTOS FLUX T26', width: 600, sizes: '(max-width: 768px) 82vw, 330px' %}</a>
         </div>
         <div class="xmas-line__body">
-          <h3 class="xmas-line__title">AOTOS FLUX T26</h3>
+          <h3 class="xmas-line__title"><a class="xmas-card-link" href="/products/flux-t26">AOTOS FLUX T26</a></h3>
           <p class="xmas-line__desc">84 lb city bike + Free DIY Blank Helmet &amp; T26 Bag.</p>
           <div class="xmas-line__price"><strong>$1,399</strong><s>$2,199</s></div>
           <p class="xmas-line__finance"><strong>Affirm</strong> available · US stock</p>
@@ -19,7 +31,11 @@
             <div><strong>40 mi</strong><span>Range</span></div>
           </div>
           <div class="xmas-line__actions">
-            <a class="xmas-line__more" href="/products/flux-t26">View FLUX T26</a>
+            {%- if t26_variant != blank and t26_variant.available -%}
+              <button type="button" class="xmas-line__more" data-xmas-atc data-variant-id="{{ t26_variant.id }}" data-product-title="AOTOS FLUX T26">Add to Cart</button>
+            {%- else -%}
+              <a class="xmas-line__more" href="/products/flux-t26">View FLUX T26</a>
+            {%- endif -%}
           </div>
         </div>
       </article>
@@ -27,10 +43,10 @@
       <article class="xmas-line">
         <div class="xmas-line__media">
           <span class="xmas-line__badge">SAVE $900</span>
-          {% render 'xmas-img', image: section.settings.x26_image, alt: 'AOTOS FLUX X26', width: 600, sizes: '(max-width: 768px) 82vw, 330px' %}
+          <a class="xmas-line__media-link" href="/products/flux-x26" aria-label="View AOTOS FLUX X26 details">{% render 'xmas-img', image: section.settings.x26_image, alt: 'AOTOS FLUX X26', width: 600, sizes: '(max-width: 768px) 82vw, 330px' %}</a>
         </div>
         <div class="xmas-line__body">
-          <h3 class="xmas-line__title">AOTOS FLUX X26</h3>
+          <h3 class="xmas-line__title"><a class="xmas-card-link" href="/products/flux-x26">AOTOS FLUX X26</a></h3>
           <p class="xmas-line__desc">Dual suspension + Free DIY Helmet · Mini Drone draw entry.</p>
           <div class="xmas-line__price"><strong>$1,499</strong><s>$2,399</s></div>
           <p class="xmas-line__finance">Code <strong>X26XMAS200</strong> · <strong>Affirm</strong> available</p>
@@ -41,7 +57,11 @@
             <div><strong>50 mi</strong><span>Range</span></div>
           </div>
           <div class="xmas-line__actions">
-            <a class="xmas-line__more" href="/products/flux-x26">View FLUX X26</a>
+            {%- if x26_variant != blank and x26_variant.available -%}
+              <button type="button" class="xmas-line__more" data-xmas-atc data-variant-id="{{ x26_variant.id }}" data-product-title="AOTOS FLUX X26">Add to Cart</button>
+            {%- else -%}
+              <a class="xmas-line__more" href="/products/flux-x26">View FLUX X26</a>
+            {%- endif -%}
           </div>
         </div>
       </article>
@@ -49,10 +69,10 @@
       <article class="xmas-line">
         <div class="xmas-line__media">
           <span class="xmas-line__badge">20% OFF GEAR</span>
-          {% render 'xmas-img', image: section.settings.gear_image, alt: 'AOTOS official riding accessories', width: 600, sizes: '(max-width: 768px) 82vw, 330px' %}
+          <a class="xmas-line__media-link" href="/collections/accessories" aria-label="Browse Riding Accessories">{% render 'xmas-img', image: section.settings.gear_image, alt: 'AOTOS official riding accessories', width: 600, sizes: '(max-width: 768px) 82vw, 330px' %}</a>
         </div>
         <div class="xmas-line__body">
-          <h3 class="xmas-line__title">Riding Accessories</h3>
+          <h3 class="xmas-line__title"><a class="xmas-card-link" href="/collections/accessories">Riding Accessories</a></h3>
           <p class="xmas-line__desc">Helmets, 48V batteries, folding locks &amp; LED turn signals.</p>
           <div class="xmas-line__price"><strong>20% OFF</strong></div>
           <p class="xmas-line__finance">Code <strong>XMASACCESS20</strong> at checkout</p>
