@@ -240,6 +240,8 @@
     var variantId = Number(button.getAttribute('data-variant-id'));
     if (!variantId) return;
 
+    var discountCode = (button.getAttribute('data-discount-code') || '').trim();
+    var productTitle = button.getAttribute('data-product-title') || 'Item';
     var originalLabel = button.textContent;
     button.disabled = true;
     button.classList.add('is-loading');
@@ -249,6 +251,65 @@
     var sectionsToRender = cartDrawer && typeof cartDrawer.getSectionsToRender === 'function'
       ? cartDrawer.getSectionsToRender().map(function (s) { return s.id; })
       : ['cart-drawer', 'cart-icon-bubble'];
+    var sectionsParam = sectionsToRender.join(',');
+    var cartUpdateBase = (window.routes && window.routes.cart_update_url) || '/cart/update';
+    var cartUpdateUrl = cartUpdateBase.indexOf('.js') === -1 ? cartUpdateBase + '.js' : cartUpdateBase;
+    var cartUrl = (window.routes && window.routes.cart_url) || '/cart';
+
+    var addPayload = { id: variantId, quantity: 1 };
+    if (!discountCode) {
+      addPayload.sections = sectionsParam;
+      addPayload.sections_url = window.location.pathname;
+    }
+
+    var fetchSectionsFallback = function () {
+      return fetch(cartUrl + '?sections=' + encodeURIComponent(sectionsParam), {
+        headers: { Accept: 'application/json' }
+      }).then(function (r) { return r.json(); });
+    };
+
+    var applyDiscountAndSections = function (addData) {
+      if (!discountCode) {
+        return Promise.resolve({ sections: addData.sections || null, appliedCode: '' });
+      }
+      return fetch('/cart.js', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (cart) {
+          var existing = (cart.discount_codes || []).map(function (item) { return item.code; }).filter(Boolean);
+          var next = existing.filter(function (item) {
+            return item.toUpperCase() !== discountCode.toUpperCase();
+          });
+          next.push(discountCode);
+          return fetch(cartUpdateUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({
+              discount: next.join(','),
+              sections: sectionsParam,
+              sections_url: window.location.pathname
+            })
+          }).then(function (r) { return r.json(); });
+        })
+        .then(function (updateData) {
+          if (updateData && updateData.sections) {
+            return { sections: updateData.sections, appliedCode: discountCode };
+          }
+          return fetchSectionsFallback().then(function (sections) {
+            return { sections: sections, appliedCode: discountCode };
+          });
+        })
+        .catch(function () {
+          return fetchSectionsFallback().then(function (sections) {
+            return { sections: sections, appliedCode: '' };
+          }).catch(function () {
+            return { sections: null, appliedCode: '' };
+          });
+        });
+    };
 
     fetch('/cart/add.js', {
       method: 'POST',
@@ -257,12 +318,7 @@
         'Accept': 'application/json',
         'X-Requested-With': 'XMLHttpRequest'
       },
-      body: JSON.stringify({
-        id: variantId,
-        quantity: 1,
-        sections: sectionsToRender.join(','),
-        sections_url: window.location.pathname
-      })
+      body: JSON.stringify(addPayload)
     })
       .then(function (res) {
         return res.json().then(function (data) {
@@ -270,25 +326,31 @@
         });
       })
       .then(function (result) {
-        var data = result.data || {};
-        if (!result.ok || data.status) {
-          showToast(data.description || data.message || 'Could not add item to cart.');
-          return;
+        var addData = result.data || {};
+        if (!result.ok || addData.status) {
+          showToast(addData.description || addData.message || 'Could not add item to cart.');
+          return null;
         }
+        return applyDiscountAndSections(addData).then(function (resObj) {
+          return { addData: addData, sections: resObj.sections, appliedCode: resObj.appliedCode };
+        });
+      })
+      .then(function (finalRes) {
+        if (!finalRes) return;
         if (typeof window.publish === 'function' && window.PUB_SUB_EVENTS && window.PUB_SUB_EVENTS.cartUpdate) {
           window.publish(window.PUB_SUB_EVENTS.cartUpdate, {
             source: 'xmas-atc',
             productVariantId: String(variantId),
-            cartData: data
+            cartData: finalRes.addData
           });
         }
-        if (cartDrawer && typeof cartDrawer.renderContents === 'function' && data.sections) {
+        if (cartDrawer && typeof cartDrawer.renderContents === 'function' && finalRes.sections) {
           if (typeof cartDrawer.setActiveElement === 'function') cartDrawer.setActiveElement(button);
           cartDrawer.classList.remove('is-empty');
-          cartDrawer.renderContents(data);
-          showToast((button.getAttribute('data-product-title') || 'Item') + ' added to cart!');
+          cartDrawer.renderContents({ id: finalRes.addData.id, sections: finalRes.sections });
+          showToast(finalRes.appliedCode ? productTitle + ' added — ' + finalRes.appliedCode + ' applied!' : productTitle + ' added to cart!');
         } else {
-          window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+          window.location.href = cartUrl;
         }
       })
       .catch(function () {
