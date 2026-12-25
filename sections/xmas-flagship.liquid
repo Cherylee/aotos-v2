@@ -17,6 +17,7 @@
         assign k_chip3 = xmas_p | append: '_chip_3'
         assign k_notes = xmas_p | append: '_notes'
         assign k_btn = xmas_p | append: '_button_label'
+        assign k_view_btn = xmas_p | append: '_view_label'
         assign k_link = xmas_p | append: '_button_link'
         assign k_tag_label = xmas_p | append: '_price_tag_label'
         assign k_tag_price = xmas_p | append: '_price_tag_value'
@@ -32,6 +33,7 @@
         assign f_chip3 = xmas_s[k_chip3]
         assign f_notes = xmas_s[k_notes]
         assign f_btn = xmas_s[k_btn]
+        assign f_view_btn = xmas_s[k_view_btn]
         assign f_link = xmas_s[k_link]
         assign f_tag_label = xmas_s[k_tag_label]
         assign f_tag_price = xmas_s[k_tag_price]
@@ -43,6 +45,13 @@
         endif
         if f_link == blank
           assign f_link = '/products/' | append: f_handle
+        endif
+        if f_view_btn == blank
+          if xmas_p == 'x26'
+            assign f_view_btn = 'View FLUX X26 Pro'
+          else
+            assign f_view_btn = 'View FLUX T26 Pro'
+          endif
         endif
       -%}
 
@@ -139,8 +148,8 @@
                 <a class="xmas-btn" href="{{ f_link }}">{{ f_btn | escape }}</a>
               {%- endif -%}
             {%- endif -%}
-            {%- if f_code != blank -%}
-              <button type="button" class="xmas-btn xmas-btn--outline" data-xmas-copy="{{ f_code | escape }}">{{ f_code | escape }} · <span data-xmas-hint>Copy</span></button>
+            {%- if f_view_btn != blank -%}
+              <a class="xmas-btn xmas-btn--outline" href="{{ f_link }}">{{ f_view_btn | escape }}</a>
             {%- endif -%}
           </div>
         </div>
@@ -185,6 +194,7 @@
     { "type": "text", "id": "x26_chip_3", "label": "Chip 3 (orange)", "default": "Free DIY Blank Helmet" },
     { "type": "text", "id": "x26_notes", "label": "Notes", "default": "5.5\" TFT · 4G GPS & TPMS · Auto-entered into Mini Drone draw" },
     { "type": "text", "id": "x26_button_label", "label": "Button label", "default": "Add to Cart" },
+    { "type": "text", "id": "x26_view_label", "label": "Secondary view button label", "default": "View FLUX X26 Pro" },
     { "type": "url", "id": "x26_button_link", "label": "Button link" },
     { "type": "text", "id": "x26_price_tag_label", "label": "Image price tag label", "default": "Holiday Price" },
     { "type": "text", "id": "x26_price_tag_value", "label": "Image price tag price", "info": "Leave empty to hide the tag on the image.", "default": "$2,099" },
@@ -219,6 +229,7 @@
     { "type": "text", "id": "t26_chip_3", "label": "Chip 3 (orange)", "default": "Free DIY Blank Helmet" },
     { "type": "text", "id": "t26_notes", "label": "Notes", "default": "100 Nm torque · Blank matte helmet ready for holiday doodles" },
     { "type": "text", "id": "t26_button_label", "label": "Button label", "default": "Add to Cart" },
+    { "type": "text", "id": "t26_view_label", "label": "Secondary view button label", "default": "View FLUX T26 Pro" },
     { "type": "url", "id": "t26_button_link", "label": "Button link" },
     { "type": "text", "id": "t26_price_tag_label", "label": "Image price tag label", "default": "Holiday Price" },
     { "type": "text", "id": "t26_price_tag_value", "label": "Image price tag price", "info": "Leave empty to hide the tag on the image.", "default": "$1,799" },

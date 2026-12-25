@@ -69,9 +69,7 @@
           {%- if section.settings.badge != blank -%}
             <span class="xmas-line__badge">{{ section.settings.badge | escape }}</span>
           {%- endif -%}
-          <a class="xmas-l2__media-link" href="{{ l2_link }}" data-xmas-l2-link aria-label="View {{ section.settings.title | default: 'AOTOS L2 Smart Rideable Suitcase' | escape }} details">
-            {% render 'xmas-img', image: l2_image, alt: l2_alt, width: 900, sizes: '(max-width: 768px) 70vw, 290px', class: 'xmas-l2__img' %}
-          </a>
+          {% render 'xmas-img', image: l2_image, alt: l2_alt, width: 900, sizes: '(max-width: 768px) 70vw, 290px', class: 'xmas-l2__img' %}
           {%- if color_option != blank -%}
             <div class="xmas-l2__swatches" role="group" aria-label="L2 color variants">
               {%- for value in color_option.values -%}
@@ -145,7 +143,7 @@
             <span class="xmas-l2__eyebrow">{{ section.settings.eyebrow | escape }}</span>
           {%- endif -%}
           {%- if section.settings.title != blank -%}
-            <h3 class="xmas-l2__title"><a class="xmas-card-link" href="{{ l2_link }}" data-xmas-l2-link>{{ section.settings.title | escape }}</a></h3>
+            <h3 class="xmas-l2__title">{{ section.settings.title | escape }}</h3>
           {%- endif -%}
           {%- if section.settings.subtitle != blank -%}
             <p class="xmas-l2__desc">{{ section.settings.subtitle | escape }}</p>
@@ -185,11 +183,7 @@
 
           <div class="xmas-l2__actions">
             {%- if section.settings.button_label != blank -%}
-              {%- if active_variant != blank and active_variant.available -%}
-                <button type="button" class="xmas-l2__cta" data-xmas-l2-cta data-xmas-atc data-variant-id="{{ active_variant.id }}" data-product-title="{{ section.settings.title | default: 'AOTOS L2 Smart Rideable Suitcase' | escape }}" data-l2-base="{{ l2_base | escape }}">{{ section.settings.button_label | escape }}</button>
-              {%- else -%}
-                <a class="xmas-l2__cta" href="{{ l2_link }}" data-xmas-l2-cta data-l2-base="{{ l2_base | escape }}">{{ section.settings.button_label | escape }}</a>
-              {%- endif -%}
+              <a class="xmas-l2__cta" href="{{ l2_link }}" data-xmas-l2-cta data-l2-base="{{ l2_base | escape }}">{{ section.settings.button_label | escape }}</a>
             {%- endif -%}
             {%- if section.settings.note != blank -%}
               <span class="xmas-l2__airline">{{ section.settings.note | escape }}</span>
@@ -233,7 +227,7 @@
     { "type": "text", "id": "spec_4_value", "label": "Spec 4 value", "default": "17.3 lbs" },
     { "type": "text", "id": "spec_4_label", "label": "Spec 4 label", "default": "242 lbs Load" },
     { "type": "header", "content": "Button" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to Cart" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop L2 Suitcase" },
     { "type": "url", "id": "button_link", "label": "Button link" },
     { "type": "text", "id": "note", "label": "Note beside button", "default": "Removable battery · Check airline policy before flying" },
     { "type": "header", "content": "Spacing" },
