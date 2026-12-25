@@ -143,7 +143,7 @@
           <div class="xmas-flag__ctas">
             {%- if f_btn != blank -%}
               {%- if f_variant != blank and f_variant.available -%}
-                <button type="button" class="xmas-btn" data-xmas-atc data-variant-id="{{ f_variant.id }}" data-product-title="{{ f_title | escape }}">{{ f_btn | escape }}</button>
+                <button type="button" class="xmas-btn" data-xmas-atc data-variant-id="{{ f_variant.id }}" data-product-title="{{ f_title | escape }}"{% if f_code != blank %} data-discount-code="{{ f_code | escape }}"{% endif %}>{{ f_btn | escape }}</button>
               {%- else -%}
                 <a class="xmas-btn" href="{{ f_link }}">{{ f_btn | escape }}</a>
               {%- endif -%}
