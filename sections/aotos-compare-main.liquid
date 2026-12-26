@@ -33,8 +33,30 @@
   endif
 
   assign acp_sel_list = acp_sel | remove_first: ',' | split: ','
+  assign acp_has_any_comp = false
+  for acp_b in acp_bikes
+    if acp_b.settings.is_competitor
+      assign acp_has_any_comp = true
+      break
+    endif
+  endfor
+
+  assign acp_has_rival = false
+  assign acp_first_aotos_slot = ''
+  for acp_x in acp_sel_list
+    assign acp_xi = acp_x | plus: 0
+    assign acp_xb = acp_bikes[acp_xi]
+    if acp_xb.settings.is_competitor
+      assign acp_has_rival = true
+    elsif acp_first_aotos_slot == ''
+      assign acp_first_aotos_slot = forloop.index0 | append: ''
+    endif
+  endfor
+
   assign acp_hl = '0'
-  if acp_n == 3
+  if acp_has_rival and acp_first_aotos_slot != ''
+    assign acp_hl = acp_first_aotos_slot
+  elsif acp_n == 3
     assign acp_hl = '1'
   endif
 
@@ -74,7 +96,7 @@
 </style>
 
 <aotos-compare
-  class="acp"
+  class="acp{% if acp_has_rival %} has-rival{% endif %}"
   data-total="{{ acp_total }}"
   data-selected="{{ acp_sel_list | join: ',' }}"
   style="--acp-cols: {{ acp_n }};"
@@ -166,6 +188,15 @@
               alt=""
               loading="lazy"
             >
+          {%- elsif block.settings.asset_image != blank -%}
+            <img
+              class="acp-rival-img"
+              src="{{ block.settings.asset_image | asset_url }}"
+              width="120"
+              height="90"
+              alt=""
+              loading="lazy"
+            >
           {%- endif -%}
           <div>
             <div class="acp-sticky__name">
@@ -209,25 +240,63 @@
         <article
           class="acp-model{% if acp_s == acp_hl %} is-hl{% endif %}"
           data-bike="{{ acp_bi }}"
+          {% if block.settings.is_competitor %}data-competitor="true"{% endif %}
           {% if acp_s != '-' %}data-slot="{{ acp_s }}" style="order: {{ acp_s | plus: 1 }};"{% endif %}
           {{ block.shopify_attributes }}
         >
           <label class="acp-sr" for="AcpSelect-{{ section.id }}-{{ acp_bi }}">{{ section.settings.select_aria | escape }}</label>
           <div class="acp-select-wrap">
           <select class="acp-select" id="AcpSelect-{{ section.id }}-{{ acp_bi }}" data-acp-bike="{{ acp_bi }}">
-            {%- for acp_o in acp_bikes -%}
-              {%- liquid
-                assign acp_op = acp_o.settings.product
-                assign acp_label = acp_o.settings.title | default: acp_op.title
-                if acp_o.settings.title_accent != blank
-                  assign acp_label = acp_label | append: ' ' | append: acp_o.settings.title_accent
-                endif
-                if acp_o.settings.title_suffix != blank
-                  assign acp_label = acp_label | append: ' ' | append: acp_o.settings.title_suffix
-                endif
-              -%}
-              <option value="{{ forloop.index0 }}"{% if forloop.index0 == acp_bi %} selected{% endif %}>{{ acp_label | escape }}</option>
-            {%- endfor -%}
+            {%- if acp_has_any_comp -%}
+              <optgroup label="AOTOS FLUX">
+                {%- for acp_o in acp_bikes -%}
+                  {%- unless acp_o.settings.is_competitor -%}
+                    {%- liquid
+                      assign acp_op = acp_o.settings.product
+                      assign acp_label = acp_o.settings.title | default: acp_op.title
+                      if acp_o.settings.title_accent != blank
+                        assign acp_label = acp_label | append: ' ' | append: acp_o.settings.title_accent
+                      endif
+                      if acp_o.settings.title_suffix != blank
+                        assign acp_label = acp_label | append: ' ' | append: acp_o.settings.title_suffix
+                      endif
+                    -%}
+                    <option value="{{ forloop.index0 }}"{% if forloop.index0 == acp_bi %} selected{% endif %}>{{ acp_label | escape }}</option>
+                  {%- endunless -%}
+                {%- endfor -%}
+              </optgroup>
+              <optgroup label="Other Brands">
+                {%- for acp_o in acp_bikes -%}
+                  {%- if acp_o.settings.is_competitor -%}
+                    {%- liquid
+                      assign acp_op = acp_o.settings.product
+                      assign acp_label = acp_o.settings.title | default: acp_op.title
+                      if acp_o.settings.title_accent != blank
+                        assign acp_label = acp_label | append: ' ' | append: acp_o.settings.title_accent
+                      endif
+                      if acp_o.settings.title_suffix != blank
+                        assign acp_label = acp_label | append: ' ' | append: acp_o.settings.title_suffix
+                      endif
+                    -%}
+                    <option value="{{ forloop.index0 }}"{% if forloop.index0 == acp_bi %} selected{% endif %}>{{ acp_label | escape }}</option>
+                  {%- endif -%}
+                {%- endfor -%}
+              </optgroup>
+            {%- else -%}
+              {%- for acp_o in acp_bikes -%}
+                {%- liquid
+                  assign acp_op = acp_o.settings.product
+                  assign acp_label = acp_o.settings.title | default: acp_op.title
+                  if acp_o.settings.title_accent != blank
+                    assign acp_label = acp_label | append: ' ' | append: acp_o.settings.title_accent
+                  endif
+                  if acp_o.settings.title_suffix != blank
+                    assign acp_label = acp_label | append: ' ' | append: acp_o.settings.title_suffix
+                  endif
+                -%}
+                <option value="{{ forloop.index0 }}"{% if forloop.index0 == acp_bi %} selected{% endif %}>{{ acp_label | escape }}</option>
+              {%- endfor -%}
+            {%- endif -%}
           </select>
           </div>
 
@@ -241,6 +310,15 @@
                 height="{{ 600 | divided_by: acp_img.aspect_ratio | round }}"
                 alt="{{ acp_img.alt | default: block.settings.title | escape }}"
                 {% if acp_s == '-' %}loading="lazy"{% else %}loading="eager"{% if acp_s == '0' %} fetchpriority="high"{% endif %}{% endif %}
+              >
+            {%- elsif block.settings.asset_image != blank -%}
+              <img
+                class="acp-rival-img"
+                src="{{ block.settings.asset_image | asset_url }}"
+                width="600"
+                height="450"
+                alt="{{ block.settings.title | escape }} electric bike side profile"
+                {% if acp_s == '-' %}loading="lazy"{% else %}loading="eager"{% endif %}
               >
             {%- endif -%}
           </div>
@@ -277,6 +355,10 @@
               {%- if section.settings.learn_label != blank -%}
                 <a class="acp-link" href="{{ acp_p.url }}">{{ section.settings.learn_label | escape }} <span aria-hidden="true">&rarr;</span></a>
               {%- endif -%}
+            </div>
+          {%- elsif block.settings.is_competitor -%}
+            <div class="acp-model__actions">
+              <span class="acp-rival-pill">Competitor · Public Specs</span>
             </div>
           {%- endif -%}
         </article>
@@ -375,6 +457,7 @@
             </button>
           </div>
         {%- endif -%}
+        <p class="acp-rival-disclaimer">*Competitor pricing and specifications reflect publicly available 2026 manufacturer listings and are subject to change.</p>
       </div>
     </div>
   {%- endif -%}
@@ -717,7 +800,7 @@
     {
       "type": "bike",
       "name": "车型",
-      "limit": 5,
+      "limit": 15,
       "settings": [
         {
           "type": "product",
@@ -771,6 +854,18 @@
           "type": "text",
           "id": "price_note",
           "label": "价格备注"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_competitor",
+          "label": "其他品牌竞品",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "asset_image",
+          "label": "主题资源图文件名",
+          "info": "无媒体图时读取 assets/ 下文件"
         },
         {
           "type": "header",
@@ -855,17 +950,21 @@
           "id": "value_4",
           "label": "车型 4"
         },
-        {
-          "type": "text",
-          "id": "value_5",
-          "label": "车型 5"
-        }
+        { "type": "text", "id": "value_5", "label": "车型 5" },
+        { "type": "text", "id": "value_6", "label": "车型 6" },
+        { "type": "text", "id": "value_7", "label": "车型 7" },
+        { "type": "text", "id": "value_8", "label": "车型 8" },
+        { "type": "text", "id": "value_9", "label": "车型 9" },
+        { "type": "text", "id": "value_10", "label": "车型 10" },
+        { "type": "text", "id": "value_11", "label": "车型 11" },
+        { "type": "text", "id": "value_12", "label": "车型 12" },
+        { "type": "text", "id": "value_13", "label": "车型 13" }
       ]
     },
     {
       "type": "preset",
       "name": "快捷对比",
-      "limit": 6,
+      "limit": 8,
       "settings": [
         {
           "type": "text",

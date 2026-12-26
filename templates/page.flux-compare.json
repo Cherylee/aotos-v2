@@ -120,7 +120,15 @@
             "value_2": "750W rated / 2,000W peak",
             "value_3": "750W rated / 2,000W peak",
             "value_4": "750W rated / 1,200W peak",
-            "value_5": "750W rated / 2,000W peak"
+            "value_5": "750W rated / 2,000W peak",
+            "value_6": "750W rated / 1,000W peak",
+            "value_7": "750W nominal",
+            "value_8": "750W rated / ~1,456W peak",
+            "value_9": "750W rated / 1,440W peak",
+            "value_10": "500W rated / 750W peak",
+            "value_11": "750W nominal",
+            "value_12": "750W rated / ~1,300W peak",
+            "value_13": "750W rated / 1,130W peak"
           }
         },
         "spec_2": {
@@ -132,7 +140,15 @@
             "value_2": "100 Nm",
             "value_3": "100 Nm",
             "value_4": "80 Nm",
-            "value_5": "100 Nm"
+            "value_5": "100 Nm",
+            "value_6": "65 Nm",
+            "value_7": "~Not published",
+            "value_8": "100 Nm",
+            "value_9": "80 Nm",
+            "value_10": "65 Nm",
+            "value_11": "~Not published",
+            "value_12": "100 Nm",
+            "value_13": "80 Nm"
           }
         },
         "spec_3": {
@@ -144,7 +160,15 @@
             "value_2": "28 mph (BOOST) | 45 km/h (BOOST)",
             "value_3": "28 mph (BOOST) | 45 km/h (BOOST)",
             "value_4": "28 mph (BOOST) | 45 km/h (BOOST)",
-            "value_5": "28 mph (BOOST) | 45 km/h (BOOST)"
+            "value_5": "28 mph (BOOST) | 45 km/h (BOOST)",
+            "value_6": "20 mph (Class 2) | 32 km/h (Class 2)",
+            "value_7": "20 mph (28+ unlocked) | 32 km/h (45+ unlocked)",
+            "value_8": "20 mph (28+ off-road) | 32 km/h (45+ off-road)",
+            "value_9": "20 mph (Class 3 unlock) | 32 km/h (Class 3 unlock)",
+            "value_10": "20 mph (Class 2) | 32 km/h (Class 2)",
+            "value_11": "20 mph (28 unlocked) | 32 km/h (45 unlocked)",
+            "value_12": "20 mph (28+ off-road) | 32 km/h (45+ off-road)",
+            "value_13": "20 mph (28 Class 3) | 32 km/h (45 Class 3)"
           }
         },
         "spec_4": {
@@ -156,7 +180,15 @@
             "value_2": "Up to 55 miles | Up to 88 km",
             "value_3": "Up to 55 miles | Up to 88 km",
             "value_4": "Up to 50 miles | Up to 80 km",
-            "value_5": "Up to 70 miles | Up to 112 km"
+            "value_5": "Up to 70 miles | Up to 112 km",
+            "value_6": "Up to 40 miles | Up to 64 km",
+            "value_7": "40–55 miles | 64–88 km",
+            "value_8": "30–60 miles | 48–97 km",
+            "value_9": "Up to 65 miles | Up to 105 km",
+            "value_10": "Up to 28 miles | Up to 45 km",
+            "value_11": "30–45+ miles | 48–72+ km",
+            "value_12": "30–60 miles | 48–97 km",
+            "value_13": "Up to 60 miles | Up to 97 km"
           }
         },
         "spec_5": {
@@ -168,7 +200,15 @@
             "value_2": "48V 19Ah (912 Wh)",
             "value_3": "48V 19Ah (912 Wh)",
             "value_4": "48V 18Ah (864 Wh)",
-            "value_5": "48V 21Ah (1,008 Wh)"
+            "value_5": "48V 21Ah (1,008 Wh)",
+            "value_6": "48V 20Ah (960 Wh)",
+            "value_7": "48V 20Ah (960 Wh)",
+            "value_8": "52V 20Ah (1,040 Wh)",
+            "value_9": "36V 20Ah (733 Wh)",
+            "value_10": "48V 10.4Ah (500 Wh)",
+            "value_11": "48V 20Ah (960 Wh)",
+            "value_12": "52V 15Ah (780 Wh)",
+            "value_13": "48V 15Ah (720 Wh)"
           }
         },
         "spec_6": {
@@ -180,7 +220,15 @@
             "value_2": "1.9-inch TFT (auto bright)",
             "value_3": "1.9-inch TFT (auto bright)",
             "value_4": "5.5-inch smart TFT",
-            "value_5": "5.5-inch smart TFT"
+            "value_5": "5.5-inch smart TFT",
+            "value_6": "~Basic LCD",
+            "value_7": "~Monochrome LCD",
+            "value_8": "~3.5-inch Mono LCD",
+            "value_9": "Color LCD",
+            "value_10": "~Basic LCD",
+            "value_11": "~Monochrome LCD",
+            "value_12": "~3.5-inch Mono LCD",
+            "value_13": "Color LCD"
           }
         },
         "spec_7": {
@@ -192,7 +240,15 @@
             "value_2": "~Bluetooth nearby",
             "value_3": "~Bluetooth nearby",
             "value_4": "~Bluetooth nearby",
-            "value_5": "4G + GPS + physical lock"
+            "value_5": "4G + GPS + physical lock",
+            "value_6": "~Not included",
+            "value_7": "~App only",
+            "value_8": "~Not included",
+            "value_9": "4G + GPS (ACU)",
+            "value_10": "~Not included",
+            "value_11": "~App only",
+            "value_12": "~Not included",
+            "value_13": "~Not included"
           }
         },
         "spec_8": {
@@ -204,7 +260,15 @@
             "value_2": "~Not included",
             "value_3": "~Not included",
             "value_4": "~Not included",
-            "value_5": "Included (live pressure)"
+            "value_5": "Included (live pressure)",
+            "value_6": "~Not included",
+            "value_7": "~Not included",
+            "value_8": "~Not included",
+            "value_9": "~Not included",
+            "value_10": "~Not included",
+            "value_11": "~Not included",
+            "value_12": "~Not included",
+            "value_13": "~Not included"
           }
         },
         "spec_9": {
@@ -216,7 +280,15 @@
             "value_2": "Gyro + Wheelie assist",
             "value_3": "Gyro + Wheelie assist",
             "value_4": "~Gyro posture only",
-            "value_5": "~Gyro posture only"
+            "value_5": "~Gyro posture only",
+            "value_6": "~Not included",
+            "value_7": "~Not included",
+            "value_8": "~Not included",
+            "value_9": "~Not included",
+            "value_10": "~Not included",
+            "value_11": "~Not included",
+            "value_12": "~Not included",
+            "value_13": "~Not included"
           }
         },
         "spec_10": {
@@ -228,7 +300,15 @@
             "value_2": "93 lbs | 42 kg",
             "value_3": "93 lbs | 42 kg",
             "value_4": "104 lbs | 47 kg",
-            "value_5": "112 lbs | 51 kg"
+            "value_5": "112 lbs | 51 kg",
+            "value_6": "~72 lbs | ~33 kg",
+            "value_7": "~88 lbs | ~40 kg",
+            "value_8": "~93 lbs | ~42 kg",
+            "value_9": "~77 lbs | ~35 kg",
+            "value_10": "~65 lbs | ~29 kg",
+            "value_11": "~73 lbs | ~33 kg",
+            "value_12": "~83 lbs | ~38 kg",
+            "value_13": "~77 lbs | ~35 kg"
           }
         },
         "spec_11": {
@@ -240,7 +320,15 @@
             "value_2": "265 lbs | 120 kg",
             "value_3": "265 lbs | 120 kg",
             "value_4": "330 lbs | 150 kg",
-            "value_5": "330 lbs | 150 kg"
+            "value_5": "330 lbs | 150 kg",
+            "value_6": "330 lbs | 150 kg",
+            "value_7": "325 lbs | 147 kg",
+            "value_8": "350 lbs | 159 kg",
+            "value_9": "400 lbs | 181 kg",
+            "value_10": "220 lbs | 100 kg",
+            "value_11": "325 lbs | 147 kg",
+            "value_12": "350 lbs | 159 kg",
+            "value_13": "400 lbs | 181 kg"
           }
         },
         "spec_12": {
@@ -252,7 +340,15 @@
             "value_2": "Front hydraulic fork",
             "value_3": "Front hydraulic fork",
             "value_4": "Dual hydraulic (front fork + rear shock)",
-            "value_5": "Dual hydraulic (front fork + rear shock)"
+            "value_5": "Dual hydraulic (front fork + rear shock)",
+            "value_6": "Full suspension (front + rear)",
+            "value_7": "Full air suspension",
+            "value_8": "Full air suspension",
+            "value_9": "Front 80mm fork + susp. post",
+            "value_10": "Front suspension fork",
+            "value_11": "~Rigid (edition-dependent)",
+            "value_12": "Front inverted air fork",
+            "value_13": "Front 80mm suspension fork"
           }
         },
         "spec_13": {
@@ -264,7 +360,15 @@
             "value_2": "Included standard",
             "value_3": "Included standard",
             "value_4": "~Optional accessory",
-            "value_5": "~Optional accessory"
+            "value_5": "~Optional accessory",
+            "value_6": "~Optional accessory",
+            "value_7": "~Optional accessory",
+            "value_8": "~Optional accessory",
+            "value_9": "~Optional accessory",
+            "value_10": "~Optional accessory",
+            "value_11": "~Optional accessory",
+            "value_12": "~Optional accessory",
+            "value_13": "~Optional accessory"
           }
         },
         "spec_14": {
@@ -276,7 +380,15 @@
             "value_2": "~Optional bundle",
             "value_3": "Mini Drone included",
             "value_4": "~Not included",
-            "value_5": "~Not included"
+            "value_5": "~Not included",
+            "value_6": "~Not included",
+            "value_7": "~Not included",
+            "value_8": "~Not included",
+            "value_9": "~Not included",
+            "value_10": "~Not included",
+            "value_11": "~Not included",
+            "value_12": "~Not included",
+            "value_13": "~Not included"
           }
         },
         "spec_15": {
@@ -288,7 +400,15 @@
             "value_2": "NFC / Proximity / Passcode",
             "value_3": "NFC / Proximity / Passcode",
             "value_4": "App / Proximity / Passcode",
-            "value_5": "App / Proximity / Passcode"
+            "value_5": "App / Proximity / Passcode",
+            "value_6": "~Physical key",
+            "value_7": "~Key / App",
+            "value_8": "~Key switch",
+            "value_9": "Keyless display / App",
+            "value_10": "~Physical key",
+            "value_11": "~Key / App",
+            "value_12": "~Key switch",
+            "value_13": "~Key / App"
           }
         },
         "spec_16": {
@@ -300,7 +420,15 @@
             "value_2": "USB-A + USB-C",
             "value_3": "USB-A + USB-C",
             "value_4": "USB-A + USB-C",
-            "value_5": "USB-A + USB-C"
+            "value_5": "USB-A + USB-C",
+            "value_6": "~Not specified",
+            "value_7": "~Not specified",
+            "value_8": "~Not specified",
+            "value_9": "USB port",
+            "value_10": "~Not specified",
+            "value_11": "~Not specified",
+            "value_12": "~Not specified",
+            "value_13": "USB port"
           }
         },
         "spec_17": {
@@ -312,7 +440,15 @@
             "value_2": "IPX5",
             "value_3": "IPX5",
             "value_4": "IPX5",
-            "value_5": "IPX5 bike / IPX6 battery"
+            "value_5": "IPX5 bike / IPX6 battery",
+            "value_6": "~Not specified",
+            "value_7": "~Not specified",
+            "value_8": "~Not specified",
+            "value_9": "IPX4",
+            "value_10": "~Not specified",
+            "value_11": "~Not specified",
+            "value_12": "~Not specified",
+            "value_13": "IPX4"
           }
         },
         "spec_18": {
@@ -324,7 +460,15 @@
             "value_2": "5'2\" – 6'7\" | 158 – 201 cm",
             "value_3": "5'2\" – 6'7\" | 158 – 201 cm",
             "value_4": "5'2\" – 6'7\" | 158 – 201 cm",
-            "value_5": "5'2\" – 6'7\" | 158 – 201 cm"
+            "value_5": "5'2\" – 6'7\" | 158 – 201 cm",
+            "value_6": "~Varies by rider",
+            "value_7": "~Varies by rider",
+            "value_8": "~Varies by rider",
+            "value_9": "5'3\" – 6'4\" | 160 – 193 cm",
+            "value_10": "~Varies by rider",
+            "value_11": "~Varies by rider",
+            "value_12": "~Varies by rider",
+            "value_13": "5'3\" – 6'4\" | 160 – 193 cm"
           }
         },
         "spec_19": {
@@ -336,7 +480,15 @@
             "value_2": "33.0 in | 838 mm",
             "value_3": "33.0 in | 838 mm",
             "value_4": "33.5 in | 851 mm",
-            "value_5": "33.5 in | 851 mm"
+            "value_5": "33.5 in | 851 mm",
+            "value_6": "~Not published",
+            "value_7": "~Not published",
+            "value_8": "~Not published",
+            "value_9": "~Not published",
+            "value_10": "~Not published",
+            "value_11": "~Not published",
+            "value_12": "~Not published",
+            "value_13": "~Not published"
           }
         },
         "spec_20": {
@@ -348,7 +500,15 @@
             "value_2": "Hydraulic disc brakes",
             "value_3": "Hydraulic disc brakes",
             "value_4": "Hydraulic disc brakes",
-            "value_5": "Hydraulic disc brakes"
+            "value_5": "Hydraulic disc brakes",
+            "value_6": "Hydraulic disc brakes",
+            "value_7": "4-piston hydraulic disc",
+            "value_8": "4-piston hydraulic disc",
+            "value_9": "Hydraulic disc brakes",
+            "value_10": "Hydraulic disc brakes",
+            "value_11": "2-piston hydraulic disc",
+            "value_12": "4-piston hydraulic disc",
+            "value_13": "Hydraulic disc brakes"
           }
         },
         "spec_21": {
@@ -360,35 +520,189 @@
             "value_2": "2-Year Limited",
             "value_3": "2-Year Limited",
             "value_4": "2-Year Limited",
-            "value_5": "2-Year Limited"
+            "value_5": "2-Year Limited",
+            "value_6": "Up to 2 Years (by part)",
+            "value_7": "~Limited (extended extra)",
+            "value_8": "1-Year Limited",
+            "value_9": "2-Year Limited",
+            "value_10": "Up to 2 Years (by part)",
+            "value_11": "~Limited (extended extra)",
+            "value_12": "1-Year Limited",
+            "value_13": "2-Year Limited"
+          }
+        },
+        "bike_6": {
+          "type": "bike",
+          "settings": {
+            "price": "~$1,699",
+            "compare_price": "",
+            "title": "Macfox X2 Pro",
+            "title_accent": "",
+            "title_suffix": "",
+            "tagline": "Full-suspension Class 2 moped-style fat-tire eBike.",
+            "asset_image": "rival-macfox-x2.png",
+            "is_competitor": true,
+            "price_note": "Public manufacturer MSRP"
+          }
+        },
+        "bike_7": {
+          "type": "bike",
+          "settings": {
+            "price": "~$3,895+",
+            "compare_price": "",
+            "title": "Super73-R Adv. SE",
+            "title_accent": "",
+            "title_suffix": "",
+            "tagline": "Premium full-suspension adventure moped-style eBike.",
+            "asset_image": "rival-super73-r.jpg",
+            "is_competitor": true,
+            "price_note": "Public manufacturer MSRP"
+          }
+        },
+        "bike_8": {
+          "type": "bike",
+          "settings": {
+            "price": "~$2,095",
+            "compare_price": "",
+            "title": "Ride1Up Revv 1 FS",
+            "title_accent": "",
+            "title_suffix": "",
+            "tagline": "52V full-suspension moto-style eBike with 100 Nm motor.",
+            "asset_image": "rival-revv1-fs.webp",
+            "is_competitor": true,
+            "price_note": "Public manufacturer MSRP"
+          }
+        },
+        "bike_9": {
+          "type": "bike",
+          "settings": {
+            "price": "~$1,999",
+            "compare_price": "",
+            "title": "Aventon Aventure.3",
+            "title_accent": "",
+            "title_suffix": "",
+            "tagline": "All-terrain 26-inch fat-tire eBike with 4G ACU.",
+            "asset_image": "rival-aventon-a3.jpg",
+            "is_competitor": true,
+            "price_note": "Public manufacturer MSRP"
+          }
+        },
+        "bike_10": {
+          "type": "bike",
+          "settings": {
+            "price": "~$1,099",
+            "compare_price": "",
+            "title": "Macfox X1S",
+            "title_accent": "",
+            "title_suffix": "",
+            "tagline": "Entry-level 500W Class 2 commuter moped-style eBike.",
+            "asset_image": "rival-macfox-x1s.jpg",
+            "is_competitor": true,
+            "price_note": "Public manufacturer MSRP"
+          }
+        },
+        "bike_11": {
+          "type": "bike",
+          "settings": {
+            "price": "~$1,895",
+            "compare_price": "",
+            "title": "Super73-S2 SE",
+            "title_accent": "",
+            "title_suffix": "",
+            "tagline": "Classic cruiser moped-style eBike with 960 Wh battery.",
+            "asset_image": "rival-super73-s2.jpg",
+            "is_competitor": true,
+            "price_note": "Public manufacturer MSRP"
+          }
+        },
+        "bike_12": {
+          "type": "bike",
+          "settings": {
+            "price": "~$1,895",
+            "compare_price": "",
+            "title": "Ride1Up Revv 1 HT",
+            "title_accent": "",
+            "title_suffix": "",
+            "tagline": "52V hardtail moto-style eBike with front air fork.",
+            "asset_image": "rival-revv1-ht.jpg",
+            "is_competitor": true,
+            "price_note": "Public manufacturer MSRP"
+          }
+        },
+        "bike_13": {
+          "type": "bike",
+          "settings": {
+            "price": "~$1,999",
+            "compare_price": "",
+            "title": "Aventon Aventure.2",
+            "title_accent": "",
+            "title_suffix": "",
+            "tagline": "Torque-sensor fat-tire commuter eBike with 720 Wh battery.",
+            "asset_image": "rival-aventon-a2.jpg",
+            "is_competitor": true,
+            "price_note": "Public manufacturer MSRP"
+          }
+        },
+        "spec_22": {
+          "type": "spec",
+          "settings": {
+            "label": "UL 2849 Safety",
+            "core": true,
+            "value_1": "UL 2849 Certified",
+            "value_2": "UL 2849 Certified",
+            "value_3": "UL 2849 Certified",
+            "value_4": "UL 2849 Certified",
+            "value_5": "UL 2849 Certified",
+            "value_6": "UL 2849 & UL 2271",
+            "value_7": "~UL 2271 battery only",
+            "value_8": "UL 2849 & UL 2271",
+            "value_9": "UL 2849 Certified",
+            "value_10": "UL 2849 & UL 2271",
+            "value_11": "~UL 2271 battery only",
+            "value_12": "UL 2849 & UL 2271",
+            "value_13": "UL 2849 Certified"
           }
         },
         "preset_1": {
           "type": "preset",
           "settings": {
-            "label": "T26 vs T26 Pro vs X26 Pro",
-            "bikes": "1,2,5"
+            "label": "X26 Pro vs Macfox & Super73",
+            "bikes": "5,6,7"
           }
         },
         "preset_2": {
+          "type": "preset",
+          "settings": {
+            "label": "X26 Pro vs Revv 1 & Aventon",
+            "bikes": "5,8,9"
+          }
+        },
+        "preset_3": {
+          "type": "preset",
+          "settings": {
+            "label": "T26 Pro vs Street Rivals",
+            "bikes": "2,10,11"
+          }
+        },
+        "preset_4": {
+          "type": "preset",
+          "settings": {
+            "label": "AOTOS Lineup",
+            "bikes": "1,2,5"
+          }
+        },
+        "preset_5": {
           "type": "preset",
           "settings": {
             "label": "T26 Series",
             "bikes": "1,2,3"
           }
         },
-        "preset_3": {
+        "preset_6": {
           "type": "preset",
           "settings": {
             "label": "X26 Series",
             "bikes": "4,5"
-          }
-        },
-        "preset_4": {
-          "type": "preset",
-          "settings": {
-            "label": "T26 Pro vs X26 Pro",
-            "bikes": "2,5"
           }
         }
       },
@@ -398,6 +712,14 @@
         "bike_3",
         "bike_4",
         "bike_5",
+        "bike_6",
+        "bike_7",
+        "bike_8",
+        "bike_9",
+        "bike_10",
+        "bike_11",
+        "bike_12",
+        "bike_13",
         "spec_1",
         "spec_2",
         "spec_3",
@@ -410,6 +732,7 @@
         "spec_10",
         "spec_11",
         "spec_12",
+        "spec_22",
         "spec_13",
         "spec_14",
         "spec_15",
@@ -422,11 +745,13 @@
         "preset_1",
         "preset_2",
         "preset_3",
-        "preset_4"
+        "preset_4",
+        "preset_5",
+        "preset_6"
       ],
       "settings": {
-        "heading": "Compare AOTOS Electric Bikes",
-        "description": "Compare all five AOTOS FLUX models side by side — real cockpit hardware, riding setups, live US pricing, and full technical specifications.",
+        "heading": "Compare AOTOS & Other Electric Bikes",
+        "description": "Compare AOTOS FLUX T26 & X26 electric bikes side by side — and head-to-head against Macfox, Super73, Ride1Up Revv 1, and Aventon on power, torque, range, smart tech, and value.",
         "presets_aria": "Quick model matchups",
         "show_diff": false,
         "diff_label": "Differences only",
@@ -439,7 +764,7 @@
         "cols_2": "2 Bikes",
         "cols_3": "3 Bikes",
         "axis_kicker": "Models",
-        "axis_text": "Select any model from the T26 or X26 series to compare live specs.",
+        "axis_text": "Select any AOTOS FLUX or rival model to compare live specs.",
         "select_aria": "Select a model to compare",
         "shop_label": "Shop Now",
         "learn_label": "Learn More",
@@ -744,258 +1069,10 @@
         "padding_top_mobile": 40,
         "padding_bottom_mobile": 64
       }
-    },
-    "compare_rivals": {
-      "type": "aotos-compare-rivals",
-      "blocks": {
-        "r_x26_macfox": {
-          "type": "rival",
-          "settings": {
-            "tier": "x26",
-            "name": "Macfox X2 Pro",
-            "price": "~$1,699",
-            "asset_image": "rival-macfox-x2.png",
-            "peak_label": "1,000W",
-            "peak_sub": "750W rated",
-            "peak_pct": 50,
-            "torque_label": "65 Nm",
-            "torque_pct": 65,
-            "range_label": "40 mi",
-            "range_sub": "960 Wh (48V 20Ah)",
-            "range_pct": 57,
-            "speed": "20 mph",
-            "speed_sub": "Class 2",
-            "suspension": "Full Suspension",
-            "display": "Basic LCD",
-            "smart_has": false,
-            "smart_label": "Not included",
-            "ul_has": true,
-            "ul_label": "UL 2849",
-            "warranty": "Up to 2 Yrs*"
-          }
-        },
-        "r_x26_super73": {
-          "type": "rival",
-          "settings": {
-            "tier": "x26",
-            "name": "Super73-R Adv. SE",
-            "price": "~$3,895+",
-            "asset_image": "rival-super73-r.jpg",
-            "peak_label": "750W*",
-            "peak_sub": "Nominal rated",
-            "peak_pct": 38,
-            "torque_label": "—",
-            "torque_pct": 0,
-            "range_label": "40–55 mi",
-            "range_sub": "960 Wh (48V 20Ah)",
-            "range_pct": 79,
-            "speed": "20 mph",
-            "speed_sub": "28+ unlocked",
-            "suspension": "Full Air",
-            "display": "Mono LCD",
-            "smart_has": false,
-            "smart_label": "Not included",
-            "ul_has": false,
-            "ul_label": "UL 2271 Battery",
-            "warranty": "Limited"
-          }
-        },
-        "r_x26_revv1": {
-          "type": "rival",
-          "settings": {
-            "tier": "x26",
-            "name": "Ride1Up Revv 1 FS",
-            "price": "~$2,095",
-            "asset_image": "rival-revv1-fs.webp",
-            "peak_label": "~1,456W",
-            "peak_sub": "750W rated",
-            "peak_pct": 73,
-            "torque_label": "100 Nm",
-            "torque_pct": 100,
-            "range_label": "30–60 mi",
-            "range_sub": "1,040 Wh (52V 20Ah)",
-            "range_pct": 86,
-            "speed": "20 mph",
-            "speed_sub": "28+ off-road",
-            "suspension": "Full Air",
-            "display": "3.5\" Mono LCD",
-            "smart_has": false,
-            "smart_label": "Not included",
-            "ul_has": true,
-            "ul_label": "UL 2849",
-            "warranty": "1 Year"
-          }
-        },
-        "r_x26_aventon": {
-          "type": "rival",
-          "settings": {
-            "tier": "x26",
-            "name": "Aventon Aventure.3",
-            "price": "~$1,999",
-            "asset_image": "rival-aventon-a3.jpg",
-            "peak_label": "1,440W",
-            "peak_sub": "750W rated · Boost",
-            "peak_pct": 72,
-            "torque_label": "80 Nm",
-            "torque_pct": 80,
-            "range_label": "65 mi",
-            "range_sub": "733 Wh (36V 20Ah)",
-            "range_pct": 93,
-            "speed": "20 mph",
-            "speed_sub": "Class 3 unlock",
-            "suspension": "Front + Post",
-            "display": "Color LCD",
-            "smart_has": true,
-            "smart_label": "4G GPS (ACU)",
-            "ul_has": true,
-            "ul_label": "UL 2849",
-            "warranty": "2 Years"
-          }
-        },
-        "r_t26_macfox": {
-          "type": "rival",
-          "settings": {
-            "tier": "t26",
-            "name": "Macfox X1S",
-            "price": "~$1,099",
-            "asset_image": "rival-macfox-x1s.jpg",
-            "peak_label": "750W",
-            "peak_sub": "500W rated",
-            "peak_pct": 38,
-            "torque_label": "65 Nm",
-            "torque_pct": 65,
-            "range_label": "28 mi",
-            "range_sub": "500 Wh (48V 10.4Ah)",
-            "range_pct": 47,
-            "speed": "20 mph",
-            "speed_sub": "Class 2",
-            "suspension": "Front Fork",
-            "display": "Basic LCD",
-            "smart_has": false,
-            "smart_label": "Not included",
-            "ul_has": true,
-            "ul_label": "UL 2849",
-            "warranty": "Up to 2 Yrs*"
-          }
-        },
-        "r_t26_super73": {
-          "type": "rival",
-          "settings": {
-            "tier": "t26",
-            "name": "Super73-S2 SE",
-            "price": "~$1,895",
-            "asset_image": "rival-super73-s2.jpg",
-            "peak_label": "750W*",
-            "peak_sub": "Nominal rated",
-            "peak_pct": 38,
-            "torque_label": "—",
-            "torque_pct": 0,
-            "range_label": "30–45+ mi",
-            "range_sub": "960 Wh (48V 20Ah)",
-            "range_pct": 75,
-            "speed": "20 mph",
-            "speed_sub": "28 unlocked",
-            "suspension": "Rigid*",
-            "display": "Mono LCD",
-            "smart_has": false,
-            "smart_label": "Not included",
-            "ul_has": false,
-            "ul_label": "UL 2271 Battery",
-            "warranty": "Limited"
-          }
-        },
-        "r_t26_revv1": {
-          "type": "rival",
-          "settings": {
-            "tier": "t26",
-            "name": "Ride1Up Revv 1 HT",
-            "price": "~$1,895",
-            "asset_image": "rival-revv1-ht.jpg",
-            "peak_label": "~1,300W",
-            "peak_sub": "750W rated",
-            "peak_pct": 65,
-            "torque_label": "100 Nm",
-            "torque_pct": 100,
-            "range_label": "30–60 mi",
-            "range_sub": "780 Wh (52V 15Ah)",
-            "range_pct": 100,
-            "speed": "20 mph",
-            "speed_sub": "28+ off-road",
-            "suspension": "Front Air Fork",
-            "display": "3.5\" Mono LCD",
-            "smart_has": false,
-            "smart_label": "Not included",
-            "ul_has": true,
-            "ul_label": "UL 2849",
-            "warranty": "1 Year"
-          }
-        },
-        "r_t26_aventon": {
-          "type": "rival",
-          "settings": {
-            "tier": "t26",
-            "name": "Aventon Aventure.2",
-            "price": "~$1,999",
-            "asset_image": "rival-aventon-a2.jpg",
-            "peak_label": "1,130W",
-            "peak_sub": "750W rated",
-            "peak_pct": 57,
-            "torque_label": "80 Nm",
-            "torque_pct": 80,
-            "range_label": "60 mi",
-            "range_sub": "720 Wh (48V 15Ah)",
-            "range_pct": 100,
-            "speed": "20 mph",
-            "speed_sub": "28 Class 3",
-            "suspension": "Front 80mm",
-            "display": "Color LCD",
-            "smart_has": false,
-            "smart_label": "Not included",
-            "ul_has": true,
-            "ul_label": "UL 2849",
-            "warranty": "2 Years"
-          }
-        }
-      },
-      "block_order": [
-        "r_x26_macfox",
-        "r_x26_super73",
-        "r_x26_revv1",
-        "r_x26_aventon",
-        "r_t26_macfox",
-        "r_t26_super73",
-        "r_t26_revv1",
-        "r_t26_aventon"
-      ],
-      "settings": {
-        "heading": "AOTOS FLUX vs Macfox, Super73, Ride1Up & Aventon",
-        "subheading": "Compare peak power, torque, battery range, and smart tech side by side.",
-        "tab1_label": "FLUX X26 Pro",
-        "tab1_aotos_image": "shopify://shop_images/aotos-flux-x26-series-ebike-3064040.jpg",
-        "tab1_aotos_name": "FLUX X26",
-        "tab1_aotos_accent": "Pro",
-        "tab1_aotos_price": "$2,099",
-        "tab1_aotos_was": "$2,299",
-        "tab1_aotos_url": "/products/flux-x26-pro",
-        "tab2_label": "FLUX T26 Pro",
-        "tab2_aotos_image": "shopify://shop_images/aotos-flux-x26-series-ebike-9938586.png",
-        "tab2_aotos_name": "FLUX T26",
-        "tab2_aotos_accent": "Pro",
-        "tab2_aotos_price": "$1,799",
-        "tab2_aotos_was": "$1,899",
-        "tab2_aotos_url": "/products/flux-t26-pro",
-        "disclaimer": "*Competitor specs & pricing based on 2026 public manufacturer listings and subject to change.",
-        "bg_color": "#ffffff",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "padding_top_mobile": 44,
-        "padding_bottom_mobile": 48
-      }
     }
   },
   "order": [
     "compare_main",
-    "compare_rivals",
     "compare_hardware",
     "compare_picks",
     "compare_faq",
