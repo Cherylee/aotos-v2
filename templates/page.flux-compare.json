@@ -730,349 +730,244 @@
     "compare_rivals": {
       "type": "aotos-compare-rivals",
       "blocks": {
-        "x26_h1": {
-          "type": "highlight",
+        "r_x26_macfox": {
+          "type": "rival",
           "settings": {
             "tier": "x26",
-            "metric": "2,000W Peak · 100 Nm",
-            "title": "Class-Leading Peak Burst",
-            "desc": "Higher peak BOOST power than Macfox X2 Pro (1,000W), Aventon Aventure.3 (1,440W), and Ride1Up Revv 1 FS (~1,456W)."
+            "name": "Macfox X2 Pro",
+            "price": "~$1,699",
+            "asset_image": "rival-macfox-x2.png",
+            "peak_label": "1,000W",
+            "peak_sub": "750W rated",
+            "peak_pct": 50,
+            "torque_label": "65 Nm",
+            "torque_pct": 65,
+            "range_label": "40 mi",
+            "range_sub": "960 Wh (48V 20Ah)",
+            "range_pct": 57,
+            "speed": "20 mph",
+            "speed_sub": "Class 2",
+            "suspension": "Full Suspension",
+            "display": "Basic LCD",
+            "smart_has": false,
+            "smart_label": "Not included",
+            "ul_has": true,
+            "ul_label": "UL 2849",
+            "warranty": "Up to 2 Yrs*"
           }
         },
-        "x26_h2": {
-          "type": "highlight",
+        "r_x26_super73": {
+          "type": "rival",
           "settings": {
             "tier": "x26",
-            "metric": "5.5\" TFT · 4G GPS · TPMS",
-            "title": "Connected Smart Cockpit",
-            "desc": "Built-in 4G GPS anti-theft tracking, live tire pressure monitoring (TPMS), and map mirroring — features missing on Macfox, Super73, and Revv 1."
+            "name": "Super73-R Adv. SE",
+            "price": "~$3,895+",
+            "asset_image": "rival-super73-r.jpg",
+            "peak_label": "750W*",
+            "peak_sub": "Nominal rated",
+            "peak_pct": 38,
+            "torque_label": "—",
+            "torque_pct": 0,
+            "range_label": "40–55 mi",
+            "range_sub": "960 Wh (48V 20Ah)",
+            "range_pct": 79,
+            "speed": "20 mph",
+            "speed_sub": "28+ unlocked",
+            "suspension": "Full Air",
+            "display": "Mono LCD",
+            "smart_has": false,
+            "smart_label": "Not included",
+            "ul_has": false,
+            "ul_label": "UL 2271 Battery",
+            "warranty": "Limited"
           }
         },
-        "x26_h3": {
-          "type": "highlight",
+        "r_x26_revv1": {
+          "type": "rival",
           "settings": {
             "tier": "x26",
-            "metric": "Save ~$1,800 vs Super73-R",
-            "title": "Flagship Specs, Direct Price",
-            "desc": "Dual hydraulic suspension, 1,008 Wh battery, full UL 2849 certification, and a 2-year warranty at $2,099 with holiday promo."
+            "name": "Ride1Up Revv 1 FS",
+            "price": "~$2,095",
+            "asset_image": "rival-revv1-fs.webp",
+            "peak_label": "~1,456W",
+            "peak_sub": "750W rated",
+            "peak_pct": 73,
+            "torque_label": "100 Nm",
+            "torque_pct": 100,
+            "range_label": "30–60 mi",
+            "range_sub": "1,040 Wh (52V 20Ah)",
+            "range_pct": 86,
+            "speed": "20 mph",
+            "speed_sub": "28+ off-road",
+            "suspension": "Full Air",
+            "display": "3.5\" Mono LCD",
+            "smart_has": false,
+            "smart_label": "Not included",
+            "ul_has": true,
+            "ul_label": "UL 2849",
+            "warranty": "1 Year"
           }
         },
-        "t26_h1": {
-          "type": "highlight",
-          "settings": {
-            "tier": "t26",
-            "metric": "2,000W Peak Under $1,800",
-            "title": "Pro Torque in a Street Frame",
-            "desc": "Outperforms Macfox X1S (750W / 65 Nm) and Aventon Aventure.2 (1,130W / 80 Nm) with 2,000W peak BOOST and 100 Nm torque."
-          }
-        },
-        "t26_h2": {
-          "type": "highlight",
-          "settings": {
-            "tier": "t26",
-            "metric": "NFC Unlock + Wheelie Assist",
-            "title": "Built for Everyday Riding",
-            "desc": "Keyless NFC card/phone unlock, 1.9\" auto-bright TFT with nav mirroring, gyro Wheelie Assist, and USB-A/USB-C output."
-          }
-        },
-        "t26_h3": {
-          "type": "highlight",
-          "settings": {
-            "tier": "t26",
-            "metric": "2x Warranty vs Revv 1 HT",
-            "title": "UL 2849 + 2-Year Coverage",
-            "desc": "Full-bike UL 2849 certification, 912 Wh battery (up to 55 mi), included frame bag, and 2-year limited warranty at $1,799 w/ promo."
-          }
-        },
-        "x26_r1": {
-          "type": "spec_row",
+        "r_x26_aventon": {
+          "type": "rival",
           "settings": {
             "tier": "x26",
-            "label": "Price (USD)",
-            "aotos_value": "$2,099 w/ promo ($2,299 list)",
-            "c1_value": "~$1,699",
-            "c2_value": "~$3,895+",
-            "c3_value": "~$2,095",
-            "c4_value": "~$1,999",
-            "highlight_aotos": true
+            "name": "Aventon Aventure.3",
+            "price": "~$1,999",
+            "asset_image": "rival-aventon-a3.jpg",
+            "peak_label": "1,440W",
+            "peak_sub": "750W rated · Boost",
+            "peak_pct": 72,
+            "torque_label": "80 Nm",
+            "torque_pct": 80,
+            "range_label": "65 mi",
+            "range_sub": "733 Wh (36V 20Ah)",
+            "range_pct": 93,
+            "speed": "20 mph",
+            "speed_sub": "Class 3 unlock",
+            "suspension": "Front + Post",
+            "display": "Color LCD",
+            "smart_has": true,
+            "smart_label": "4G GPS (ACU)",
+            "ul_has": true,
+            "ul_label": "UL 2849",
+            "warranty": "2 Years"
           }
         },
-        "x26_r2": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "x26",
-            "label": "Motor (Rated / Peak)",
-            "aotos_value": "750W / 2,000W peak (BOOST)",
-            "c1_value": "750W / 1,000W peak",
-            "c2_value": "750W nominal",
-            "c3_value": "750W / ~1,456W peak",
-            "c4_value": "750W / 1,440W peak",
-            "highlight_aotos": true
-          }
-        },
-        "x26_r3": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "x26",
-            "label": "Max Torque",
-            "aotos_value": "100 Nm",
-            "c1_value": "65 Nm",
-            "c2_value": "Not published",
-            "c3_value": "100 Nm",
-            "c4_value": "80 Nm",
-            "highlight_aotos": true
-          }
-        },
-        "x26_r4": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "x26",
-            "label": "Top Speed",
-            "aotos_value": "28 mph (BOOST)",
-            "c1_value": "20 mph (Class 2)",
-            "c2_value": "20 mph (28+ unlocked)",
-            "c3_value": "20 mph (28+ off-road)",
-            "c4_value": "20 mph (Class 3 unlock)",
-            "highlight_aotos": true
-          }
-        },
-        "x26_r5": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "x26",
-            "label": "Battery & Range",
-            "aotos_value": "48V 21Ah (1,008 Wh) · Up to 70 mi",
-            "c1_value": "48V 20Ah (960 Wh) · Up to 40 mi",
-            "c2_value": "48V 20Ah (960 Wh) · 40–55 mi",
-            "c3_value": "52V 20Ah (1,040 Wh) · 30–60 mi",
-            "c4_value": "36V 20Ah (733 Wh) · Up to 65 mi",
-            "highlight_aotos": true
-          }
-        },
-        "x26_r6": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "x26",
-            "label": "Suspension",
-            "aotos_value": "Dual hydraulic (front + rear)",
-            "c1_value": "Full suspension (front + rear)",
-            "c2_value": "Full air suspension",
-            "c3_value": "Full air suspension",
-            "c4_value": "Front 80mm fork + susp. post",
-            "highlight_aotos": false
-          }
-        },
-        "x26_r7": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "x26",
-            "label": "Smart Tech & Cockpit",
-            "aotos_value": "5.5\" TFT · 4G GPS · Live TPMS",
-            "c1_value": "Basic LCD · No GPS/TPMS",
-            "c2_value": "Monochrome LCD + App",
-            "c3_value": "3.5\" Mono LCD · No App/GPS",
-            "c4_value": "Color LCD · 4G GPS (ACU)",
-            "highlight_aotos": true
-          }
-        },
-        "x26_r8": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "x26",
-            "label": "Safety Certification",
-            "aotos_value": "UL 2849 Certified",
-            "c1_value": "UL 2849 & UL 2271",
-            "c2_value": "UL 2271 Battery",
-            "c3_value": "UL 2849 & UL 2271",
-            "c4_value": "UL 2849 / UL 2271",
-            "highlight_aotos": false
-          }
-        },
-        "x26_r9": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "x26",
-            "label": "Warranty",
-            "aotos_value": "2-Year Limited",
-            "c1_value": "Up to 2 Years (by part)",
-            "c2_value": "Limited (extended extra)",
-            "c3_value": "1-Year Limited",
-            "c4_value": "2-Year Limited",
-            "highlight_aotos": true
-          }
-        },
-        "t26_r1": {
-          "type": "spec_row",
+        "r_t26_macfox": {
+          "type": "rival",
           "settings": {
             "tier": "t26",
-            "label": "Price (USD)",
-            "aotos_value": "$1,799 w/ promo ($1,899 list)",
-            "c1_value": "~$1,099",
-            "c2_value": "~$1,895",
-            "c3_value": "~$1,895",
-            "c4_value": "~$1,999",
-            "highlight_aotos": true
+            "name": "Macfox X1S",
+            "price": "~$1,099",
+            "asset_image": "rival-macfox-x1s.jpg",
+            "peak_label": "750W",
+            "peak_sub": "500W rated",
+            "peak_pct": 38,
+            "torque_label": "65 Nm",
+            "torque_pct": 65,
+            "range_label": "28 mi",
+            "range_sub": "500 Wh (48V 10.4Ah)",
+            "range_pct": 47,
+            "speed": "20 mph",
+            "speed_sub": "Class 2",
+            "suspension": "Front Fork",
+            "display": "Basic LCD",
+            "smart_has": false,
+            "smart_label": "Not included",
+            "ul_has": true,
+            "ul_label": "UL 2849",
+            "warranty": "Up to 2 Yrs*"
           }
         },
-        "t26_r2": {
-          "type": "spec_row",
+        "r_t26_super73": {
+          "type": "rival",
           "settings": {
             "tier": "t26",
-            "label": "Motor (Rated / Peak)",
-            "aotos_value": "750W / 2,000W peak (BOOST)",
-            "c1_value": "500W / 750W peak",
-            "c2_value": "750W nominal",
-            "c3_value": "750W / ~1,300W peak",
-            "c4_value": "750W / 1,130W peak",
-            "highlight_aotos": true
+            "name": "Super73-S2 SE",
+            "price": "~$1,895",
+            "asset_image": "rival-super73-s2.jpg",
+            "peak_label": "750W*",
+            "peak_sub": "Nominal rated",
+            "peak_pct": 38,
+            "torque_label": "—",
+            "torque_pct": 0,
+            "range_label": "30–45+ mi",
+            "range_sub": "960 Wh (48V 20Ah)",
+            "range_pct": 75,
+            "speed": "20 mph",
+            "speed_sub": "28 unlocked",
+            "suspension": "Rigid*",
+            "display": "Mono LCD",
+            "smart_has": false,
+            "smart_label": "Not included",
+            "ul_has": false,
+            "ul_label": "UL 2271 Battery",
+            "warranty": "Limited"
           }
         },
-        "t26_r3": {
-          "type": "spec_row",
+        "r_t26_revv1": {
+          "type": "rival",
           "settings": {
             "tier": "t26",
-            "label": "Max Torque",
-            "aotos_value": "100 Nm",
-            "c1_value": "65 Nm",
-            "c2_value": "Not published",
-            "c3_value": "100 Nm",
-            "c4_value": "80 Nm",
-            "highlight_aotos": true
+            "name": "Ride1Up Revv 1 HT",
+            "price": "~$1,895",
+            "asset_image": "rival-revv1-ht.jpg",
+            "peak_label": "~1,300W",
+            "peak_sub": "750W rated",
+            "peak_pct": 65,
+            "torque_label": "100 Nm",
+            "torque_pct": 100,
+            "range_label": "30–60 mi",
+            "range_sub": "780 Wh (52V 15Ah)",
+            "range_pct": 100,
+            "speed": "20 mph",
+            "speed_sub": "28+ off-road",
+            "suspension": "Front Air Fork",
+            "display": "3.5\" Mono LCD",
+            "smart_has": false,
+            "smart_label": "Not included",
+            "ul_has": true,
+            "ul_label": "UL 2849",
+            "warranty": "1 Year"
           }
         },
-        "t26_r4": {
-          "type": "spec_row",
+        "r_t26_aventon": {
+          "type": "rival",
           "settings": {
             "tier": "t26",
-            "label": "Top Speed",
-            "aotos_value": "28 mph (BOOST)",
-            "c1_value": "20 mph (Class 2)",
-            "c2_value": "20 mph (28 unlocked)",
-            "c3_value": "20 mph (28+ off-road)",
-            "c4_value": "20 mph (28 Class 3)",
-            "highlight_aotos": true
-          }
-        },
-        "t26_r5": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "t26",
-            "label": "Battery & Range",
-            "aotos_value": "48V 19Ah (912 Wh) · Up to 55 mi",
-            "c1_value": "48V 10.4Ah (500 Wh) · Up to 28 mi",
-            "c2_value": "48V 20Ah (960 Wh) · 30–45+ mi",
-            "c3_value": "52V 15Ah (780 Wh) · 30–60 mi",
-            "c4_value": "48V 15Ah (720 Wh) · Up to 60 mi",
-            "highlight_aotos": true
-          }
-        },
-        "t26_r6": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "t26",
-            "label": "Suspension",
-            "aotos_value": "Front hydraulic fork",
-            "c1_value": "Front suspension fork",
-            "c2_value": "Rigid (edition-dependent)",
-            "c3_value": "Front inverted air fork",
-            "c4_value": "Front 80mm suspension fork",
-            "highlight_aotos": false
-          }
-        },
-        "t26_r7": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "t26",
-            "label": "Smart Tech & Cockpit",
-            "aotos_value": "1.9\" TFT · NFC · Wheelie Assist",
-            "c1_value": "Basic LCD · No NFC/App",
-            "c2_value": "Monochrome LCD + App",
-            "c3_value": "3.5\" Mono LCD · No App/NFC",
-            "c4_value": "Color LCD + App · Torque Sensor",
-            "highlight_aotos": true
-          }
-        },
-        "t26_r8": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "t26",
-            "label": "Safety Certification",
-            "aotos_value": "UL 2849 Certified",
-            "c1_value": "UL 2849 & UL 2271",
-            "c2_value": "UL 2271 Battery",
-            "c3_value": "UL 2849 & UL 2271",
-            "c4_value": "UL 2849 Certified",
-            "highlight_aotos": false
-          }
-        },
-        "t26_r9": {
-          "type": "spec_row",
-          "settings": {
-            "tier": "t26",
-            "label": "Warranty",
-            "aotos_value": "2-Year Limited",
-            "c1_value": "Up to 2 Years (by part)",
-            "c2_value": "Limited (extended extra)",
-            "c3_value": "1-Year Limited",
-            "c4_value": "2-Year Limited",
-            "highlight_aotos": true
+            "name": "Aventon Aventure.2",
+            "price": "~$1,999",
+            "asset_image": "rival-aventon-a2.jpg",
+            "peak_label": "1,130W",
+            "peak_sub": "750W rated",
+            "peak_pct": 57,
+            "torque_label": "80 Nm",
+            "torque_pct": 80,
+            "range_label": "60 mi",
+            "range_sub": "720 Wh (48V 15Ah)",
+            "range_pct": 100,
+            "speed": "20 mph",
+            "speed_sub": "28 Class 3",
+            "suspension": "Front 80mm",
+            "display": "Color LCD",
+            "smart_has": false,
+            "smart_label": "Not included",
+            "ul_has": true,
+            "ul_label": "UL 2849",
+            "warranty": "2 Years"
           }
         }
       },
       "block_order": [
-        "x26_h1",
-        "x26_h2",
-        "x26_h3",
-        "t26_h1",
-        "t26_h2",
-        "t26_h3",
-        "x26_r1",
-        "x26_r2",
-        "x26_r3",
-        "x26_r4",
-        "x26_r5",
-        "x26_r6",
-        "x26_r7",
-        "x26_r8",
-        "x26_r9",
-        "t26_r1",
-        "t26_r2",
-        "t26_r3",
-        "t26_r4",
-        "t26_r5",
-        "t26_r6",
-        "t26_r7",
-        "t26_r8",
-        "t26_r9"
+        "r_x26_macfox",
+        "r_x26_super73",
+        "r_x26_revv1",
+        "r_x26_aventon",
+        "r_t26_macfox",
+        "r_t26_super73",
+        "r_t26_revv1",
+        "r_t26_aventon"
       ],
       "settings": {
-        "kicker": "HOW AOTOS STACKS UP",
-        "heading": "AOTOS vs Leading eBike Brands",
-        "subheading": "See how AOTOS FLUX compares against Macfox, Super73, Ride1Up, and Aventon on peak power, torque, range, smart tech, safety certification, and warranty.",
-        "tab1_label": "All-Terrain · FLUX X26 Pro",
-        "tab1_badge": "Flagship Value",
-        "tab1_aotos_name": "AOTOS FLUX X26 Pro",
-        "tab1_aotos_sub": "$2,099 w/ promo ($2,299 list)",
-        "tab1_c1_name": "Macfox X2 Pro",
-        "tab1_c2_name": "Super73-R Adv. SE",
-        "tab1_c3_name": "Ride1Up Revv 1 FS",
-        "tab1_c4_name": "Aventon Aventure.3",
-        "tab1_cta_label": "Shop FLUX X26 Pro",
-        "tab1_cta_url": "/products/flux-x26-pro",
-        "tab2_label": "Street Commuter · FLUX T26 Pro",
-        "tab2_badge": "Street Power",
-        "tab2_aotos_name": "AOTOS FLUX T26 Pro",
-        "tab2_aotos_sub": "$1,799 w/ promo ($1,899 list)",
-        "tab2_c1_name": "Macfox X1S",
-        "tab2_c2_name": "Super73-S2 SE",
-        "tab2_c3_name": "Ride1Up Revv 1 HT",
-        "tab2_c4_name": "Aventon Aventure.2",
-        "tab2_cta_label": "Shop FLUX T26 Pro",
-        "tab2_cta_url": "/products/flux-t26-pro",
-        "secondary_cta_label": "Browse All AOTOS eBikes",
-        "secondary_cta_url": "/collections/smart-electric-bicycle",
-        "disclaimer": "*Competitor specifications and pricing reflect publicly available manufacturer listings as of 2026 and are subject to change. Actual range and speed depend on rider weight, terrain, assist level, and local regulations.",
-        "bg_color": "#f7f7f8",
+        "heading": "How FLUX Compares",
+        "subheading": "Side-by-side against leading moped-style and fat-tire eBikes.",
+        "tab1_label": "FLUX X26 Pro",
+        "tab1_aotos_image": "shopify://shop_images/aotos-flux-x26-series-ebike-3064040.jpg",
+        "tab1_aotos_name": "FLUX X26",
+        "tab1_aotos_accent": "Pro",
+        "tab1_aotos_price": "$2,099",
+        "tab1_aotos_was": "$2,299",
+        "tab1_aotos_url": "/products/flux-x26-pro",
+        "tab2_label": "FLUX T26 Pro",
+        "tab2_aotos_image": "shopify://shop_images/aotos-flux-x26-series-ebike-9938586.png",
+        "tab2_aotos_name": "FLUX T26",
+        "tab2_aotos_accent": "Pro",
+        "tab2_aotos_price": "$1,799",
+        "tab2_aotos_was": "$1,899",
+        "tab2_aotos_url": "/products/flux-t26-pro",
+        "disclaimer": "*Competitor specs & pricing based on 2026 public manufacturer listings and subject to change.",
+        "bg_color": "#ffffff",
         "padding_top": 72,
         "padding_bottom": 72,
         "padding_top_mobile": 44,
