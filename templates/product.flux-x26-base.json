@@ -247,7 +247,9 @@
             "q_4": "What shipping, return, and warranty terms apply?",
             "a_4": "<p>Includes free contiguous US shipping, 30-day returns on unused bikes, a <a href=\"/pages/warranty-policy\">2-Year Limited Warranty</a> on main components, and lifetime customer support.</p>",
             "footer_label": "Compare all FLUX eBikes",
-            "footer_url": "/pages/compare-ebikes"
+            "footer_url": "/pages/compare-ebikes",
+            "q_5": "Where can I download the FLUX X26 Series user manual?",
+            "a_5": "<p>Download the official <a href=\"https://cdn.shopify.com/s/files/1/0719/2736/5851/files/FLUX_X26_Series_User_Manual.pdf?v=1794884692\">FLUX X26 Series User Manual (PDF)</a> for assembly, 5.5-inch TFT controls, charging, and maintenance, or browse setup videos on our <a href=\"/pages/user-manuals\">User Manuals page</a>.</p>"
           }
         }
       },
@@ -1341,6 +1343,14 @@
             "related_product": "",
             "answer": "<p>Shipping Protection is an optional coverage powered by Xcotton that gives you peace of mind when your order is on the way. It protects your package against common shipping risks.</p><p><strong>Shipping Protection cover:</strong></p><ul><li>Loss and damage in transit</li><li>Theft / Porch piracy</li><li>Mis-delivery by the courier</li><li>Quick and easy claims resolution</li></ul>"
           }
+        },
+        "faq_manual": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where can I download the FLUX X26 Series user manual?",
+            "related_product": "",
+            "answer": "<p>Download the official <a href=\"https://cdn.shopify.com/s/files/1/0719/2736/5851/files/FLUX_X26_Series_User_Manual.pdf?v=1794884692\">FLUX X26 Series User Manual (PDF)</a> for assembly, 5.5-inch TFT controls, charging, and maintenance, or browse setup videos on our <a href=\"/pages/user-manuals\">User Manuals page</a>.</p>"
+          }
         }
       },
       "block_order": [
@@ -1349,7 +1359,8 @@
         "faq_item_T3fWcU",
         "faq_item_jgHhTe",
         "faq_item_qWeaLj",
-        "faq_item_f6n3ff"
+        "faq_item_f6n3ff",
+        "faq_manual"
       ],
       "name": "Support FAQ",
       "settings": {
@@ -1424,6 +1435,60 @@
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0
       }
+    },
+    "flux_setup_videos": {
+      "type": "aotos-flux-setup-videos",
+      "blocks": {
+        "vid_unbox": {
+          "type": "video",
+          "settings": {
+            "index": "01",
+            "label": "START HERE",
+            "title": "Unboxing & Assembly",
+            "description": "",
+            "duration": "",
+            "video_url": "https://youtu.be/MQ-tw_znUzc"
+          }
+        },
+        "vid_app": {
+          "type": "video",
+          "settings": {
+            "index": "02",
+            "label": "APP SETUP",
+            "title": "Connect the AOTOS App",
+            "description": "",
+            "duration": "",
+            "video_url": "https://youtu.be/iI-_UrpfrK4"
+          }
+        },
+        "vid_display": {
+          "type": "video",
+          "settings": {
+            "index": "03",
+            "label": "DAILY USE",
+            "title": "Display & Ride Modes",
+            "description": "",
+            "duration": "",
+            "video_url": "https://youtu.be/tzX3NE0IG18"
+          }
+        }
+      },
+      "block_order": [
+        "vid_unbox",
+        "vid_app",
+        "vid_display"
+      ],
+      "settings": {
+        "heading": "FLUX X26 Setup & Assembly Videos",
+        "hint": "Watch each step directly—no download needed.",
+        "manuals_label": "All Manuals & Videos",
+        "manuals_url": "/pages/user-manuals",
+        "bg_color": "#f5f5f5",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
     }
   },
   "order": [
@@ -1436,6 +1501,7 @@
     "flux_story",
     "flux_experts",
     "service_repair_banner_r44PMj",
+    "flux_setup_videos",
     "flux_faq",
     "flux_safety",
     "aotos_flux_faq_qQqXtc",

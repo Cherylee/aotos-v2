@@ -7,16 +7,25 @@
   if experts_brightness > 128
     assign experts_light = true
   endif
+  assign has_social = false
+  for block in section.blocks
+    if block.type == 'instagram_item'
+      assign has_social = true
+      break
+    endif
+  endfor
 -%}
 
 <flux-tabs class="fxb fxb-experts-wrap{% if experts_light %} fxb-experts-wrap--light{% endif %}" style="--fxb-bg: {{ experts_bg }}; --fxb-color: {% if experts_light %}#000000{% else %}#fff{% endif %}; --fxb-pt: {{ section.settings.padding_top | default: 80, allow_false: true }}; --fxb-pb: {{ section.settings.padding_bottom | default: 80, allow_false: true }}; --fxb-pt-m: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }}; --fxb-pb-m: {{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }};">
-  <flux-experts class="fxb-shell fxb-experts">
+  <flux-experts class="fxb-shell fxb-experts{% unless has_social %} fxb-experts--single{% endunless %}">
     <h2 class="fxb-title aotos-section-title fxb-experts__title">{{ section.settings.title | escape }}</h2>
     <div class="fxb-experts__head">
       <button type="button" class="fxb-experts__arrow" data-fxb-dir="-1" aria-label="Previous">‹</button>
       <div class="fxb-experts__tabs">
         <button type="button" class="fxb-experts__tab is-active" data-fxb-tab="youtube">YouTube Videos</button>
-        <button type="button" class="fxb-experts__tab" data-fxb-tab="social">Social Posts</button>
+        {%- if has_social -%}
+          <button type="button" class="fxb-experts__tab" data-fxb-tab="social">Social Posts</button>
+        {%- endif -%}
       </div>
       <button type="button" class="fxb-experts__arrow" data-fxb-dir="1" aria-label="Next">›</button>
     </div>
@@ -40,6 +49,8 @@
                 {%- if cover != blank -%}
                   {%- assign cover_h = 640 | divided_by: cover.aspect_ratio | round -%}
                   <img src="{{ cover | image_url: width: 640 }}" srcset="{{ cover | image_url: width: 360 }} 360w, {{ cover | image_url: width: 640 }} 640w" sizes="(max-width: 768px) 82vw, 340px" width="640" height="{{ cover_h }}" alt="{{ cover.alt | default: block.settings.title | default: block.settings.author_name | default: product.title | append: ' review video' | escape }}" loading="lazy">
+                {%- elsif block.settings.cover_asset != blank -%}
+                  <img src="{{ block.settings.cover_asset | asset_url }}" width="640" height="360" alt="{{ block.settings.title | default: block.settings.author_name | default: product.title | append: ' review video' | escape }}" loading="lazy">
                 {%- elsif yt_id != blank -%}
                   <img src="https://img.youtube.com/vi/{{ yt_id }}/hqdefault.jpg" srcset="https://img.youtube.com/vi/{{ yt_id }}/mqdefault.jpg 320w, https://img.youtube.com/vi/{{ yt_id }}/hqdefault.jpg 480w" sizes="(max-width: 768px) 82vw, 340px" width="480" height="360" alt="{{ block.settings.title | default: block.settings.author_name | default: product.title | append: ' review video' | escape }}" loading="lazy">
                 {%- endif -%}
@@ -57,6 +68,8 @@
                 <div class="fxb-experts__author">
                   {%- if author != blank -%}
                     <img src="{{ author | image_url: width: 64 }}" width="64" height="64" alt="{{ author.alt | default: block.settings.author_name | default: 'AOTOS eBike reviewer' | escape }}" loading="lazy">
+                  {%- elsif block.settings.author_asset != blank -%}
+                    <img src="{{ block.settings.author_asset | asset_url }}" width="64" height="64" alt="{{ block.settings.author_name | default: 'AOTOS eBike reviewer' | escape }}" loading="lazy">
                   {%- endif -%}
                   <span>{{ block.settings.author_name }}</span>
                 </div>
@@ -66,37 +79,152 @@
         {%- endfor -%}
       </div>
     </div>
-    <div class="fxb-experts__panel" data-fxb-panel="social">
-      <div class="fxb-experts__track">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'instagram_item' -%}
-            {%- assign cover = block.settings.cover_image -%}
-            {%- if cover == blank and block.settings.video != blank -%}
-              {%- assign cover = block.settings.video.preview_image -%}
+    {%- if has_social -%}
+      <div class="fxb-experts__panel" data-fxb-panel="social">
+        <div class="fxb-experts__track">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'instagram_item' -%}
+              {%- assign cover = block.settings.cover_image -%}
+              {%- if cover == blank and block.settings.video != blank -%}
+                {%- assign cover = block.settings.video.preview_image -%}
+              {%- endif -%}
+              <article class="fxb-experts__card" {{ block.shopify_attributes }}>
+                <div class="fxb-experts__media">
+                  {%- if cover != blank -%}
+                    {%- assign cover_h = 420 | divided_by: cover.aspect_ratio | round -%}
+                    <img src="{{ cover | image_url: width: 420 }}" srcset="{{ cover | image_url: width: 280 }} 280w, {{ cover | image_url: width: 420 }} 420w, {{ cover | image_url: width: 640 }} 640w" sizes="(max-width: 768px) 46vw, 260px" width="420" height="{{ cover_h }}" alt="{{ cover.alt | default: product.title | append: ' rider showcase' | escape }}" loading="lazy">
+                  {%- endif -%}
+                  {%- if block.settings.video != blank -%}
+                    {% render 'aotos-video', video: block.settings.video, autoplay: false, loop: false, muted: false, preload: 'none' %}
+                    <button type="button" class="fxb-experts__play" data-fxb-video aria-label="Play">
+                      <svg viewBox="0 0 68 48" aria-hidden="true">
+                        <path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.13 13.06 0 24 0 24s.13 10.94 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.87 34.94 68 24 68 24s-.13-10.94-1.48-16.26z" fill="#ff0000"></path>
+                        <path d="M45 24 27 14v20z" fill="#fff"></path>
+                      </svg>
+                    </button>
+                  {%- endif -%}
+                </div>
+              </article>
             {%- endif -%}
-            <article class="fxb-experts__card" {{ block.shopify_attributes }}>
-              <div class="fxb-experts__media">
-                {%- if cover != blank -%}
-                  {%- assign cover_h = 420 | divided_by: cover.aspect_ratio | round -%}
-                  <img src="{{ cover | image_url: width: 420 }}" srcset="{{ cover | image_url: width: 280 }} 280w, {{ cover | image_url: width: 420 }} 420w, {{ cover | image_url: width: 640 }} 640w" sizes="(max-width: 768px) 46vw, 260px" width="420" height="{{ cover_h }}" alt="{{ cover.alt | default: product.title | append: ' rider showcase' | escape }}" loading="lazy">
-                {%- endif -%}
-                {%- if block.settings.video != blank -%}
-                  {% render 'aotos-video', video: block.settings.video, autoplay: false, loop: false, muted: false, preload: 'none' %}
-                  <button type="button" class="fxb-experts__play" data-fxb-video aria-label="Play">
-                    <svg viewBox="0 0 68 48" aria-hidden="true">
-                      <path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.13 13.06 0 24 0 24s.13 10.94 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.87 34.94 68 24 68 24s-.13-10.94-1.48-16.26z" fill="#ff0000"></path>
-                      <path d="M45 24 27 14v20z" fill="#fff"></path>
-                    </svg>
-                  </button>
-                {%- endif -%}
-              </div>
-            </article>
-          {%- endif -%}
-        {%- endfor -%}
+          {%- endfor -%}
+        </div>
       </div>
-    </div>
+    {%- endif -%}
   </flux-experts>
 </flux-tabs>
+
+{% stylesheet %}
+  @media screen and (max-width: 768px) {
+    .fxb-experts-wrap.fxb {
+      padding: 44px 0 48px;
+    }
+
+    .fxb-experts-wrap .fxb-experts.fxb-shell {
+      padding: 0 20px;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__title {
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .fxb-experts-wrap .fxb-experts.fxb-experts--single .fxb-experts__tabs {
+      display: none;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__tabs {
+      border-radius: 10px;
+      margin-bottom: 18px;
+      padding: 3px;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__tab {
+      font-size: 13px;
+      line-height: 1.3;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__track {
+      gap: 12px;
+      margin: 0 -20px;
+      padding: 2px 20px 6px;
+      scroll-padding-inline: 20px;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__card {
+      flex: 0 0 82%;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__panel[data-fxb-panel="social"] .fxb-experts__card {
+      flex: 0 0 calc((100% - 12px) / 2);
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__media,
+    .fxb-experts-wrap .fxb-experts .fxb-experts__media img,
+    .fxb-experts-wrap .fxb-experts .fxb-experts__media iframe {
+      border-radius: 12px 12px 0 0;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__panel[data-fxb-panel="social"] .fxb-experts__media,
+    .fxb-experts-wrap .fxb-experts .fxb-experts__panel[data-fxb-panel="social"] .fxb-experts__media img,
+    .fxb-experts-wrap .fxb-experts .fxb-experts__panel[data-fxb-panel="social"] .fxb-experts__media video {
+      border-radius: 12px;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__play {
+      width: 52px;
+      height: 36px;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__body {
+      padding: 14px;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__name {
+      font-size: 14px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__author {
+      font-size: 13px;
+      line-height: 1.3;
+      gap: 8px;
+      padding-top: 10px;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__author img {
+      width: 26px;
+      height: 26px;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__arrow {
+      width: 40px;
+      height: 40px;
+      margin-top: 16px;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__arrow[data-fxb-dir="-1"] {
+      margin-right: 8px;
+    }
+
+    .fxb-experts-wrap .fxb-experts .fxb-experts__arrow[data-fxb-dir="1"] {
+      margin-left: 8px;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -115,11 +243,13 @@
       "name": "YouTube",
       "settings": [
         { "type": "image_picker", "id": "cover_image", "label": "Cover" },
+        { "type": "text", "id": "cover_asset", "label": "Cover asset filename" },
         { "type": "url", "id": "video_url", "label": "YouTube URL" },
         { "type": "text", "id": "date", "label": "Date" },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "text", "id": "author_name", "label": "Author" },
-        { "type": "image_picker", "id": "author_image", "label": "Author image" }
+        { "type": "image_picker", "id": "author_image", "label": "Author image" },
+        { "type": "text", "id": "author_asset", "label": "Author avatar asset filename" }
       ]
     },
     {
