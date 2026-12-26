@@ -1,0 +1,773 @@
+{%- liquid
+  assign fsv_manuals_url = section.settings.manuals_url | default: '/pages/user-manuals'
+-%}
+
+<section
+  class="aotos-fsv"
+  id="aotos-fsv-{{ section.id }}"
+  style="--fsv-bg: {{ section.settings.bg_color | default: '#f5f5f5' }}; --fsv-pt: {{ section.settings.padding_top | default: 64, allow_false: true }}; --fsv-pb: {{ section.settings.padding_bottom | default: 64, allow_false: true }}; --fsv-pt-m: {{ section.settings.padding_top_mobile | default: 48, allow_false: true }}; --fsv-pb-m: {{ section.settings.padding_bottom_mobile | default: 48, allow_false: true }};"
+>
+  <div class="fsv-shell">
+    <div class="fsv-head">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="fsv-title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.hint != blank or section.settings.manuals_label != blank -%}
+        <div class="fsv-meta">
+          {%- if section.settings.hint != blank -%}
+            <p class="fsv-hint">{{ section.settings.hint | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.manuals_label != blank -%}
+            <a class="fsv-more" href="{{ fsv_manuals_url }}">
+              <span>{{ section.settings.manuals_label | escape }}</span>
+              <span class="fsv-arrow" aria-hidden="true">&#8594;</span>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="fsv-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'video' -%}
+          {%- liquid
+            assign fsv_idx = block.settings.index
+            if fsv_idx == blank
+              if forloop.index > 9
+                assign fsv_idx = forloop.index
+              else
+                assign fsv_idx = forloop.index | prepend: '0'
+              endif
+            endif
+            assign fsv_src = ''
+            if block.settings.video_url != blank
+              if block.settings.video_url.type == 'youtube'
+                assign fsv_src = 'https://www.youtube.com/embed/' | append: block.settings.video_url.id | append: '?autoplay=1&rel=0'
+              elsif block.settings.video_url.type == 'vimeo'
+                assign fsv_src = 'https://player.vimeo.com/video/' | append: block.settings.video_url.id | append: '?autoplay=1'
+              endif
+            endif
+          -%}
+          <button
+            class="fsv-card"
+            type="button"
+            data-fsv-src="{{ fsv_src | escape }}"
+            data-fsv-title="{{ block.settings.title | escape }}"
+            {% if fsv_src == blank %}aria-disabled="true"{% endif %}
+            aria-label="Play video: {{ block.settings.title | escape }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="fsv-thumb">
+              <span class="fsv-idx" aria-hidden="true">{{ fsv_idx | escape }}</span>
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 720
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '360, 540, 720',
+                    sizes: '(max-width: 768px) 92vw, 356px',
+                    alt: block.settings.title
+                }}
+              {%- elsif block.settings.video_url.type == 'youtube' -%}
+                <img
+                  class="fsv-yt"
+                  src="https://i.ytimg.com/vi/{{ block.settings.video_url.id }}/maxresdefault.jpg"
+                  data-fallback="https://i.ytimg.com/vi/{{ block.settings.video_url.id }}/hqdefault.jpg"
+                  alt="{{ block.settings.title | escape }}"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'fsv-ph' }}
+              {%- endif -%}
+              <span class="fsv-play" aria-hidden="true">
+                <svg viewBox="0 0 18 18" fill="none">
+                  <path d="M6 4.2L14 9L6 13.8V4.2Z" fill="#fff"/>
+                </svg>
+              </span>
+              {%- if block.settings.duration != blank -%}
+                <span class="fsv-dur">{{ block.settings.duration | escape }}</span>
+              {%- endif -%}
+            </div>
+            <div class="fsv-body">
+              {%- if block.settings.label != blank -%}
+                <p class="fsv-label">{{ block.settings.label | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <p class="fsv-name">{{ block.settings.title | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}
+                <p class="fsv-desc">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+            </div>
+          </button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <dialog class="fsv-modal" aria-label="Setup video player">
+    <div class="fsv-modal__panel">
+      <div class="fsv-modal__bar">
+        <p class="fsv-modal__title"></p>
+        <button class="fsv-modal__close" type="button" aria-label="Close video">&times;</button>
+      </div>
+      <div class="fsv-modal__frame">
+        <iframe
+          class="fsv-iframe"
+          title="Setup video player"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+{% stylesheet %}
+  .aotos-fsv {
+    display: block;
+    width: 100%;
+    background: var(--fsv-bg, #f5f5f5);
+    color: #111111;
+    font-family: var(--font-body-family);
+    padding: calc(var(--fsv-pt, 64) * var(--rem)) 0 calc(var(--fsv-pb, 64) * var(--rem));
+  }
+
+  .aotos-fsv * {
+    box-sizing: border-box;
+  }
+
+  .aotos-fsv .fsv-shell {
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 calc(16 * var(--rem));
+  }
+
+  .aotos-fsv .fsv-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: calc(20 * var(--rem));
+    margin: 0 0 calc(28 * var(--rem));
+  }
+
+  .aotos-fsv .fsv-title {
+    margin: 0;
+    font-size: calc(26 * var(--rem));
+    line-height: 1.25;
+    font-weight: 700;
+    color: #111111;
+    letter-spacing: -0.01em;
+  }
+
+  .aotos-fsv .fsv-meta {
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--rem));
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .aotos-fsv .fsv-hint {
+    margin: 0;
+    font-size: calc(13 * var(--rem));
+    line-height: 1.4;
+    color: #666666;
+  }
+
+  .aotos-fsv .fsv-more {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(4 * var(--rem));
+    font-size: calc(13 * var(--rem));
+    line-height: 1.4;
+    font-weight: 600;
+    color: #111111;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.16s ease;
+  }
+
+  .aotos-fsv .fsv-arrow {
+    transition: transform 0.16s ease;
+  }
+
+  .aotos-fsv .fsv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(18 * var(--rem));
+  }
+
+  .aotos-fsv .fsv-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: calc(10 * var(--rem));
+    background: #ffffff;
+    overflow: hidden;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .aotos-fsv .fsv-card[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  .aotos-fsv .fsv-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #1a1a1a;
+  }
+
+  .aotos-fsv .fsv-thumb img,
+  .aotos-fsv .fsv-thumb .fsv-ph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.24s ease;
+  }
+
+  .aotos-fsv .fsv-thumb img.fsv-yt.is-letterbox {
+    transform: scale(1.22);
+  }
+
+  .aotos-fsv .fsv-idx {
+    position: absolute;
+    top: calc(12 * var(--rem));
+    left: calc(16 * var(--rem));
+    z-index: 2;
+    font-size: calc(44 * var(--rem));
+    line-height: 1;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.75);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  .aotos-fsv .fsv-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(56 * var(--rem));
+    height: calc(56 * var(--rem));
+    border-radius: 50%;
+    background: #ff6501;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: transform 0.18s ease, filter 0.18s ease;
+  }
+
+  .aotos-fsv .fsv-play svg {
+    width: calc(20 * var(--rem));
+    height: calc(20 * var(--rem));
+    margin-left: calc(2 * var(--rem));
+  }
+
+  .aotos-fsv .fsv-dur {
+    position: absolute;
+    right: calc(12 * var(--rem));
+    bottom: calc(12 * var(--rem));
+    z-index: 2;
+    padding: calc(4 * var(--rem)) calc(8 * var(--rem));
+    border-radius: calc(4 * var(--rem));
+    background: rgba(0, 0, 0, 0.82);
+    color: #ffffff;
+    font-size: calc(11 * var(--rem));
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  .aotos-fsv .fsv-body {
+    flex: 1;
+    padding: calc(16 * var(--rem)) calc(18 * var(--rem));
+    background: #ffffff;
+  }
+
+  .aotos-fsv .fsv-label {
+    margin: 0 0 calc(6 * var(--rem));
+    font-size: calc(11 * var(--rem));
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ff6501;
+    font-weight: 700;
+  }
+
+  .aotos-fsv .fsv-name {
+    margin: 0;
+    font-size: calc(15 * var(--rem));
+    line-height: 1.4;
+    font-weight: 600;
+    color: #111111;
+  }
+
+  .aotos-fsv .fsv-desc {
+    margin: calc(6 * var(--rem)) 0 0;
+    font-size: calc(13 * var(--rem));
+    line-height: 1.45;
+    color: #666666;
+  }
+
+  .aotos-fsv .fsv-modal {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    width: min(92vw, 960px);
+    max-width: 960px;
+    max-height: 92vh;
+    margin: auto;
+    overflow: visible;
+  }
+
+  .aotos-fsv .fsv-modal::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+  }
+
+  .aotos-fsv .fsv-modal__panel {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0d0d0d;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+
+  .aotos-fsv .fsv-modal__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #141414;
+    color: #ffffff;
+  }
+
+  .aotos-fsv .fsv-modal__title {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .aotos-fsv .fsv-modal__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.16s ease;
+  }
+
+  .aotos-fsv .fsv-modal__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+  }
+
+  .aotos-fsv .fsv-iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (hover: hover) {
+    .aotos-fsv .fsv-more:hover {
+      color: #ff6501;
+    }
+
+    .aotos-fsv .fsv-more:hover .fsv-arrow {
+      transform: translateX(3px);
+    }
+
+    .aotos-fsv .fsv-card:not([aria-disabled='true']):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .aotos-fsv .fsv-card:not([aria-disabled='true']):hover .fsv-play {
+      transform: translate(-50%, -50%) scale(1.06);
+      filter: brightness(1.05);
+    }
+
+    .aotos-fsv .fsv-modal__close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .aotos-fsv {
+      padding: calc(var(--fsv-pt-m, 48) * 1px) 0 calc(var(--fsv-pb-m, 48) * 1px);
+    }
+
+    .aotos-fsv .fsv-shell {
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .aotos-fsv .fsv-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .aotos-fsv .fsv-title {
+      font-size: 22px;
+      line-height: 1.28;
+    }
+
+    .aotos-fsv .fsv-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .aotos-fsv .fsv-hint {
+      font-size: 13px;
+    }
+
+    .aotos-fsv .fsv-more {
+      font-size: 13px;
+      gap: 4px;
+    }
+
+    .aotos-fsv .fsv-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .aotos-fsv .fsv-card {
+      border-radius: 10px;
+    }
+
+    .aotos-fsv .fsv-idx {
+      top: 12px;
+      left: 14px;
+      font-size: 38px;
+    }
+
+    .aotos-fsv .fsv-play {
+      width: 52px;
+      height: 52px;
+    }
+
+    .aotos-fsv .fsv-play svg {
+      width: 18px;
+      height: 18px;
+      margin-left: 2px;
+    }
+
+    .aotos-fsv .fsv-dur {
+      right: 10px;
+      bottom: 10px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    .aotos-fsv .fsv-body {
+      padding: 14px 16px;
+    }
+
+    .aotos-fsv .fsv-label {
+      margin-bottom: 5px;
+      font-size: 11px;
+    }
+
+    .aotos-fsv .fsv-name {
+      font-size: 15px;
+    }
+
+    .aotos-fsv .fsv-desc {
+      margin-top: 5px;
+      font-size: 13px;
+    }
+
+    .aotos-fsv .fsv-modal {
+      width: 94vw;
+    }
+
+    .aotos-fsv .fsv-modal__bar {
+      padding: 10px 12px;
+    }
+
+    .aotos-fsv .fsv-modal__title {
+      font-size: 14px;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function applyYtFallback(img) {
+      var fallback = img.getAttribute('data-fallback');
+      if (!fallback || img.dataset.fsvFallbackApplied === '1') return;
+      img.dataset.fsvFallbackApplied = '1';
+      img.classList.add('is-letterbox');
+      img.src = fallback;
+    }
+
+    function initSection(root) {
+      if (root.dataset.fsvInit === '1') return;
+      root.dataset.fsvInit = '1';
+
+      root.querySelectorAll('img.fsv-yt').forEach(function (img) {
+        img.addEventListener('error', function () {
+          applyYtFallback(img);
+        });
+        img.addEventListener('load', function () {
+          if (img.naturalWidth <= 120) applyYtFallback(img);
+        });
+        if (img.complete && img.naturalWidth <= 120) {
+          applyYtFallback(img);
+        }
+      });
+
+      var dialog = root.querySelector('dialog.fsv-modal');
+      var iframe = dialog && dialog.querySelector('.fsv-iframe');
+      var titleEl = dialog && dialog.querySelector('.fsv-modal__title');
+      var closeBtn = dialog && dialog.querySelector('.fsv-modal__close');
+      if (!dialog || !iframe) return;
+
+      function clearVideo() {
+        iframe.src = '';
+      }
+
+      function closeModal() {
+        if (dialog.open) dialog.close();
+        clearVideo();
+      }
+
+      dialog.addEventListener('close', clearVideo);
+
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) closeModal();
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+      }
+
+      root.addEventListener('click', function (e) {
+        var card = e.target.closest('.fsv-card');
+        if (!card || card.getAttribute('aria-disabled') === 'true') return;
+        var src = card.getAttribute('data-fsv-src');
+        if (!src) return;
+        var videoTitle = card.getAttribute('data-fsv-title') || 'Setup video';
+        if (titleEl) titleEl.textContent = videoTitle;
+        iframe.title = videoTitle;
+        iframe.src = src;
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      });
+    }
+
+    function initAll() {
+      document.querySelectorAll('.aotos-fsv').forEach(initSection);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
+
+    document.addEventListener('shopify:section:load', function (e) {
+      var target = e.target && e.target.querySelector && e.target.querySelector('.aotos-fsv');
+      if (target) initSection(target);
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "FLUX Setup Videos",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Setup & Assembly Videos"
+    },
+    {
+      "type": "text",
+      "id": "hint",
+      "label": "Hint text",
+      "default": "Watch each step directly—no download needed."
+    },
+    {
+      "type": "text",
+      "id": "manuals_label",
+      "label": "Manuals link label",
+      "default": "All Manuals & Videos"
+    },
+    {
+      "type": "url",
+      "id": "manuals_url",
+      "label": "Manuals link URL"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top (desktop)",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom (desktop)",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top (mobile)",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom (mobile)",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "text",
+          "id": "index",
+          "label": "Index number"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "START HERE"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Unboxing & Assembly"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Short description"
+        },
+        {
+          "type": "text",
+          "id": "duration",
+          "label": "Duration"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Cover image"
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "label": "Video URL",
+          "accept": ["youtube", "vimeo"]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FLUX Setup Videos",
+      "blocks": [
+        {
+          "type": "video",
+          "settings": {
+            "index": "01",
+            "label": "START HERE",
+            "title": "Unboxing & Assembly"
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "index": "02",
+            "label": "APP SETUP",
+            "title": "Connect the AOTOS App"
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "index": "03",
+            "label": "DAILY USE",
+            "title": "Display & Ride Modes"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
