@@ -1389,6 +1389,7 @@ html:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   gap: calc(22 * var(--rem));
 }
 
+.acp-model__photo img,
 .acp-rival-img {
   mix-blend-mode: multiply;
   filter: brightness(1.06) contrast(1.04);
