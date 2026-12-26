@@ -14,6 +14,11 @@
       this.selected = parseIds(this.dataset.selected);
       this.activePreset = this.querySelector('.acp-tab[aria-pressed="true"]');
       this.announcer = this.querySelector('[data-acp-live]');
+      this.competitors = new Set(
+        Array.from(this.querySelectorAll('.acp-model[data-competitor="true"]'))
+          .map((el) => parseInt(el.dataset.bike, 10))
+          .filter((n) => !Number.isNaN(n))
+      );
 
       this.onClick = this.onClick.bind(this);
       this.onChange = this.onChange.bind(this);
@@ -107,7 +112,14 @@
     arrange() {
       const count = this.selected.length;
       const visible = MOBILE.matches ? Math.min(2, count) : count;
-      const featured = this.selected[visible === 3 ? 1 : 0];
+      const shownCheck = this.selected.slice(0, visible);
+      const hasRival = this.competitors ? shownCheck.some((id) => this.competitors.has(id)) : false;
+      this.classList.toggle('has-rival', hasRival);
+      let featured = this.selected[visible === 3 ? 1 : 0];
+      if (hasRival) {
+        const aotosFirst = shownCheck.find((id) => !this.competitors.has(id));
+        featured = aotosFirst !== undefined ? aotosFirst : shownCheck[0];
+      }
       const metric = this.classList.contains('is-metric');
 
       this.style.setProperty('--acp-cols', String(count));

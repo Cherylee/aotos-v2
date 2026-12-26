@@ -1,8 +1,70 @@
+{%- if section.settings.only_collection_handle == blank or collection.handle == section.settings.only_collection_handle -%}
 {% render 'aotos-flux-below-assets', once: true, with_js: true %}
 
-<section class="fxb fxb-faq support-faq-container" style="--fxb-bg: #fff; --fxb-pt: {{ section.settings.padding_top | default: 80, allow_false: true }}; --fxb-pb: {{ section.settings.padding_bottom | default: 80, allow_false: true }}; --fxb-pt-m: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }}; --fxb-pb-m: {{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }};">
+{%- style -%}
+  #FluxFaq-{{ section.id }} .fxb-title--with-sub {
+    margin-bottom: calc(12 * var(--rem));
+  }
+
+  #FluxFaq-{{ section.id }} .fxb-faq__subheading {
+    max-width: calc(640 * var(--rem));
+    margin: 0 auto calc(36 * var(--rem));
+    text-align: center;
+    font-size: calc(14 * var(--rem));
+    line-height: 1.55;
+    color: #666666;
+  }
+
+  #FluxFaq-{{ section.id }} .fxb-faq__question {
+    margin: 0;
+    font: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    flex: 1;
+  }
+
+  #FluxFaq-{{ section.id }} .fxb-faq__answer a {
+    color: #111111;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.16s ease;
+  }
+
+  @media (hover: hover) {
+    #FluxFaq-{{ section.id }} .fxb-faq__answer a:hover {
+      color: var(--aotos-theme-color, #ff6501);
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    #FluxFaq-{{ section.id }} .fxb-title--with-sub {
+      margin-bottom: 10px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    #FluxFaq-{{ section.id }} .fxb-faq__subheading {
+      max-width: 100%;
+      margin: 0 auto 24px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    #FluxFaq-{{ section.id }} .fxb-faq__item summary {
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+  }
+{%- endstyle -%}
+
+<section id="FluxFaq-{{ section.id }}" class="fxb fxb-faq support-faq-container" aria-labelledby="FluxFaqHeading-{{ section.id }}" style="--fxb-bg: {{ section.settings.bg_color | default: '#ffffff' }}; --fxb-pt: {{ section.settings.padding_top | default: 80, allow_false: true }}; --fxb-pb: {{ section.settings.padding_bottom | default: 80, allow_false: true }}; --fxb-pt-m: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }}; --fxb-pb-m: {{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }};">
   <div class="fxb-shell">
-    <h2 class="fxb-title aotos-section-title">{{ section.settings.faq_title | escape }}</h2>
+    <h2 id="FluxFaqHeading-{{ section.id }}" class="fxb-title aotos-section-title{% if section.settings.faq_subheading != blank %} fxb-title--with-sub{% endif %}">{{ section.settings.faq_title | escape }}</h2>
+    {%- if section.settings.faq_subheading != blank -%}
+      <p class="fxb-faq__subheading">{{ section.settings.faq_subheading | escape }}</p>
+    {%- endif -%}
     {%- for block in section.blocks -%}
       {%- liquid
         assign faq_product = block.settings.related_product
@@ -10,20 +72,64 @@
         if faq_product.featured_image != blank
           assign faq_image = faq_product.featured_image | image_url: width: 80
         endif
+        assign faq_anchor = block.settings.question | handleize
       -%}
-      <details class="fxb-faq__item support-faq-item" data-product="{{ faq_product.id }}" data-product-title="{{ faq_product.title | escape }}" data-product-image="{{ faq_image }}" {{ block.shopify_attributes }}>
-        <summary>{{ block.settings.question }}<span class="support-faq-arrow">▼</span></summary>
+      <details{% if faq_anchor != blank %} id="faq-{{ faq_anchor }}"{% endif %} class="fxb-faq__item support-faq-item" data-product="{{ faq_product.id }}" data-product-title="{{ faq_product.title | escape }}" data-product-image="{{ faq_image }}" {{ block.shopify_attributes }}>
+        <summary><h3 class="fxb-faq__question">{{ block.settings.question | escape }}</h3><span class="support-faq-arrow" aria-hidden="true">▼</span></summary>
         <div class="fxb-faq__answer"><div class="fxb-faq__answer-inner">{{ block.settings.answer }}</div></div>
       </details>
     {%- endfor -%}
   </div>
 </section>
 
+{%- if section.settings.enable_faq_schema -%}
+  {%- assign valid_faq_count = 0 -%}
+  {%- for block in section.blocks -%}
+    {%- assign q_clean = block.settings.question | strip_html | strip_newlines | replace: '&amp;', '&' | strip -%}
+    {%- assign a_clean = block.settings.answer | strip_html | strip_newlines | replace: '&amp;', '&' | strip -%}
+    {%- if q_clean != blank and a_clean != blank -%}
+      {%- assign valid_faq_count = valid_faq_count | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if valid_faq_count > 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- assign emitted_faq_count = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign q_clean = block.settings.question | strip_html | strip_newlines | replace: '&amp;', '&' | strip -%}
+            {%- assign a_clean = block.settings.answer | strip_html | strip_newlines | replace: '&amp;', '&' | strip -%}
+            {%- if q_clean != blank and a_clean != blank -%}
+              {%- if emitted_faq_count > 0 -%},{%- endif -%}
+              {
+                "@type": "Question",
+                "name": {{ q_clean | json }},
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": {{ a_clean | json }}
+                }
+              }
+              {%- assign emitted_faq_count = emitted_faq_count | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}
+{%- endif -%}
+
 {% schema %}
 {
   "name": "Flux FAQ",
   "settings": [
+    { "type": "text", "id": "only_collection_handle", "label": "Only show on collection handle (optional)" },
+    { "type": "checkbox", "id": "enable_faq_schema", "label": "Enable FAQPage JSON-LD structured data", "default": true },
     { "type": "text", "id": "faq_title", "label": "Title", "default": "Frequently Asked Questions" },
+    { "type": "textarea", "id": "faq_subheading", "label": "Subheading" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#ffffff" },
     { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 4, "default": 80 },
     { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 4, "default": 80 },
     { "type": "range", "id": "padding_top_mobile", "label": "Padding top mobile", "min": 0, "max": 160, "step": 4, "default": 88 },
