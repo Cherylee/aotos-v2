@@ -41,6 +41,9 @@
     elsif page.handle == 'support'
       assign aotos_seo_title = 'AOTOS Support Center | Warranty, Manuals & Troubleshooting'
       assign aotos_seo_desc = 'Get help with your AOTOS FLUX eBike or scooter. Find setup manuals, battery and charging guides, error codes, 2-year warranty coverage, and local repair support.'
+    elsif page.handle == 'compare-ebikes'
+      assign aotos_seo_title = 'Compare AOTOS FLUX eBikes vs Macfox, Super73 & Aventon'
+      assign aotos_seo_desc = 'Compare AOTOS FLUX T26 & X26 eBikes side-by-side against Macfox, Super73, Ride1Up Revv 1, and Aventon on 2,000W peak power, torque, range, GPS & UL 2849.'
     endif
   elsif request.page_type == 'blog'
     if blog.handle == 'knowledge'
@@ -97,13 +100,24 @@
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "AOTOS FLUX Electric Bike Lineup",
+      "name": "AOTOS FLUX Electric Bike Lineup & Comparison",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "AOTOS FLUX T26 Electric Bike", "url": "{{ shop.url }}/products/flux-t26" },
         { "@type": "ListItem", "position": 2, "name": "AOTOS FLUX T26 Pro Electric Bike", "url": "{{ shop.url }}/products/flux-t26-pro" },
         { "@type": "ListItem", "position": 3, "name": "AOTOS FLUX T26 Pro + Mini Drone Bundle", "url": "{{ shop.url }}/products/aotos-flux-t26-pro-ebike-with-mini-drone" },
         { "@type": "ListItem", "position": 4, "name": "AOTOS FLUX X26 Electric Bike", "url": "{{ shop.url }}/products/flux-x26" },
         { "@type": "ListItem", "position": 5, "name": "AOTOS FLUX X26 Pro Electric Bike", "url": "{{ shop.url }}/products/flux-x26-pro" }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Electric Bikes", "item": "{{ shop.url }}/collections/smart-electric-bicycle" },
+        { "@type": "ListItem", "position": 3, "name": "Compare eBikes", "item": "{{ shop.url }}/pages/compare-ebikes" }
       ]
     }
   </script>

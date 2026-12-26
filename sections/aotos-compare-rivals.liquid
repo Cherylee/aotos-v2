@@ -1,54 +1,91 @@
+{%- liquid
+  assign x26_r0 = blank
+  assign x26_r1 = blank
+  assign x26_r_count = 0
+  for block in section.blocks
+    if block.type == 'rival' and block.settings.tier == 'x26'
+      if x26_r_count == 0
+        assign x26_r0 = block.settings
+      elsif x26_r_count == 1
+        assign x26_r1 = block.settings
+      endif
+      assign x26_r_count = x26_r_count | plus: 1
+    endif
+  endfor
+
+  assign r0_img = ''
+  if x26_r0 != blank
+    if x26_r0.image != blank
+      assign r0_img = x26_r0.image | image_url: width: 800
+    elsif x26_r0.asset_image != blank
+      assign r0_img = x26_r0.asset_image | asset_url
+    endif
+  endif
+
+  assign r1_img = ''
+  if x26_r1 != blank
+    if x26_r1.image != blank
+      assign r1_img = x26_r1.image | image_url: width: 800
+    elsif x26_r1.asset_image != blank
+      assign r1_img = x26_r1.asset_image | asset_url
+    endif
+  endif
+-%}
+
 {%- style -%}
-  #AotosRivals-{{ section.id }} {
+  .acrv-sec--{{ section.id }} {
     background: {{ section.settings.bg_color | default: '#ffffff' }};
     padding-top: calc({{ section.settings.padding_top | default: 72, allow_false: true }} * var(--rem));
     padding-bottom: calc({{ section.settings.padding_bottom | default: 72, allow_false: true }} * var(--rem));
     color: #000000;
+    border-top: 1px solid #ececef;
+    scroll-margin-top: calc(90 * var(--rem));
   }
 
-  #AotosRivals-{{ section.id }} *,
-  #AotosRivals-{{ section.id }} *::before,
-  #AotosRivals-{{ section.id }} *::after {
+  .acrv-sec--{{ section.id }} *,
+  .acrv-sec--{{ section.id }} *::before,
+  .acrv-sec--{{ section.id }} *::after {
     box-sizing: border-box;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-shell {
+  .acrv-sec--{{ section.id }} .acrv-shell {
     width: calc(1100 * var(--rem));
     max-width: 100%;
     margin: 0 auto;
     padding-inline: calc(20 * var(--rem));
   }
 
-  #AotosRivals-{{ section.id }} .acrv-head {
+  .acrv-sec--{{ section.id }} .acrv-head {
     text-align: center;
-    margin: 0 auto calc(26 * var(--rem));
+    margin: 0 auto calc(24 * var(--rem));
+    max-width: calc(840 * var(--rem));
   }
 
-  #AotosRivals-{{ section.id }} .acrv-title {
+  .acrv-sec--{{ section.id }} .acrv-title {
     margin: 0 0 calc(10 * var(--rem));
-    font-size: calc(36 * var(--rem));
+    font-size: calc(34 * var(--rem));
     font-weight: 700;
     line-height: 1.2;
     color: #000000;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-subtitle {
+  .acrv-sec--{{ section.id }} .acrv-subtitle {
     margin: 0;
     font-size: calc(14 * var(--rem));
     line-height: 1.5;
     color: #888888;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-strip {
+  .acrv-sec--{{ section.id }} .acrv-strip {
     border-top: 1px solid #e5e5e5;
     border-bottom: 1px solid #e5e5e5;
     display: flex;
     justify-content: center;
     gap: calc(36 * var(--rem));
-    margin-bottom: calc(28 * var(--rem));
+    margin-bottom: calc(18 * var(--rem));
   }
 
-  #AotosRivals-{{ section.id }} .acrv-tab {
+  .acrv-sec--{{ section.id }} .acrv-tab {
     position: relative;
     appearance: none;
     border: 0;
@@ -63,11 +100,11 @@
     transition: color 0.18s ease;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-tab[aria-selected="true"] {
+  .acrv-sec--{{ section.id }} .acrv-tab[aria-selected="true"] {
     color: var(--aotos-theme-color, #ff6501);
   }
 
-  #AotosRivals-{{ section.id }} .acrv-tab[aria-selected="true"]::after {
+  .acrv-sec--{{ section.id }} .acrv-tab[aria-selected="true"]::after {
     content: "";
     position: absolute;
     left: 0;
@@ -77,24 +114,59 @@
     background: var(--aotos-theme-color, #ff6501);
   }
 
-  #AotosRivals-{{ section.id }} .acrv-tab:focus-visible {
+  .acrv-sec--{{ section.id }} .acrv-tab:focus-visible,
+  .acrv-sec--{{ section.id }} .acrv-pill:focus-visible {
     outline: 2px solid var(--aotos-theme-color, #ff6501);
     outline-offset: 2px;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-stage,
-  #AotosRivals-{{ section.id }} .acrv-row {
+  .acrv-sec--{{ section.id }} .acrv-quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(8 * var(--rem));
+    margin-bottom: calc(24 * var(--rem));
+  }
+
+  .acrv-sec--{{ section.id }} .acrv-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(34 * var(--rem));
+    padding: 0 calc(15 * var(--rem));
+    border: 1px solid #e0e0e5;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #4a4a52;
+    font-family: inherit;
+    font-size: calc(12.5 * var(--rem));
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .acrv-sec--{{ section.id }} .acrv-pill[aria-pressed="true"] {
+    border-color: #111111;
+    background: #111111;
+    color: #ffffff;
+  }
+
+  .acrv-sec--{{ section.id }} .acrv-stage,
+  .acrv-sec--{{ section.id }} .acrv-row {
     display: grid;
     grid-template-columns: calc(164 * var(--rem)) repeat(3, minmax(0, 1fr));
     gap: calc(20 * var(--rem));
   }
 
-  #AotosRivals-{{ section.id }} .acrv-stage {
+  .acrv-sec--{{ section.id }} .acrv-stage {
     align-items: stretch;
     margin-bottom: calc(14 * var(--rem));
   }
 
-  #AotosRivals-{{ section.id }} .acrv-axis {
+  .acrv-sec--{{ section.id }} .acrv-axis {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -105,7 +177,7 @@
     font-weight: 500;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-card {
+  .acrv-sec--{{ section.id }} .acrv-card {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -117,12 +189,12 @@
     border: 1px solid #ececef;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-card.is-aotos {
+  .acrv-sec--{{ section.id }} .acrv-card.is-aotos {
     background: #f6f6f7;
     border-color: #e9e9ec;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-card__top {
+  .acrv-sec--{{ section.id }} .acrv-card__top {
     width: 100%;
     min-height: calc(40 * var(--rem));
     margin-bottom: calc(12 * var(--rem));
@@ -131,7 +203,7 @@
     justify-content: center;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-brand-pill {
+  .acrv-sec--{{ section.id }} .acrv-brand-pill {
     display: inline-flex;
     align-items: center;
     height: calc(28 * var(--rem));
@@ -145,7 +217,7 @@
     text-transform: uppercase;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-select {
+  .acrv-sec--{{ section.id }} .acrv-select {
     width: 100%;
     max-width: calc(236 * var(--rem));
     min-height: calc(40 * var(--rem));
@@ -167,13 +239,13 @@
     transition: border-color 0.16s ease;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-select:hover,
-  #AotosRivals-{{ section.id }} .acrv-select:focus-visible {
+  .acrv-sec--{{ section.id }} .acrv-select:hover,
+  .acrv-sec--{{ section.id }} .acrv-select:focus-visible {
     border-color: #111111;
     outline: none;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-photo {
+  .acrv-sec--{{ section.id }} .acrv-photo {
     width: 100%;
     height: calc(164 * var(--rem));
     display: flex;
@@ -183,7 +255,7 @@
     padding: calc(4 * var(--rem)) calc(6 * var(--rem));
   }
 
-  #AotosRivals-{{ section.id }} .acrv-photo img {
+  .acrv-sec--{{ section.id }} .acrv-photo img {
     display: block;
     max-width: 100%;
     max-height: 100%;
@@ -194,7 +266,7 @@
     filter: brightness(1.06) contrast(1.04);
   }
 
-  #AotosRivals-{{ section.id }} .acrv-model {
+  .acrv-sec--{{ section.id }} .acrv-model {
     margin: 0 0 calc(4 * var(--rem));
     font-size: calc(18 * var(--rem));
     font-weight: 700;
@@ -202,11 +274,11 @@
     color: #000000;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-model span {
+  .acrv-sec--{{ section.id }} .acrv-model span {
     color: var(--aotos-theme-color, #ff6501);
   }
 
-  #AotosRivals-{{ section.id }} .acrv-price {
+  .acrv-sec--{{ section.id }} .acrv-price {
     display: flex;
     align-items: baseline;
     justify-content: center;
@@ -218,19 +290,19 @@
     margin-bottom: calc(14 * var(--rem));
   }
 
-  #AotosRivals-{{ section.id }} .acrv-price s {
+  .acrv-sec--{{ section.id }} .acrv-price s {
     font-size: calc(13 * var(--rem));
     font-weight: 400;
     color: #999999;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-price-spacer {
+  .acrv-sec--{{ section.id }} .acrv-price-spacer {
     margin-bottom: calc(14 * var(--rem));
     font-size: calc(12 * var(--rem));
     color: #8c8c8c;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-shop {
+  .acrv-sec--{{ section.id }} .acrv-shop {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -245,28 +317,28 @@
     transition: opacity 0.16s ease;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-shop:hover {
+  .acrv-sec--{{ section.id }} .acrv-shop:hover {
     opacity: 0.88;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-rows {
+  .acrv-sec--{{ section.id }} .acrv-rows {
     border-top: 1px solid #e5e5e5;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-row {
+  .acrv-sec--{{ section.id }} .acrv-row {
     align-items: center;
     border-bottom: 1px solid #efefef;
     padding-block: calc(18 * var(--rem));
   }
 
-  #AotosRivals-{{ section.id }} .acrv-label {
+  .acrv-sec--{{ section.id }} .acrv-label {
     font-size: calc(13 * var(--rem));
     font-weight: 600;
     color: #777777;
     padding-right: calc(8 * var(--rem));
   }
 
-  #AotosRivals-{{ section.id }} .acrv-cell {
+  .acrv-sec--{{ section.id }} .acrv-cell {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -275,7 +347,7 @@
     min-width: 0;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-val {
+  .acrv-sec--{{ section.id }} .acrv-val {
     font-size: calc(17 * var(--rem));
     font-weight: 700;
     line-height: 1.25;
@@ -283,23 +355,23 @@
     font-variant-numeric: tabular-nums;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-cell.is-aotos .acrv-val {
+  .acrv-sec--{{ section.id }} .acrv-cell.is-aotos .acrv-val {
     color: #000000;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-val--sm {
+  .acrv-sec--{{ section.id }} .acrv-val--sm {
     font-size: calc(14 * var(--rem));
     font-weight: 600;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-sub {
+  .acrv-sec--{{ section.id }} .acrv-sub {
     margin-top: calc(3 * var(--rem));
     font-size: calc(12 * var(--rem));
     color: #888888;
     line-height: 1.3;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-bar {
+  .acrv-sec--{{ section.id }} .acrv-bar {
     width: 100%;
     max-width: calc(180 * var(--rem));
     height: calc(5 * var(--rem));
@@ -309,7 +381,7 @@
     overflow: hidden;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-bar__fill {
+  .acrv-sec--{{ section.id }} .acrv-bar__fill {
     display: block;
     height: 100%;
     border-radius: 999px;
@@ -317,11 +389,11 @@
     transition: width 0.28s ease;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-cell.is-aotos .acrv-bar__fill {
+  .acrv-sec--{{ section.id }} .acrv-cell.is-aotos .acrv-bar__fill {
     background: var(--aotos-theme-color, #ff6501);
   }
 
-  #AotosRivals-{{ section.id }} .acrv-flag {
+  .acrv-sec--{{ section.id }} .acrv-flag {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -331,23 +403,23 @@
     color: #222222;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-flag--no {
+  .acrv-sec--{{ section.id }} .acrv-flag--no {
     color: #a0a0a8;
     font-weight: 500;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-ico-yes {
+  .acrv-sec--{{ section.id }} .acrv-ico-yes {
     width: calc(18 * var(--rem));
     height: calc(18 * var(--rem));
     flex-shrink: 0;
     color: var(--aotos-theme-color, #ff6501);
   }
 
-  #AotosRivals-{{ section.id }} .acrv-cell:not(.is-aotos) .acrv-ico-yes {
+  .acrv-sec--{{ section.id }} .acrv-cell:not(.is-aotos) .acrv-ico-yes {
     color: #3a3a40;
   }
 
-  #AotosRivals-{{ section.id }} .acrv-note {
+  .acrv-sec--{{ section.id }} .acrv-note {
     margin: calc(22 * var(--rem)) auto 0;
     text-align: center;
     font-size: calc(11.5 * var(--rem));
@@ -356,72 +428,89 @@
   }
 
   @media (hover: hover) {
-    #AotosRivals-{{ section.id }} .acrv-tab:hover:not([aria-selected="true"]) {
+    .acrv-sec--{{ section.id }} .acrv-tab:hover:not([aria-selected="true"]) {
       color: #000000;
+    }
+
+    .acrv-sec--{{ section.id }} .acrv-pill:hover:not([aria-pressed="true"]) {
+      border-color: #111111;
+      color: #111111;
     }
   }
 
   @media screen and (max-width: 768px) {
-    #AotosRivals-{{ section.id }} {
+    .acrv-sec--{{ section.id }} {
       padding: {{ section.settings.padding_top_mobile | default: 44, allow_false: true }}px 16px {{ section.settings.padding_bottom_mobile | default: 48, allow_false: true }}px;
+      scroll-margin-top: 64px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-shell {
+    .acrv-sec--{{ section.id }} .acrv-shell {
       width: 100%;
       padding-inline: 0;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-head {
-      margin-bottom: 18px;
+    .acrv-sec--{{ section.id }} .acrv-head {
+      margin-bottom: 16px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-title {
-      font-size: 24px;
+    .acrv-sec--{{ section.id }} .acrv-title {
+      font-size: 22px;
       margin-bottom: 6px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-subtitle {
+    .acrv-sec--{{ section.id }} .acrv-subtitle {
       font-size: 13px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-strip {
+    .acrv-sec--{{ section.id }} .acrv-strip {
       gap: 24px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-tab {
+    .acrv-sec--{{ section.id }} .acrv-tab {
       font-size: 13.5px;
       padding: 12px 2px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-axis,
-    #AotosRivals-{{ section.id }} .acrv-col-c2 {
+    .acrv-sec--{{ section.id }} .acrv-quick {
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .acrv-sec--{{ section.id }} .acrv-pill {
+      min-height: 30px;
+      padding: 0 11px;
+      font-size: 11.5px;
+    }
+
+    .acrv-sec--{{ section.id }} .acrv-axis,
+    .acrv-sec--{{ section.id }} .acrv-col-c2 {
       display: none !important;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-stage {
+    .acrv-sec--{{ section.id }} .acrv-stage {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 10px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-card {
+    .acrv-sec--{{ section.id }} .acrv-card {
       padding: 12px 8px 14px;
       border-radius: 12px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-card__top {
+    .acrv-sec--{{ section.id }} .acrv-card__top {
       min-height: 36px;
       margin-bottom: 8px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-brand-pill {
+    .acrv-sec--{{ section.id }} .acrv-brand-pill {
       height: 24px;
       padding: 0 10px;
       font-size: 10px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-select {
+    .acrv-sec--{{ section.id }} .acrv-select {
       max-width: 100%;
       min-height: 36px;
       padding: 6px 22px 6px 8px;
@@ -432,45 +521,45 @@
       text-overflow: ellipsis;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-photo {
+    .acrv-sec--{{ section.id }} .acrv-photo {
       height: 112px;
       margin-bottom: 8px;
       padding: 2px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-model {
+    .acrv-sec--{{ section.id }} .acrv-model {
       font-size: 14px;
       margin-bottom: 2px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-price {
+    .acrv-sec--{{ section.id }} .acrv-price {
       font-size: 13px;
       gap: 5px;
       margin-bottom: 10px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-price s {
+    .acrv-sec--{{ section.id }} .acrv-price s {
       font-size: 11.5px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-price-spacer {
+    .acrv-sec--{{ section.id }} .acrv-price-spacer {
       font-size: 11px;
       margin-bottom: 10px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-shop {
+    .acrv-sec--{{ section.id }} .acrv-shop {
       min-height: 32px;
       padding: 0 16px;
       font-size: 12px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-row {
+    .acrv-sec--{{ section.id }} .acrv-row {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       padding-block: 14px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-label {
+    .acrv-sec--{{ section.id }} .acrv-label {
       grid-column: 1 / -1;
       text-align: center;
       font-size: 11px;
@@ -482,39 +571,39 @@
       margin-bottom: 2px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-cell {
+    .acrv-sec--{{ section.id }} .acrv-cell {
       padding-inline: 4px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-val {
+    .acrv-sec--{{ section.id }} .acrv-val {
       font-size: 15px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-val--sm {
+    .acrv-sec--{{ section.id }} .acrv-val--sm {
       font-size: 13px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-sub {
+    .acrv-sec--{{ section.id }} .acrv-sub {
       font-size: 11px;
       margin-top: 2px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-bar {
+    .acrv-sec--{{ section.id }} .acrv-bar {
       height: 4px;
       margin-top: 6px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-flag {
+    .acrv-sec--{{ section.id }} .acrv-flag {
       font-size: 12px;
       gap: 4px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-ico-yes {
+    .acrv-sec--{{ section.id }} .acrv-ico-yes {
       width: 15px;
       height: 15px;
     }
 
-    #AotosRivals-{{ section.id }} .acrv-note {
+    .acrv-sec--{{ section.id }} .acrv-note {
       margin-top: 16px;
       font-size: 11px;
     }
@@ -522,8 +611,8 @@
 {%- endstyle -%}
 
 <section
-  id="AotosRivals-{{ section.id }}"
-  class="acrv-sec"
+  id="compare-vs-brands"
+  class="acrv-sec acrv-sec--{{ section.id }}"
   aria-labelledby="AotosRivalsHeading-{{ section.id }}"
   data-acrv-root
 >
@@ -559,6 +648,23 @@
       </button>
     </div>
 
+    <div class="acrv-quick" role="group" aria-label="Quick compare competitor" data-acrv-pills>
+      {%- assign pill_idx = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'rival' and block.settings.tier == 'x26' -%}
+          <button
+            type="button"
+            class="acrv-pill"
+            aria-pressed="{% if pill_idx == 0 or pill_idx == 1 %}true{% else %}false{% endif %}"
+            data-acrv-pill="{{ pill_idx }}"
+          >
+            {{ block.settings.name | escape }}
+          </button>
+          {%- assign pill_idx = pill_idx | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
     <div class="acrv-stage">
       <div class="acrv-axis">
         <span>Side-by-side<br>comparison</span>
@@ -572,7 +678,7 @@
           <img
             data-acrv-aotos-img
             src="{{ section.settings.tab1_aotos_image | image_url: width: 800 }}"
-            alt="{{ section.settings.tab1_aotos_name | escape }} {{ section.settings.tab1_aotos_accent | escape }}"
+            alt="AOTOS {{ section.settings.tab1_aotos_name | escape }} {{ section.settings.tab1_aotos_accent | escape }} electric bike side profile"
             loading="lazy"
             width="400"
             height="300"
@@ -596,28 +702,52 @@
 
       <div class="acrv-card acrv-col-c1">
         <div class="acrv-card__top">
-          <select class="acrv-select" aria-label="Select first competitor bike" data-acrv-select="0"></select>
+          <select class="acrv-select" aria-label="Select first competitor bike" data-acrv-select="0">
+            {%- assign opt_idx = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'rival' and block.settings.tier == 'x26' -%}
+                <option value="{{ opt_idx }}"{% if opt_idx == 0 %} selected{% endif %}>{{ block.settings.name | escape }}</option>
+                {%- assign opt_idx = opt_idx | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </select>
         </div>
         <div class="acrv-photo">
-          <img data-acrv-img="0" alt="" loading="lazy" width="400" height="300">
+          {%- if r0_img != blank -%}
+            <img data-acrv-img="0" src="{{ r0_img }}" alt="{{ x26_r0.name | escape }} electric bike side profile" loading="lazy" width="400" height="300">
+          {%- else -%}
+            <img data-acrv-img="0" alt="" loading="lazy" width="400" height="300">
+          {%- endif -%}
         </div>
-        <h3 class="acrv-model" data-acrv-name="0"></h3>
+        <h3 class="acrv-model" data-acrv-name="0">{{ x26_r0.name | escape }}</h3>
         <div class="acrv-price">
-          <span data-acrv-price="0"></span>
+          <span data-acrv-price="0">{{ x26_r0.price | escape }}</span>
         </div>
         <span class="acrv-price-spacer">Public MSRP</span>
       </div>
 
       <div class="acrv-card acrv-col-c2">
         <div class="acrv-card__top">
-          <select class="acrv-select" aria-label="Select second competitor bike" data-acrv-select="1"></select>
+          <select class="acrv-select" aria-label="Select second competitor bike" data-acrv-select="1">
+            {%- assign opt_idx = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'rival' and block.settings.tier == 'x26' -%}
+                <option value="{{ opt_idx }}"{% if opt_idx == 1 %} selected{% endif %}>{{ block.settings.name | escape }}</option>
+                {%- assign opt_idx = opt_idx | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </select>
         </div>
         <div class="acrv-photo">
-          <img data-acrv-img="1" alt="" loading="lazy" width="400" height="300">
+          {%- if r1_img != blank -%}
+            <img data-acrv-img="1" src="{{ r1_img }}" alt="{{ x26_r1.name | escape }} electric bike side profile" loading="lazy" width="400" height="300">
+          {%- else -%}
+            <img data-acrv-img="1" alt="" loading="lazy" width="400" height="300">
+          {%- endif -%}
         </div>
-        <h3 class="acrv-model" data-acrv-name="1"></h3>
+        <h3 class="acrv-model" data-acrv-name="1">{{ x26_r1.name | escape }}</h3>
         <div class="acrv-price">
-          <span data-acrv-price="1"></span>
+          <span data-acrv-price="1">{{ x26_r1.price | escape }}</span>
         </div>
         <span class="acrv-price-spacer">Public MSRP</span>
       </div>
@@ -626,65 +756,153 @@
     <div class="acrv-rows">
       <div class="acrv-row">
         <div class="acrv-label">Peak Power</div>
-        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-peak"></div>
-        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-peak"></div>
-        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-peak"></div>
+        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-peak">
+          <span class="acrv-val">2,000W</span>
+          <span class="acrv-sub">750W rated · BOOST</span>
+          <span class="acrv-bar"><span class="acrv-bar__fill" style="width:100%"></span></span>
+        </div>
+        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-peak">
+          <span class="acrv-val">{{ x26_r0.peak_label | escape }}</span>
+          {%- if x26_r0.peak_sub != blank -%}<span class="acrv-sub">{{ x26_r0.peak_sub | escape }}</span>{%- endif -%}
+          {%- if x26_r0.peak_pct > 0 -%}<span class="acrv-bar"><span class="acrv-bar__fill" style="width:{{ x26_r0.peak_pct }}%"></span></span>{%- endif -%}
+        </div>
+        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-peak">
+          <span class="acrv-val">{{ x26_r1.peak_label | escape }}</span>
+          {%- if x26_r1.peak_sub != blank -%}<span class="acrv-sub">{{ x26_r1.peak_sub | escape }}</span>{%- endif -%}
+          {%- if x26_r1.peak_pct > 0 -%}<span class="acrv-bar"><span class="acrv-bar__fill" style="width:{{ x26_r1.peak_pct }}%"></span></span>{%- endif -%}
+        </div>
       </div>
 
       <div class="acrv-row">
         <div class="acrv-label">Max Torque</div>
-        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-torque"></div>
-        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-torque"></div>
-        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-torque"></div>
+        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-torque">
+          <span class="acrv-val">100 Nm</span>
+          <span class="acrv-bar"><span class="acrv-bar__fill" style="width:100%"></span></span>
+        </div>
+        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-torque">
+          <span class="acrv-val">{{ x26_r0.torque_label | escape }}</span>
+          {%- if x26_r0.torque_pct > 0 -%}<span class="acrv-bar"><span class="acrv-bar__fill" style="width:{{ x26_r0.torque_pct }}%"></span></span>{%- endif -%}
+        </div>
+        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-torque">
+          <span class="acrv-val">{{ x26_r1.torque_label | escape }}</span>
+          {%- if x26_r1.torque_pct > 0 -%}<span class="acrv-bar"><span class="acrv-bar__fill" style="width:{{ x26_r1.torque_pct }}%"></span></span>{%- endif -%}
+        </div>
       </div>
 
       <div class="acrv-row">
         <div class="acrv-label">Max Range</div>
-        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-range"></div>
-        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-range"></div>
-        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-range"></div>
+        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-range">
+          <span class="acrv-val">70 mi</span>
+          <span class="acrv-sub">1,008 Wh (48V 21Ah)</span>
+          <span class="acrv-bar"><span class="acrv-bar__fill" style="width:100%"></span></span>
+        </div>
+        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-range">
+          <span class="acrv-val">{{ x26_r0.range_label | escape }}</span>
+          {%- if x26_r0.range_sub != blank -%}<span class="acrv-sub">{{ x26_r0.range_sub | escape }}</span>{%- endif -%}
+          {%- if x26_r0.range_pct > 0 -%}<span class="acrv-bar"><span class="acrv-bar__fill" style="width:{{ x26_r0.range_pct }}%"></span></span>{%- endif -%}
+        </div>
+        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-range">
+          <span class="acrv-val">{{ x26_r1.range_label | escape }}</span>
+          {%- if x26_r1.range_sub != blank -%}<span class="acrv-sub">{{ x26_r1.range_sub | escape }}</span>{%- endif -%}
+          {%- if x26_r1.range_pct > 0 -%}<span class="acrv-bar"><span class="acrv-bar__fill" style="width:{{ x26_r1.range_pct }}%"></span></span>{%- endif -%}
+        </div>
       </div>
 
       <div class="acrv-row">
         <div class="acrv-label">Top Speed</div>
-        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-speed"></div>
-        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-speed"></div>
-        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-speed"></div>
+        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-speed">
+          <span class="acrv-val acrv-val--sm">28 mph</span>
+          <span class="acrv-sub">BOOST mode</span>
+        </div>
+        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-speed">
+          <span class="acrv-val acrv-val--sm">{{ x26_r0.speed | escape }}</span>
+          {%- if x26_r0.speed_sub != blank -%}<span class="acrv-sub">{{ x26_r0.speed_sub | escape }}</span>{%- endif -%}
+        </div>
+        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-speed">
+          <span class="acrv-val acrv-val--sm">{{ x26_r1.speed | escape }}</span>
+          {%- if x26_r1.speed_sub != blank -%}<span class="acrv-sub">{{ x26_r1.speed_sub | escape }}</span>{%- endif -%}
+        </div>
       </div>
 
       <div class="acrv-row">
         <div class="acrv-label">Suspension</div>
-        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-suspension"></div>
-        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-suspension"></div>
-        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-suspension"></div>
+        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-suspension">
+          <span class="acrv-val acrv-val--sm">Dual Hydraulic</span>
+        </div>
+        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-suspension">
+          <span class="acrv-val acrv-val--sm">{{ x26_r0.suspension | escape }}</span>
+        </div>
+        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-suspension">
+          <span class="acrv-val acrv-val--sm">{{ x26_r1.suspension | escape }}</span>
+        </div>
       </div>
 
       <div class="acrv-row">
         <div class="acrv-label">Display</div>
-        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-display"></div>
-        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-display"></div>
-        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-display"></div>
+        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-display">
+          <span class="acrv-val acrv-val--sm">5.5&quot; Smart TFT</span>
+        </div>
+        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-display">
+          <span class="acrv-val acrv-val--sm">{{ x26_r0.display | escape }}</span>
+        </div>
+        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-display">
+          <span class="acrv-val acrv-val--sm">{{ x26_r1.display | escape }}</span>
+        </div>
       </div>
 
       <div class="acrv-row">
-        <div class="acrv-label" data-acrv-smart-heading>Smart Tech</div>
-        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-smart"></div>
-        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-smart"></div>
-        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-smart"></div>
+        <div class="acrv-label" data-acrv-smart-heading>4G GPS &amp; TPMS</div>
+        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-smart">
+          <span class="acrv-flag"><svg class="acrv-ico-yes" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.78-9.72a.75.75 0 0 0-1.06-1.06L9.25 10.69 7.78 9.22a.75.75 0 1 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l4-4Z" clip-rule="evenodd"/></svg><span>Included</span></span>
+        </div>
+        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-smart">
+          {%- if x26_r0.smart_has -%}
+            <span class="acrv-flag"><svg class="acrv-ico-yes" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.78-9.72a.75.75 0 0 0-1.06-1.06L9.25 10.69 7.78 9.22a.75.75 0 1 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l4-4Z" clip-rule="evenodd"/></svg><span>{{ x26_r0.smart_label | default: 'Yes' | escape }}</span></span>
+          {%- else -%}
+            <span class="acrv-flag acrv-flag--no">— {{ x26_r0.smart_label | default: 'No' | escape }}</span>
+          {%- endif -%}
+        </div>
+        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-smart">
+          {%- if x26_r1.smart_has -%}
+            <span class="acrv-flag"><svg class="acrv-ico-yes" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.78-9.72a.75.75 0 0 0-1.06-1.06L9.25 10.69 7.78 9.22a.75.75 0 1 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l4-4Z" clip-rule="evenodd"/></svg><span>{{ x26_r1.smart_label | default: 'Yes' | escape }}</span></span>
+          {%- else -%}
+            <span class="acrv-flag acrv-flag--no">— {{ x26_r1.smart_label | default: 'No' | escape }}</span>
+          {%- endif -%}
+        </div>
       </div>
 
       <div class="acrv-row">
         <div class="acrv-label">UL 2849</div>
-        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-ul"></div>
-        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-ul"></div>
-        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-ul"></div>
+        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-ul">
+          <span class="acrv-flag"><svg class="acrv-ico-yes" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.78-9.72a.75.75 0 0 0-1.06-1.06L9.25 10.69 7.78 9.22a.75.75 0 1 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l4-4Z" clip-rule="evenodd"/></svg><span>Certified</span></span>
+        </div>
+        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-ul">
+          {%- if x26_r0.ul_has -%}
+            <span class="acrv-flag"><svg class="acrv-ico-yes" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.78-9.72a.75.75 0 0 0-1.06-1.06L9.25 10.69 7.78 9.22a.75.75 0 1 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l4-4Z" clip-rule="evenodd"/></svg><span>{{ x26_r0.ul_label | default: 'Yes' | escape }}</span></span>
+          {%- else -%}
+            <span class="acrv-flag acrv-flag--no">— {{ x26_r0.ul_label | default: 'No' | escape }}</span>
+          {%- endif -%}
+        </div>
+        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-ul">
+          {%- if x26_r1.ul_has -%}
+            <span class="acrv-flag"><svg class="acrv-ico-yes" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.78-9.72a.75.75 0 0 0-1.06-1.06L9.25 10.69 7.78 9.22a.75.75 0 1 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l4-4Z" clip-rule="evenodd"/></svg><span>{{ x26_r1.ul_label | default: 'Yes' | escape }}</span></span>
+          {%- else -%}
+            <span class="acrv-flag acrv-flag--no">— {{ x26_r1.ul_label | default: 'No' | escape }}</span>
+          {%- endif -%}
+        </div>
       </div>
 
       <div class="acrv-row">
         <div class="acrv-label">Warranty</div>
-        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-warranty"></div>
-        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-warranty"></div>
-        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-warranty"></div>
+        <div class="acrv-cell is-aotos" data-acrv-cell="aotos-warranty">
+          <span class="acrv-val acrv-val--sm">2 Years</span>
+        </div>
+        <div class="acrv-cell acrv-col-c1" data-acrv-cell="0-warranty">
+          <span class="acrv-val acrv-val--sm">{{ x26_r0.warranty | escape }}</span>
+        </div>
+        <div class="acrv-cell acrv-col-c2" data-acrv-cell="1-warranty">
+          <span class="acrv-val acrv-val--sm">{{ x26_r1.warranty | escape }}</span>
+        </div>
       </div>
     </div>
 
@@ -795,7 +1013,7 @@
 
 <script>
   (function () {
-    var root = document.getElementById('AotosRivals-{{ section.id }}');
+    var root = document.querySelector('.acrv-sec--{{ section.id }}');
     if (!root) return;
     var jsonEl = root.querySelector('[data-acrv-json]');
     if (!jsonEl) return;
@@ -803,6 +1021,7 @@
     try { data = JSON.parse(jsonEl.textContent); } catch (e) { return; }
 
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-acrv-tab]'));
+    var pillsWrap = root.querySelector('[data-acrv-pills]');
     var selects = [
       root.querySelector('[data-acrv-select="0"]'),
       root.querySelector('[data-acrv-select="1"]')
@@ -860,6 +1079,43 @@
       setCell(prefix + '-warranty', textHtml(bike.warranty, ''));
     }
 
+    function syncPills() {
+      if (!pillsWrap) return;
+      var btns = Array.prototype.slice.call(pillsWrap.querySelectorAll('[data-acrv-pill]'));
+      var isMobile = window.matchMedia('(max-width: 768px)').matches;
+      btns.forEach(function (btn) {
+        var idx = Number(btn.getAttribute('data-acrv-pill'));
+        var active = isMobile ? idx === chosen[0] : (idx === chosen[0] || idx === chosen[1]);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function buildPills() {
+      if (!pillsWrap) return;
+      var list = tierRivals();
+      pillsWrap.innerHTML = list.map(function (r, idx) {
+        return '<button type="button" class="acrv-pill" aria-pressed="false" data-acrv-pill="' + idx + '">' + esc(r.name) + '</button>';
+      }).join('');
+      syncPills();
+    }
+
+    function renderSlot(slotIdx) {
+      var list = tierRivals();
+      var bike = list[chosen[slotIdx]] || list[0];
+      if (!bike) return;
+      var img = root.querySelector('[data-acrv-img="' + slotIdx + '"]');
+      var name = root.querySelector('[data-acrv-name="' + slotIdx + '"]');
+      var price = root.querySelector('[data-acrv-price="' + slotIdx + '"]');
+      if (img && bike.img) {
+        img.src = bike.img;
+        img.alt = bike.name + ' electric bike side profile';
+      }
+      if (name) name.textContent = bike.name;
+      if (price) price.textContent = bike.price;
+      renderBikeCells(String(slotIdx), bike);
+      syncPills();
+    }
+
     function renderTier() {
       var a = data.aotos[currentTier];
       if (!a) return;
@@ -871,7 +1127,7 @@
       var smartHead = root.querySelector('[data-acrv-smart-heading]');
       if (aImg && a.img) {
         aImg.src = a.img;
-        aImg.alt = a.name + ' ' + (a.accent || '');
+        aImg.alt = 'AOTOS ' + a.name + ' ' + (a.accent || '') + ' electric bike side profile';
       }
       if (aTitle) aTitle.innerHTML = esc(a.name) + (a.accent ? ' <span>' + esc(a.accent) + '</span>' : '');
       if (aPrice) aPrice.textContent = a.price;
@@ -892,24 +1148,29 @@
         }).join('');
         sel.value = String(chosen[slotIdx]);
       });
+      buildPills();
       renderSlot(0);
       renderSlot(1);
     }
 
-    function renderSlot(slotIdx) {
-      var list = tierRivals();
-      var bike = list[chosen[slotIdx]] || list[0];
-      if (!bike) return;
-      var img = root.querySelector('[data-acrv-img="' + slotIdx + '"]');
-      var name = root.querySelector('[data-acrv-name="' + slotIdx + '"]');
-      var price = root.querySelector('[data-acrv-price="' + slotIdx + '"]');
-      if (img && bike.img) {
-        img.src = bike.img;
-        img.alt = bike.name;
-      }
-      if (name) name.textContent = bike.name;
-      if (price) price.textContent = bike.price;
-      renderBikeCells(String(slotIdx), bike);
+    if (pillsWrap) {
+      pillsWrap.addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-acrv-pill]');
+        if (!btn) return;
+        var targetIdx = Number(btn.getAttribute('data-acrv-pill'));
+        if (targetIdx === chosen[0]) return;
+        if (targetIdx === chosen[1]) {
+          chosen = [chosen[1], chosen[0]];
+          if (selects[0]) selects[0].value = String(chosen[0]);
+          if (selects[1]) selects[1].value = String(chosen[1]);
+          renderSlot(0);
+          renderSlot(1);
+          return;
+        }
+        chosen[0] = targetIdx;
+        if (selects[0]) selects[0].value = String(targetIdx);
+        renderSlot(0);
+      });
     }
 
     tabs.forEach(function (tab, index) {
@@ -949,7 +1210,8 @@
       });
     });
 
-    renderTier();
+    window.addEventListener('resize', syncPills, { passive: true });
+    syncPills();
   })();
 </script>
 
@@ -959,8 +1221,8 @@
   "tag": "div",
   "class": "aotos-compare-rivals-section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "How FLUX Compares" },
-    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Side-by-side against leading moped-style and fat-tire eBikes." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "AOTOS FLUX vs Macfox, Super73, Ride1Up & Aventon" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Compare peak power, torque, battery range, and smart tech side by side." },
     { "type": "header", "content": "Tab 1 — FLUX X26 Pro" },
     { "type": "text", "id": "tab1_label", "label": "Tab 1 label", "default": "FLUX X26 Pro" },
     { "type": "image_picker", "id": "tab1_aotos_image", "label": "Tab 1 AOTOS photo" },

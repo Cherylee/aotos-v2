@@ -705,6 +705,22 @@
             "related_product": "",
             "answer": "<p>Every AOTOS FLUX electric bike includes a 2-Year Limited eBike warranty covering main components with reliable local repair support, plus free contiguous US shipping, a 30-day return policy on unused bikes, and lifetime customer support. View complete coverage in our <a href=\"/pages/warranty-policy\">Warranty Policy</a>, <a href=\"/pages/shipping-policy\">Shipping Policy</a>, <a href=\"/pages/return-refund-policy\">Return &amp; Refund Policy</a>, or contact <a href=\"/pages/support\">AOTOS Support</a>.</p>"
           }
+        },
+        "q_rivals_x26": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does AOTOS FLUX X26 Pro compare to Macfox X2 Pro, Super73, Ride1Up Revv 1, and Aventon?",
+            "related_product": "",
+            "answer": "<p>Compared to leading moped-style and fat-tire electric bikes, <a href=\"/products/flux-x26-pro\">AOTOS FLUX X26 Pro</a> delivers 750W rated / 2,000W peak BOOST power, 100 Nm torque, a 48V 21Ah (1,008 Wh) battery rated up to 70 miles, dual hydraulic suspension, a 5.5-inch smart TFT cockpit with built-in 4G GPS and live TPMS, full UL 2849 certification, and a 2-year warranty—bringing flagship smart hardware and dual suspension well below typical $3,800+ premium moped-style pricing. Browse the full <a href=\"/collections/smart-electric-bicycle\">AOTOS electric bike collection</a>.</p>"
+          }
+        },
+        "q_rivals_t26": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does AOTOS FLUX T26 Pro compare to Macfox X1S and Super73-S2 for street riding?",
+            "related_product": "",
+            "answer": "<p>For daily city streets and commuter cruising, <a href=\"/products/flux-t26-pro\">AOTOS FLUX T26 Pro</a> pairs 750W rated / 2,000W peak power and 100 Nm torque with a 48V 19Ah (912 Wh) battery for up to 55 miles of range, outpacing typical 500W–750W entry moped-style models. It also includes keyless NFC unlock, a 1.9-inch auto-bright TFT with navigation mirroring, app-enabled Wheelie Assist, UL 2849 certification, and a 2-year limited warranty.</p>"
+          }
         }
       },
       "block_order": [
@@ -713,7 +729,9 @@
         "q_3",
         "q_4",
         "q_5",
-        "q_6"
+        "q_6",
+        "q_rivals_x26",
+        "q_rivals_t26"
       ],
       "settings": {
         "only_collection_handle": "",
@@ -950,8 +968,8 @@
         "r_t26_aventon"
       ],
       "settings": {
-        "heading": "How FLUX Compares",
-        "subheading": "Side-by-side against leading moped-style and fat-tire eBikes.",
+        "heading": "AOTOS FLUX vs Macfox, Super73, Ride1Up & Aventon",
+        "subheading": "Compare peak power, torque, battery range, and smart tech side by side.",
         "tab1_label": "FLUX X26 Pro",
         "tab1_aotos_image": "shopify://shop_images/aotos-flux-x26-series-ebike-3064040.jpg",
         "tab1_aotos_name": "FLUX X26",
@@ -977,9 +995,9 @@
   },
   "order": [
     "compare_main",
+    "compare_rivals",
     "compare_hardware",
     "compare_picks",
-    "compare_rivals",
     "compare_faq",
     "compare_trust"
   ]
