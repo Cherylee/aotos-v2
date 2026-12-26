@@ -255,7 +255,9 @@
             "q_4": "What shipping, return, and warranty terms apply?",
             "a_4": "<p>Includes free contiguous US shipping, 30-day returns on unused bikes, a <a href=\"/pages/warranty-policy\">2-Year Limited Warranty</a> on main components, and lifetime customer support.</p>",
             "footer_label": "Compare all FLUX eBikes",
-            "footer_url": "/pages/compare-ebikes"
+            "footer_url": "/pages/compare-ebikes",
+            "q_5": "Where can I download the FLUX T26 Series user manual?",
+            "a_5": "<p>Download the official <a href=\"https://cdn.shopify.com/s/files/1/0719/2736/5851/files/FLUX_T26_Series_User_Manual.pdf?v=1794884688\">FLUX T26 Series User Manual (PDF)</a> for assembly, display controls, NFC unlock, charging, and maintenance, or browse setup videos on our <a href=\"/pages/user-manuals\">User Manuals page</a>.</p>"
           }
         }
       },
@@ -1402,6 +1404,14 @@
             "related_product": "",
             "answer": "<p>Shipping Protection is an optional coverage powered by Xcotton that gives you peace of mind when your order is on the way. It protects your package against common shipping risks.</p><p><strong>Shipping Protection cover:</strong></p><ul><li>Loss and damage in transit</li><li>Theft / Porch piracy</li><li>Mis-delivery by the courier</li><li>Quick and easy claims resolution</li></ul>"
           }
+        },
+        "faq_manual": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where can I download the FLUX T26 Series user manual?",
+            "related_product": "",
+            "answer": "<p>Download the official <a href=\"https://cdn.shopify.com/s/files/1/0719/2736/5851/files/FLUX_T26_Series_User_Manual.pdf?v=1794884688\">FLUX T26 Series User Manual (PDF)</a> for assembly, display controls, NFC unlock, charging, and maintenance, or browse setup videos on our <a href=\"/pages/user-manuals\">User Manuals page</a>.</p>"
+          }
         }
       },
       "block_order": [
@@ -1410,7 +1420,8 @@
         "faq_item_T3fWcU",
         "faq_item_jgHhTe",
         "faq_item_qWeaLj",
-        "faq_item_f6n3ff"
+        "faq_item_f6n3ff",
+        "faq_manual"
       ],
       "name": "Support FAQ",
       "settings": {
