@@ -240,6 +240,23 @@
             "value": "Hydraulic disc brakes",
             "variant_values": "Flux T26: Hydraulic disc brakes"
           }
+        },
+        "buybox_faq": {
+          "type": "buybox_faq",
+          "settings": {
+            "title": "Quick FAQs",
+            "open_by_default": false,
+            "q_1": "What is included in the FLUX T26 Pro + Mini Drone bundle?",
+            "a_1": "<p>Includes the complete AOTOS FLUX T26 Pro eBike (750W rated / 2,000W peak BOOST, 100 Nm torque, 48V 19Ah battery up to 55 mi, storage bag included) paired with the follow-me Mini Drone creator kit—limited to 200 sets.</p>",
+            "q_2": "Do the FLUX T26 Pro eBike and Mini Drone ship together?",
+            "a_2": "<p>Your FLUX T26 Pro ships from our US warehouse (free contiguous US shipping). The Mini Drone accessory kit may ship in a separate parcel with its own tracking email for safe delivery.</p>",
+            "q_3": "What rider height, weight, and charging time does T26 Pro have?",
+            "a_3": "<p>Fits riders from 5'2\" to 6'7\" (158–201 cm) with a 33.0\" seat height and 265 lbs (120 kg) max payload. The removable 48V 19Ah (912 Wh) battery charges in about 7 hours with the included 3.0A charger.</p>",
+            "q_4": "What return and warranty coverage applies to this bundle?",
+            "a_4": "<p>Backed by 30-day returns on unused items, a <a href=\"/pages/warranty-policy\">2-Year Limited Warranty</a> on main eBike components, and lifetime US customer support.</p>",
+            "footer_label": "Compare all FLUX eBikes",
+            "footer_url": "/pages/compare-ebikes"
+          }
         }
       },
       "block_order": [
@@ -259,6 +276,7 @@
         "dispatch_line",
         "complete_your_ride",
         "perks",
+        "buybox_faq",
         "accordion_box",
         "spec_motor",
         "spec_torque",
