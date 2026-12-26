@@ -352,7 +352,7 @@
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'aotos-nav.css' | asset_url | stylesheet_tag }}
     {%- if request.page_type == 'product' -%}
-      {%- if template.suffix == 'flux-x26-pro' or template.suffix == 'lock-accessories' or template.suffix == 'm1' or template.suffix == 'm1-lite' or template.suffix == 'gt01' or template.suffix == 'e3' -%}
+      {%- if template.suffix contains 'flux-' or template.suffix == 'lock-accessories' or template.suffix == 'm1' or template.suffix == 'm1-lite' or template.suffix == 'gt01' or template.suffix == 'e3' -%}
         <link rel="preload" as="style" href="{{ 'aotos-product-flux.css' | asset_url }}">
       {%- endif -%}
     {%- endif -%}

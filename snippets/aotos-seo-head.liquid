@@ -44,12 +44,26 @@
     elsif page.handle == 'compare-ebikes'
       assign aotos_seo_title = 'Compare AOTOS FLUX eBikes vs Macfox, Super73 & Aventon'
       assign aotos_seo_desc = 'Compare AOTOS FLUX T26 & X26 eBikes side-by-side against Macfox, Super73, Ride1Up Revv 1, and Aventon on 2,000W peak power, torque, range, GPS & UL 2849.'
+    elsif page.handle == 'user-manuals'
+      assign aotos_seo_title = 'AOTOS User Manuals & Setup Videos | FLUX T26 & X26 Guides'
+      assign aotos_seo_desc = 'Download official AOTOS FLUX T26 and X26 eBike user manuals and watch step-by-step unboxing, app setup, and ride mode videos—no sign-in required.'
+    elsif page.handle == 'safety-certified'
+      assign aotos_seo_title = 'UL 2849 & TÜV Safety Certified E-Bikes | AOTOS'
+      assign aotos_seo_desc = 'Learn how AOTOS FLUX electric bikes meet UL 2849 and TÜV Rheinland safety standards for battery protection, electrical safety, and reliable daily riding.'
+    elsif page.handle == 'app'
+      assign aotos_seo_title = 'AOTOS Smart E-Bike App | GPS, Keyless Unlock & Controls'
+      assign aotos_seo_desc = 'Control your AOTOS FLUX eBike from your phone with 4G GPS tracking, NFC & proximity unlock, custom ride modes, teen speed limits, and ride analytics.'
+    elsif page.handle == 'ces2026'
+      assign aotos_seo_title = 'AOTOS at CES 2026 | FLUX Smart Electric Bikes Showcase'
+      assign aotos_seo_desc = 'Explore AOTOS FLUX smart electric bikes unveiled at CES 2026—featuring wheelie assist, 4G GPS security, dual hydraulic suspension, and UL 2849 safety.'
+    elsif page.handle == 'about-us'
+      assign aotos_seo_title = 'About AOTOS | Smart Electric Bike Innovation & Design'
     endif
   elsif request.page_type == 'blog'
     if blog.handle == 'knowledge'
       assign aotos_seo_title = 'AOTOS Electric Bike Blog | Buying Guides, Reviews & Tips'
       assign aotos_seo_desc = 'Read AOTOS electric bike buying guides, FLUX T26 vs X26 comparisons, state e-bike laws, battery range tests, and smart riding tips for daily commutes and trails.'
-    elsif blog.handle == 'airlines-guide'
+    elsif blog.handle == 'airlines-guide' or blog.handle == 'production' or blog.handle == 'all'
       assign aotos_seo_noindex = true
     endif
   elsif request.page_type == 'article'
@@ -70,7 +84,16 @@
       endif
       if article.handle contains 'long-range-moto-style-ebikes-under-2500'
         assign aotos_seo_title = 'Long-Range Moto-Style E-Bikes Under $2,500 (2026) – AOTOS'
+      elsif article.handle == 'aotos-flux-x26-kickstarter-1-million'
+        assign aotos_seo_title = 'AOTOS FLUX X26 Surpasses $1M on Kickstarter – AOTOS'
       endif
+    endif
+  endif
+
+  if aotos_seo_desc != blank
+    assign aotos_seo_desc = aotos_seo_desc | strip_html | strip_newlines | strip
+    if aotos_seo_desc.size > 160
+      assign aotos_seo_desc = aotos_seo_desc | truncate: 158
     endif
   endif
 
@@ -122,3 +145,67 @@
     }
   </script>
 {%- endif -%}
+{%- unless aotos_seo_noindex -%}
+  {%- if request.page_type == 'product' -%}
+    {%- liquid
+      assign bc_cat_name = 'All Products'
+      assign bc_cat_url = shop.url | append: '/collections/all'
+      if template.suffix contains 'flux-'
+        assign bc_cat_name = 'Electric Bikes'
+        assign bc_cat_url = shop.url | append: '/collections/smart-electric-bicycle'
+      elsif template.suffix == 'm1' or template.suffix == 'e3' or template.suffix == 'gt01' or template.suffix == 'm1-lite'
+        assign bc_cat_name = 'Electric Scooters'
+        assign bc_cat_url = shop.url | append: '/collections/aotos-electric-scooter'
+      elsif template.suffix == 'lock-accessories'
+        assign bc_cat_name = 'Accessories'
+        assign bc_cat_url = shop.url | append: '/collections/accessories'
+      endif
+    -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} },
+          { "@type": "ListItem", "position": 2, "name": {{ bc_cat_name | json }}, "item": {{ bc_cat_url | json }} },
+          { "@type": "ListItem", "position": 3, "name": {{ product.title | json }}, "item": {{ aotos_seo_canonical | json }} }
+        ]
+      }
+    </script>
+  {%- elsif request.page_type == 'collection' -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} },
+          { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ aotos_seo_canonical | json }} }
+        ]
+      }
+    </script>
+  {%- elsif request.page_type == 'blog' -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} },
+          { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ aotos_seo_canonical | json }} }
+        ]
+      }
+    </script>
+  {%- elsif request.page_type == 'article' -%}
+    {%- assign bc_blog_url = shop.url | append: blog.url -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} },
+          { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ bc_blog_url | json }} },
+          { "@type": "ListItem", "position": 3, "name": {{ article.title | json }}, "item": {{ aotos_seo_canonical | json }} }
+        ]
+      }
+    </script>
+  {%- endif -%}
+{%- endunless -%}
