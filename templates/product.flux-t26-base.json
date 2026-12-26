@@ -1434,7 +1434,6 @@
     },
     "flux_safety": {
       "type": "aotos-flux-safety",
-      "disabled": true,
       "name": "Product Safety Certified",
       "settings": {
         "background_image": "shopify://shop_images/AOTOS_center_right_1440x200_11zon.webp",
