@@ -1,0 +1,124 @@
+{%- liquid
+  assign aotos_seo_noindex = false
+  assign aotos_seo_canonical = canonical_url
+  assign aotos_seo_title = page_title | default: shop.name
+  assign aotos_seo_desc = page_description | default: ''
+
+  if request.page_type == 'index'
+    assign aotos_seo_title = 'AOTOS Electric Bikes | Moped-Style & Fat-Tire FLUX eBikes'
+    assign aotos_seo_desc = 'Shop AOTOS FLUX smart moped-style and fat-tire electric bikes. Up to 2,000W peak power, 70-mile range, dual hydraulic suspension, 4G GPS, and 2-year warranty.'
+  elsif request.page_type == 'collection'
+    if collection.handle == 'ebike-scooter' or collection.handle == 'avada-best-sellers'
+      assign aotos_seo_noindex = true
+    endif
+  elsif request.page_type == 'product'
+    if product.handle == 'dropped-order'
+      assign aotos_seo_noindex = true
+    else
+      if aotos_seo_title == product.title
+        assign candidate_title = product.title | append: ' | AOTOS Official'
+        if candidate_title.size <= 64
+          assign aotos_seo_title = candidate_title
+        endif
+      endif
+      if aotos_seo_desc == blank or aotos_seo_desc.size < 45
+        assign clean_prod_desc = product.description | strip_html | strip_newlines | strip | truncate: 110
+        assign prod_price = product.price | money_without_trailing_zeros
+        if clean_prod_desc != blank
+          assign aotos_seo_desc = 'Shop ' | append: product.title | append: ' (' | append: prod_price | append: ') at AOTOS. ' | append: clean_prod_desc
+        else
+          assign aotos_seo_desc = 'Shop ' | append: product.title | append: ' (' | append: prod_price | append: ') at AOTOS Official. Free contiguous US shipping, 30-day returns, and reliable rider support.'
+        endif
+        assign aotos_seo_desc = aotos_seo_desc | truncate: 160
+      endif
+    endif
+  elsif request.page_type == 'page'
+    if page.handle == 'flux-x26'
+      assign aotos_seo_noindex = true
+      assign aotos_seo_canonical = shop.url | append: '/products/flux-x26'
+    elsif page.handle == 'dirt-bike-survey' or page.handle == 'ebike-survey' or page.handle == 'feedback' or page.handle == 'giveaway' or page.handle == 'flux-x26-flux-x26-pro-are-now-in-full-production-first-vip-orders-expected-to-arrive-in-may'
+      assign aotos_seo_noindex = true
+    elsif page.handle == 'support'
+      assign aotos_seo_title = 'AOTOS Support Center | Warranty, Manuals & Troubleshooting'
+      assign aotos_seo_desc = 'Get help with your AOTOS FLUX eBike or scooter. Find setup manuals, battery and charging guides, error codes, 2-year warranty coverage, and local repair support.'
+    elsif page.handle == 'compare-ebikes'
+      assign aotos_seo_title = 'Compare AOTOS FLUX eBikes vs Macfox, Super73 & Aventon'
+      assign aotos_seo_desc = 'Compare AOTOS FLUX T26 & X26 eBikes side-by-side against Macfox, Super73, Ride1Up Revv 1, and Aventon on 2,000W peak power, torque, range, GPS & UL 2849.'
+    endif
+  elsif request.page_type == 'blog'
+    if blog.handle == 'knowledge'
+      assign aotos_seo_title = 'AOTOS Electric Bike Blog | Buying Guides, Reviews & Tips'
+      assign aotos_seo_desc = 'Read AOTOS electric bike buying guides, FLUX T26 vs X26 comparisons, state e-bike laws, battery range tests, and smart riding tips for daily commutes and trails.'
+    elsif blog.handle == 'airlines-guide'
+      assign aotos_seo_noindex = true
+    endif
+  elsif request.page_type == 'article'
+    if blog.handle == 'airlines-guide'
+      unless article.handle contains 'teen-protection-mode'
+        assign aotos_seo_noindex = true
+      endunless
+    elsif blog.handle == 'knowledge'
+      assign is_suitcase_noise = false
+      if article.handle contains 'suitcase' or article.handle contains 'luggage' or article.handle contains 'tsa-locks' or article.handle contains 'first-time-flyers' or article.handle contains 'packing-cubes'
+        assign is_suitcase_noise = true
+      endif
+      if article.handle contains 'aotos-l2-review'
+        assign is_suitcase_noise = false
+      endif
+      if is_suitcase_noise
+        assign aotos_seo_noindex = true
+      endif
+      if article.handle contains 'long-range-moto-style-ebikes-under-2500'
+        assign aotos_seo_title = 'Long-Range Moto-Style E-Bikes Under $2,500 (2026) – AOTOS'
+      endif
+    endif
+  endif
+
+  assign aotos_title_tag = aotos_seo_title
+  if current_tags
+    assign tags_joined = current_tags | join: ', '
+    assign aotos_title_tag = aotos_title_tag | append: ' – tagged "' | append: tags_joined | append: '"'
+  endif
+  if current_page != 1
+    assign aotos_title_tag = aotos_title_tag | append: ' – Page ' | append: current_page
+  endif
+  unless aotos_title_tag contains shop.name
+    assign aotos_title_tag = aotos_title_tag | append: ' – ' | append: shop.name
+  endunless
+-%}
+<link rel="canonical" href="{{ aotos_seo_canonical }}">
+{%- if aotos_seo_noindex -%}
+  <meta name="robots" content="noindex, follow">
+{%- endif -%}
+<title>{{ aotos_title_tag | escape }}</title>
+{%- if aotos_seo_desc != blank -%}
+  <meta name="description" content="{{ aotos_seo_desc | escape }}">
+{%- endif -%}
+{% render 'meta-tags', seo_title: aotos_seo_title, seo_description: aotos_seo_desc, seo_canonical: aotos_seo_canonical %}
+{%- if request.page_type == 'page' and page.handle == 'compare-ebikes' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "AOTOS FLUX Electric Bike Lineup & Comparison",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AOTOS FLUX T26 Electric Bike", "url": "{{ shop.url }}/products/flux-t26" },
+        { "@type": "ListItem", "position": 2, "name": "AOTOS FLUX T26 Pro Electric Bike", "url": "{{ shop.url }}/products/flux-t26-pro" },
+        { "@type": "ListItem", "position": 3, "name": "AOTOS FLUX T26 Pro + Mini Drone Bundle", "url": "{{ shop.url }}/products/aotos-flux-t26-pro-ebike-with-mini-drone" },
+        { "@type": "ListItem", "position": 4, "name": "AOTOS FLUX X26 Electric Bike", "url": "{{ shop.url }}/products/flux-x26" },
+        { "@type": "ListItem", "position": 5, "name": "AOTOS FLUX X26 Pro Electric Bike", "url": "{{ shop.url }}/products/flux-x26-pro" }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Electric Bikes", "item": "{{ shop.url }}/collections/smart-electric-bicycle" },
+        { "@type": "ListItem", "position": 3, "name": "Compare eBikes", "item": "{{ shop.url }}/pages/compare-ebikes" }
+      ]
+    }
+  </script>
+{%- endif -%}
