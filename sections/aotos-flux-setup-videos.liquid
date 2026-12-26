@@ -426,7 +426,7 @@
 
   @media screen and (max-width: 768px) {
     .aotos-fsv {
-      padding: calc(var(--fsv-pt-m, 48) * 1px) 0 calc(var(--fsv-pb-m, 48) * 1px);
+      padding: 40px 0 44px;
     }
 
     .aotos-fsv .fsv-shell {
@@ -437,53 +437,70 @@
     .aotos-fsv .fsv-head {
       flex-direction: column;
       align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 6px;
+      margin-bottom: 16px;
     }
 
     .aotos-fsv .fsv-title {
-      font-size: 22px;
-      line-height: 1.28;
+      font-size: 20px;
+      line-height: 1.25;
+      text-wrap: balance;
     }
 
     .aotos-fsv .fsv-meta {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 4px 12px;
     }
 
     .aotos-fsv .fsv-hint {
-      font-size: 13px;
+      font-size: 12px;
+      line-height: 1.4;
     }
 
     .aotos-fsv .fsv-more {
-      font-size: 13px;
+      font-size: 12px;
       gap: 4px;
     }
 
     .aotos-fsv .fsv-grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 12px;
+      margin: 0 -20px;
+      padding: 2px 20px 6px;
+      scroll-padding-inline: 20px;
+      scrollbar-width: none;
+    }
+
+    .aotos-fsv .fsv-grid::-webkit-scrollbar {
+      display: none;
     }
 
     .aotos-fsv .fsv-card {
-      border-radius: 10px;
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      border-radius: 12px;
     }
 
     .aotos-fsv .fsv-idx {
-      top: 12px;
-      left: 14px;
-      font-size: 38px;
+      top: 10px;
+      left: 12px;
+      font-size: 32px;
     }
 
     .aotos-fsv .fsv-play {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
     }
 
     .aotos-fsv .fsv-play svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       margin-left: 2px;
     }
 
@@ -496,21 +513,22 @@
     }
 
     .aotos-fsv .fsv-body {
-      padding: 14px 16px;
+      padding: 12px 14px;
     }
 
     .aotos-fsv .fsv-label {
-      margin-bottom: 5px;
-      font-size: 11px;
+      margin-bottom: 4px;
+      font-size: 10px;
     }
 
     .aotos-fsv .fsv-name {
-      font-size: 15px;
+      font-size: 14px;
+      line-height: 1.35;
     }
 
     .aotos-fsv .fsv-desc {
       margin-top: 5px;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .aotos-fsv .fsv-modal {
