@@ -1207,148 +1207,105 @@
     "flux_experts": {
       "type": "aotos-flux-experts",
       "blocks": {
-        "youtube_item_aLnqGH": {
+        "yt_t26_mc": {
           "type": "youtube_item",
           "settings": {
-            "video_url": "https://www.youtube.com/watch?v=41aybM92_LE",
+            "video_url": "https://www.youtube.com/watch?v=3koUVi498J0",
             "date": "",
-            "title": "I Tried Learning to Wheelie a BMX Bike",
-            "author_name": "Sunhatkid",
-            "author_image": "shopify://shop_images/channels4_profile_4219a2f1-a50e-41ad-8620-1a46a4b990a0.jpg"
+            "title": "The Most Unique Budget E-Bike I've Tested | AOTOS T26 PRO",
+            "author_name": "MC Cycles",
+            "cover_asset": "t26-kol-cover-3koUVi498J0.jpg",
+            "author_asset": "t26-kol-avatar-3koUVi498J0.jpg"
           }
         },
-        "youtube_item_8QNGfd": {
+        "yt_t26_rick": {
           "type": "youtube_item",
           "settings": {
-            "cover_image": "shopify://shop_images/hqdefault_10.webp",
-            "video_url": "https://www.youtube.com/watch?v=uQiikbQcuns",
+            "video_url": "https://www.youtube.com/watch?v=Gruc9gNpI4M",
             "date": "",
-            "title": "400+ Miles Later: Let’s Talk About the AOTOS Flux X26 Pro",
-            "author_name": "Nardo's Pizza Studios",
-            "author_image": "shopify://shop_images/channels4_profile_b790c71e-8cac-4578-9738-aa11d4dc8911.jpg"
+            "title": "AOTOS FLUX T26 E-bike This is different!",
+            "author_name": "Rick Bonilla",
+            "cover_asset": "t26-kol-cover-Gruc9gNpI4M.jpg",
+            "author_asset": "t26-kol-avatar-Gruc9gNpI4M.jpg"
           }
         },
-        "youtube_item_wydQgL": {
+        "yt_t26_marine": {
           "type": "youtube_item",
           "settings": {
-            "cover_image": "shopify://shop_images/hqdefault_11.webp",
-            "video_url": "https://www.youtube.com/watch?v=EpIetghXjos",
+            "video_url": "https://www.youtube.com/watch?v=GkHG39exjHg",
             "date": "",
-            "title": "The SMARTEST Fat Tire E-Bike I’ve Tested! | Aotos Flux Pro Review",
-            "author_name": "Triple M",
-            "author_image": "shopify://shop_images/channels4_profile_6cf69983-5e40-469b-a44c-e2844666a11a.jpg"
+            "title": "The Silent SHTF Vehicle Nobody Is Talking About | Aotos T26",
+            "author_name": "Marine X",
+            "cover_asset": "t26-kol-cover-GkHG39exjHg.jpg",
+            "author_asset": "t26-kol-avatar-GkHG39exjHg.jpg"
           }
         },
-        "youtube_item_9rGD4w": {
+        "yt_t26_trent": {
           "type": "youtube_item",
           "settings": {
-            "cover_image": "shopify://shop_images/hqdefault_12.webp",
-            "video_url": "https://www.youtube.com/watch?v=LR4h4LIUXGA&t=392s",
+            "video_url": "https://www.youtube.com/watch?v=zIaT1OUkqek",
             "date": "",
-            "title": "SUPER HIGH TECH E-BIKE AUTOS FLUX X26 PLUS PRO!",
-            "author_name": "Prepper Princess",
-            "author_image": "shopify://shop_images/unnamed_e4c9a624-5fab-4fdc-8610-dfaeb918e801.jpg"
+            "title": "Is This Electric Bike Worth It? AOTOS Flux T26 Electric Bike Review",
+            "author_name": "Trent In The Sip",
+            "cover_asset": "t26-kol-cover-zIaT1OUkqek.jpg",
+            "author_asset": "t26-kol-avatar-zIaT1OUkqek.jpg"
           }
         },
-        "youtube_item_GKHFhp": {
+        "yt_t26_andj": {
           "type": "youtube_item",
           "settings": {
-            "cover_image": "shopify://shop_images/hqdefault_14.webp",
-            "video_url": "https://www.youtube.com/watch?v=HFi_j91FbRo&t=742s",
+            "video_url": "https://www.youtube.com/watch?v=rZ3c6ZjPu9U",
             "date": "",
-            "title": "Aotos Flux X26 Review – The Best Futuristic E-Bike of 2026",
-            "author_name": "Android Tech",
-            "author_image": "shopify://shop_images/channels4_profile_1_e3d6bd6a-74a8-4744-af13-f7bc65e2cc66.jpg"
+            "title": "New AOTOS Flux T26 / Unboxing & First Impressions",
+            "author_name": "ANDJ Visuals",
+            "cover_asset": "t26-kol-cover-rZ3c6ZjPu9U.jpg",
+            "author_asset": "t26-kol-avatar-rZ3c6ZjPu9U.jpg"
           }
         },
-        "yt_1": {
+        "yt_t26_hazers": {
           "type": "youtube_item",
           "settings": {
-            "cover_image": "shopify://shop_images/hqdefault_13.webp",
-            "video_url": "https://www.youtube.com/watch?v=NaVPnR1pmXo",
+            "video_url": "https://www.youtube.com/watch?v=NrMu9KO-cW4",
             "date": "",
-            "title": "I Hosted My First Ever Mini E-Bike Rideout",
-            "author_name": "Offline Dylon",
-            "author_image": "shopify://shop_images/flux26_slide3.jpg"
+            "title": "The Ebike No One is Talking About - AOTOS T26 Ebike",
+            "author_name": "Hazers",
+            "cover_asset": "t26-kol-cover-NrMu9KO-cW4.jpg",
+            "author_asset": "t26-kol-avatar-NrMu9KO-cW4.jpg"
           }
         },
-        "yt_2": {
+        "yt_t26_nardo": {
           "type": "youtube_item",
           "settings": {
-            "cover_image": "shopify://shop_images/hqdefault_15.webp",
-            "video_url": "https://www.youtube.com/watch?v=RD3-S1v4Jnc",
+            "video_url": "https://www.youtube.com/watch?v=1xUtlM2c_6I",
             "date": "",
-            "title": "I Lost Control Of My New E Bike..",
-            "author_name": "Offline Red",
-            "author_image": "shopify://shop_images/flux26_slide2.jpg"
+            "title": "AOTOS FLUX T26 Review | Who Says Legal E-Bikes Can't Be Fun?",
+            "author_name": "Hangin' with Nardo",
+            "cover_asset": "t26-kol-cover-1xUtlM2c_6I.jpg",
+            "author_asset": "t26-kol-avatar-1xUtlM2c_6I.jpg"
           }
         },
-        "yt_3": {
+        "yt_t26_nephews": {
           "type": "youtube_item",
           "settings": {
-            "cover_image": "shopify://shop_images/hqdefault_16.webp",
-            "video_url": "https://www.youtube.com/watch?v=5kmblD4jcEI",
+            "video_url": "https://www.youtube.com/watch?v=XWvJP9CQU_E",
             "date": "",
-            "title": "This Unreleased Budget E-Bike Is What I Expected",
-            "author_name": "Zay Solis",
-            "author_image": "shopify://shop_images/flux26_slide4.jpg"
-          }
-        },
-        "youtube_item_JrNmfK": {
-          "type": "youtube_item",
-          "settings": {
-            "video_url": "https://www.youtube.com/watch?v=1r9MPr2AFZY&t=8s",
-            "date": "",
-            "title": "35MPH I Reached AOTOS FLUX X26 Electric Bike",
-            "author_name": "Create Beyond Boundaries",
-            "author_image": "shopify://shop_images/channels4_profile_1_c3c03169-5e0c-4a5a-a472-33abe60aaf77.jpg"
-          }
-        },
-        "instagram_item_rx7PPw": {
-          "type": "instagram_item",
-          "settings": {
-            "cover_image": "shopify://shop_images/9d7bb4d757eb483ba62bba987cf8efbd.webp",
-            "video": "shopify://files/videos/YTDown.com_Shorts_AOTOS-Flux-X26-Pro-2-Rider-Demo_Media_9iLHvrmJtFI_001_720p.mp4"
-          }
-        },
-        "instagram_item_WrwzkT": {
-          "type": "instagram_item",
-          "settings": {
-            "cover_image": "shopify://shop_images/7f6f9bfdc256431aa9e26fabeb5e9281.webp",
-            "video": "shopify://files/videos/YTDown.com_Shorts_AOTOS-Flux-x26-Pro-ASMR-Link-in-Descript_Media_fxPmAfQA4kg_001_1080p.mp4"
-          }
-        },
-        "ig_5": {
-          "type": "instagram_item",
-          "settings": {
-            "cover_image": "shopify://shop_images/8e080471f1c14aee853e1690234020bb.webp",
-            "video": "shopify://files/videos/e5858363-c084-4e4c-99ab-20c661869fed.webm"
-          }
-        },
-        "ig_6": {
-          "type": "instagram_item",
-          "settings": {
-            "cover_image": "shopify://shop_images/d636b2a70c914e4f8b965c662592930c.webp",
-            "video": "shopify://files/videos/44a7a3f8-1ef6-47b9-b3e4-5e17c5979278.webm"
+            "title": "WE FINALLY GOT THE NEW AOTOS T26 UNBOXING IT!",
+            "author_name": "The Nephews",
+            "cover_asset": "t26-kol-cover-XWvJP9CQU_E.jpg",
+            "author_asset": "t26-kol-avatar-XWvJP9CQU_E.jpg"
           }
         }
       },
       "block_order": [
-        "youtube_item_aLnqGH",
-        "youtube_item_8QNGfd",
-        "youtube_item_wydQgL",
-        "youtube_item_9rGD4w",
-        "youtube_item_GKHFhp",
-        "yt_1",
-        "yt_2",
-        "yt_3",
-        "youtube_item_JrNmfK",
-        "instagram_item_rx7PPw",
-        "instagram_item_WrwzkT",
-        "ig_5",
-        "ig_6"
+        "yt_t26_mc",
+        "yt_t26_rick",
+        "yt_t26_marine",
+        "yt_t26_trent",
+        "yt_t26_andj",
+        "yt_t26_hazers",
+        "yt_t26_nardo",
+        "yt_t26_nephews"
       ],
-      "disabled": true,
       "settings": {
         "title": "Hear from the Experts",
         "bg_color": "#f5f5f5",
