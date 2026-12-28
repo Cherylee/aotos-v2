@@ -728,11 +728,34 @@ function fluxCartUpdateUrl() {
   return url.indexOf('.js') === -1 ? `${url}.js` : url;
 }
 
+function fluxCurrentDiscountCookie() {
+  const match = document.cookie.match(/(?:^|;\s*)discount_code=([^;]*)/);
+  return match ? decodeURIComponent(match[1]) : '';
+}
+
+function syncFluxDiscountCookie(code, want) {
+  const current = fluxCurrentDiscountCookie();
+  if (want && code) {
+    if (current.toUpperCase() === code.toUpperCase()) return Promise.resolve();
+    const root = (window.routes && window.routes.root_url) || '/';
+    const prefix = root.endsWith('/') ? root : `${root}/`;
+    return fetch(`${prefix}discount/${encodeURIComponent(code)}`, {
+      credentials: 'include',
+      keepalive: true
+    }).catch(() => {});
+  }
+  if (!want && code && current.toUpperCase() === code.toUpperCase()) {
+    document.cookie = 'discount_code=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+  }
+  return Promise.resolve();
+}
+
 function pushFluxDiscount(force) {
   const code = fluxDiscountCode();
   if (!code) return Promise.resolve(null);
   const want = fluxDiscountWanted();
   const run = fluxDiscountChain.catch(() => null).then(async () => {
+    await syncFluxDiscountCookie(code, want);
     const cart = await fetch('/cart.js', { headers: { Accept: 'application/json' } }).then((response) => response.json());
     const existing = (cart.discount_codes || []).map((item) => item.code).filter(Boolean);
     const next = existing.filter((item) => item.toUpperCase() !== code.toUpperCase());
