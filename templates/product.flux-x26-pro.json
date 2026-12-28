@@ -23,6 +23,10 @@
           "type": "title",
           "settings": {}
         },
+        "judge_me_reviews_preview_badge_CjPMDe": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
         "title_meta": {
           "type": "title_meta",
           "settings": {
@@ -39,10 +43,6 @@
             "review_count": 86,
             "review_text": "reviews"
           }
-        },
-        "judge_me_reviews_preview_badge_CjPMDe": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
         },
         "text": {
           "type": "text",
@@ -142,7 +142,7 @@
           "type": "dispatch_line",
           "settings": {
             "stock_text": "In Stock",
-            "shipping_text": "Free 1–3 Day U.S. Shipping"
+            "shipping_text": "Free 3-8 Day U.S. Shipping"
           }
         },
         "complete_your_ride": {
@@ -153,10 +153,13 @@
             "status_empty": "Optional",
             "product_1": "aotos-helmet",
             "title_1": "AOTOS Helmet",
+            "variant_id_1": "",
             "product_2": "aotos-security-lock",
             "title_2": "Folding Lock",
+            "variant_id_2": "",
             "product_3": "aotos-under-frame-storage-bag-3-1l",
             "title_3": "Frame Bag (3.1L)",
+            "variant_id_3": "",
             "product_4": "aotos-battery",
             "title_4": "X26 Pro Battery 21Ah",
             "variant_id_4": "48800020496603"
@@ -177,6 +180,25 @@
             "icon_4": "shopify://shop_images/2_2_2393cb17-6719-43ff-821d-2a7ba1d45a5b.png",
             "text_4": "Customer Support",
             "detail_4": "<p>We’re here to help!</p><ul><li><strong>Email:</strong> <a href=\"mailto:support@aotos.com\" target=\"_blank\">support@aotos.com</a></li><li><strong>Tel:</strong> 888-330-3799</li><li><strong>Hours:</strong> Mon–Fri, 9:00 AM–6:00 PM ET</li></ul><p>For the fastest response, please include your order number when contacting us.<br/>Our team typically replies within 1 business day.</p>"
+          }
+        },
+        "buybox_faq": {
+          "type": "buybox_faq",
+          "settings": {
+            "title": "Quick FAQs",
+            "open_by_default": false,
+            "q_1": "What makes FLUX X26 Pro the flagship model?",
+            "a_1": "<p>X26 Pro combines 750W rated / 2,000W peak power, 100 Nm torque, up to 70 miles of range (48V 21Ah IPX6 battery), dual hydraulic suspension, a 5.5\" smart TFT, 4G + GPS, and live TPMS.</p>",
+            "q_2": "How does the built-in 4G + GPS anti-theft plan work?",
+            "a_2": "<p>Includes 1 year of complimentary 4G/GPS connectivity and a physical lock. Optional renewal starts at $2.90/month or $29/year in the AOTOS app.</p>",
+            "q_3": "What rider size and charging time should I expect?",
+            "a_3": "<p>Fits riders from 5'2\" to 6'7\" (158–201 cm) with a 33.5\" seat height and 330 lbs max payload. Full charge takes about 6 hours with the included 4.5A fast charger.</p>",
+            "q_4": "What shipping, return, and warranty terms apply?",
+            "a_4": "<p>Includes free contiguous US shipping, 30-day returns on unused bikes, a <a href=\"/pages/warranty-policy\">2-Year Limited Warranty</a> with local repair support, and lifetime customer support.</p>",
+            "q_5": "Where can I download the FLUX X26 Series user manual?",
+            "a_5": "<p>Download the official <a href=\"https://cdn.shopify.com/s/files/1/0719/2736/5851/files/FLUX_X26_Series_User_Manual.pdf?v=1794884692\">FLUX X26 Series User Manual (PDF)</a> for assembly, 5.5-inch TFT controls, charging, and maintenance, or browse setup videos on our <a href=\"/pages/user-manuals\">User Manuals page</a>.</p>",
+            "footer_label": "Compare all FLUX eBikes",
+            "footer_url": "/pages/compare-ebikes"
           }
         },
         "accordion_box": {
@@ -242,25 +264,6 @@
             "value": "Hydraulic disc brakes",
             "variant_values": "Flux X26 Pro: Hydraulic disc brakes\nFlux X26: Hydraulic disc brakes"
           }
-        },
-        "buybox_faq": {
-          "type": "buybox_faq",
-          "settings": {
-            "title": "Quick FAQs",
-            "open_by_default": false,
-            "q_1": "What makes FLUX X26 Pro the flagship model?",
-            "a_1": "<p>X26 Pro combines 750W rated / 2,000W peak power, 100 Nm torque, up to 70 miles of range (48V 21Ah IPX6 battery), dual hydraulic suspension, a 5.5\" smart TFT, 4G + GPS, and live TPMS.</p>",
-            "q_2": "How does the built-in 4G + GPS anti-theft plan work?",
-            "a_2": "<p>Includes 1 year of complimentary 4G/GPS connectivity and a physical lock. Optional renewal starts at $2.90/month or $29/year in the AOTOS app.</p>",
-            "q_3": "What rider size and charging time should I expect?",
-            "a_3": "<p>Fits riders from 5'2\" to 6'7\" (158–201 cm) with a 33.5\" seat height and 330 lbs max payload. Full charge takes about 6 hours with the included 4.5A fast charger.</p>",
-            "q_4": "What shipping, return, and warranty terms apply?",
-            "a_4": "<p>Includes free contiguous US shipping, 30-day returns on unused bikes, a <a href=\"/pages/warranty-policy\">2-Year Limited Warranty</a> with local repair support, and lifetime customer support.</p>",
-            "footer_label": "Compare all FLUX eBikes",
-            "footer_url": "/pages/compare-ebikes",
-            "q_5": "Where can I download the FLUX X26 Series user manual?",
-            "a_5": "<p>Download the official <a href=\"https://cdn.shopify.com/s/files/1/0719/2736/5851/files/FLUX_X26_Series_User_Manual.pdf?v=1794884692\">FLUX X26 Series User Manual (PDF)</a> for assembly, 5.5-inch TFT controls, charging, and maintenance, or browse setup videos on our <a href=\"/pages/user-manuals\">User Manuals page</a>.</p>"
-          }
         }
       },
       "block_order": [
@@ -291,6 +294,7 @@
       ],
       "settings": {
         "show_specs": true,
+        "media_badge_text": "",
         "award_caption": "reddot winner 2026",
         "payment_icons": "visa,master,american_express,discover,jcb,klarna,paypal,maestro,venmo,afterpay",
         "payment_collapsed_count": 7,
@@ -1138,98 +1142,116 @@
         "youtube_item_aLnqGH": {
           "type": "youtube_item",
           "settings": {
+            "cover_asset": "",
             "video_url": "https://www.youtube.com/watch?v=41aybM92_LE",
             "date": "",
             "title": "I Tried Learning to Wheelie a BMX Bike",
             "author_name": "Sunhatkid",
-            "author_image": "shopify://shop_images/channels4_profile_4219a2f1-a50e-41ad-8620-1a46a4b990a0.jpg"
+            "author_image": "shopify://shop_images/channels4_profile_4219a2f1-a50e-41ad-8620-1a46a4b990a0.jpg",
+            "author_asset": ""
           }
         },
         "youtube_item_8QNGfd": {
           "type": "youtube_item",
           "settings": {
             "cover_image": "shopify://shop_images/hqdefault_10.webp",
+            "cover_asset": "",
             "video_url": "https://www.youtube.com/watch?v=uQiikbQcuns",
             "date": "",
             "title": "400+ Miles Later: Let’s Talk About the AOTOS Flux X26 Pro",
             "author_name": "Nardo's Pizza Studios",
-            "author_image": "shopify://shop_images/channels4_profile_b790c71e-8cac-4578-9738-aa11d4dc8911.jpg"
+            "author_image": "shopify://shop_images/channels4_profile_b790c71e-8cac-4578-9738-aa11d4dc8911.jpg",
+            "author_asset": ""
           }
         },
         "youtube_item_wydQgL": {
           "type": "youtube_item",
           "settings": {
             "cover_image": "shopify://shop_images/hqdefault_11.webp",
+            "cover_asset": "",
             "video_url": "https://www.youtube.com/watch?v=EpIetghXjos",
             "date": "",
             "title": "The SMARTEST Fat Tire E-Bike I’ve Tested! | Aotos Flux Pro Review",
             "author_name": "Triple M",
-            "author_image": "shopify://shop_images/channels4_profile_6cf69983-5e40-469b-a44c-e2844666a11a.jpg"
+            "author_image": "shopify://shop_images/channels4_profile_6cf69983-5e40-469b-a44c-e2844666a11a.jpg",
+            "author_asset": ""
           }
         },
         "youtube_item_9rGD4w": {
           "type": "youtube_item",
           "settings": {
             "cover_image": "shopify://shop_images/hqdefault_12.webp",
+            "cover_asset": "",
             "video_url": "https://www.youtube.com/watch?v=LR4h4LIUXGA&t=392s",
             "date": "",
             "title": "SUPER HIGH TECH E-BIKE AUTOS FLUX X26 PLUS PRO!",
             "author_name": "Prepper Princess",
-            "author_image": "shopify://shop_images/unnamed_e4c9a624-5fab-4fdc-8610-dfaeb918e801.jpg"
+            "author_image": "shopify://shop_images/unnamed_e4c9a624-5fab-4fdc-8610-dfaeb918e801.jpg",
+            "author_asset": ""
           }
         },
         "youtube_item_GKHFhp": {
           "type": "youtube_item",
           "settings": {
             "cover_image": "shopify://shop_images/hqdefault_14.webp",
+            "cover_asset": "",
             "video_url": "https://www.youtube.com/watch?v=HFi_j91FbRo&t=742s",
             "date": "",
             "title": "Aotos Flux X26 Review – The Best Futuristic E-Bike of 2026",
             "author_name": "Android Tech",
-            "author_image": "shopify://shop_images/channels4_profile_1_e3d6bd6a-74a8-4744-af13-f7bc65e2cc66.jpg"
+            "author_image": "shopify://shop_images/channels4_profile_1_e3d6bd6a-74a8-4744-af13-f7bc65e2cc66.jpg",
+            "author_asset": ""
           }
         },
         "yt_1": {
           "type": "youtube_item",
           "settings": {
             "cover_image": "shopify://shop_images/hqdefault_13.webp",
+            "cover_asset": "",
             "video_url": "https://www.youtube.com/watch?v=NaVPnR1pmXo",
             "date": "",
             "title": "I Hosted My First Ever Mini E-Bike Rideout",
             "author_name": "Offline Dylon",
-            "author_image": "shopify://shop_images/flux26_slide3.jpg"
+            "author_image": "shopify://shop_images/flux26_slide3.jpg",
+            "author_asset": ""
           }
         },
         "yt_2": {
           "type": "youtube_item",
           "settings": {
             "cover_image": "shopify://shop_images/hqdefault_15.webp",
+            "cover_asset": "",
             "video_url": "https://www.youtube.com/watch?v=RD3-S1v4Jnc",
             "date": "",
             "title": "I Lost Control Of My New E Bike..",
             "author_name": "Offline Red",
-            "author_image": "shopify://shop_images/flux26_slide2.jpg"
+            "author_image": "shopify://shop_images/flux26_slide2.jpg",
+            "author_asset": ""
           }
         },
         "yt_3": {
           "type": "youtube_item",
           "settings": {
             "cover_image": "shopify://shop_images/hqdefault_16.webp",
+            "cover_asset": "",
             "video_url": "https://www.youtube.com/watch?v=5kmblD4jcEI",
             "date": "",
             "title": "This Unreleased Budget E-Bike Is What I Expected",
             "author_name": "Zay Solis",
-            "author_image": "shopify://shop_images/flux26_slide4.jpg"
+            "author_image": "shopify://shop_images/flux26_slide4.jpg",
+            "author_asset": ""
           }
         },
         "youtube_item_JrNmfK": {
           "type": "youtube_item",
           "settings": {
+            "cover_asset": "",
             "video_url": "https://www.youtube.com/watch?v=1r9MPr2AFZY&t=8s",
             "date": "",
             "title": "28MPH I Reached AOTOS FLUX X26 Electric Bike",
             "author_name": "Create Beyond Boundaries",
-            "author_image": "shopify://shop_images/channels4_profile_1_c3c03169-5e0c-4a5a-a472-33abe60aaf77.jpg"
+            "author_image": "shopify://shop_images/channels4_profile_1_c3c03169-5e0c-4a5a-a472-33abe60aaf77.jpg",
+            "author_asset": ""
           }
         },
         "instagram_item_rx7PPw": {
@@ -1336,6 +1358,60 @@
         "padding_bottom_mobile": 88
       }
     },
+    "flux_setup_videos": {
+      "type": "aotos-flux-setup-videos",
+      "blocks": {
+        "vid_unbox": {
+          "type": "video",
+          "settings": {
+            "index": "01",
+            "label": "START HERE",
+            "title": "Unboxing & Assembly",
+            "description": "",
+            "duration": "",
+            "video_url": "https://youtu.be/MQ-tw_znUzc"
+          }
+        },
+        "vid_app": {
+          "type": "video",
+          "settings": {
+            "index": "02",
+            "label": "APP SETUP",
+            "title": "Connect the AOTOS App",
+            "description": "",
+            "duration": "",
+            "video_url": "https://youtu.be/iI-_UrpfrK4"
+          }
+        },
+        "vid_display": {
+          "type": "video",
+          "settings": {
+            "index": "03",
+            "label": "DAILY USE",
+            "title": "Display & Ride Modes",
+            "description": "",
+            "duration": "",
+            "video_url": "https://youtu.be/tzX3NE0IG18"
+          }
+        }
+      },
+      "block_order": [
+        "vid_unbox",
+        "vid_app",
+        "vid_display"
+      ],
+      "settings": {
+        "heading": "FLUX X26 Setup & Assembly Videos",
+        "hint": "Watch each step directly—no download needed.",
+        "manuals_label": "All Manuals & Videos",
+        "manuals_url": "/pages/user-manuals",
+        "bg_color": "#f5f5f5",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
     "flux_faq": {
       "type": "aotos-flux-faq",
       "blocks": {
@@ -1408,7 +1484,11 @@
       ],
       "name": "Support FAQ",
       "settings": {
+        "only_collection_handle": "",
+        "enable_faq_schema": true,
         "faq_title": "Frequently Asked Questions",
+        "faq_subheading": "",
+        "bg_color": "#ffffff",
         "padding_top": 0,
         "padding_bottom": 80,
         "padding_top_mobile": 0,
@@ -1448,7 +1528,11 @@
       "type": "aotos-flux-faq",
       "name": "Flux FAQ",
       "settings": {
+        "only_collection_handle": "",
+        "enable_faq_schema": true,
         "faq_title": "Customer Reviews",
+        "faq_subheading": "",
+        "bg_color": "#ffffff",
         "padding_top": 80,
         "padding_bottom": 0,
         "padding_top_mobile": 88,
@@ -1478,60 +1562,6 @@
         "padding_bottom": 0,
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0
-      }
-    },
-    "flux_setup_videos": {
-      "type": "aotos-flux-setup-videos",
-      "blocks": {
-        "vid_unbox": {
-          "type": "video",
-          "settings": {
-            "index": "01",
-            "label": "START HERE",
-            "title": "Unboxing & Assembly",
-            "description": "",
-            "duration": "",
-            "video_url": "https://youtu.be/MQ-tw_znUzc"
-          }
-        },
-        "vid_app": {
-          "type": "video",
-          "settings": {
-            "index": "02",
-            "label": "APP SETUP",
-            "title": "Connect the AOTOS App",
-            "description": "",
-            "duration": "",
-            "video_url": "https://youtu.be/iI-_UrpfrK4"
-          }
-        },
-        "vid_display": {
-          "type": "video",
-          "settings": {
-            "index": "03",
-            "label": "DAILY USE",
-            "title": "Display & Ride Modes",
-            "description": "",
-            "duration": "",
-            "video_url": "https://youtu.be/tzX3NE0IG18"
-          }
-        }
-      },
-      "block_order": [
-        "vid_unbox",
-        "vid_app",
-        "vid_display"
-      ],
-      "settings": {
-        "heading": "FLUX X26 Setup & Assembly Videos",
-        "hint": "Watch each step directly—no download needed.",
-        "manuals_label": "All Manuals & Videos",
-        "manuals_url": "/pages/user-manuals",
-        "bg_color": "#f5f5f5",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
       }
     }
   },
