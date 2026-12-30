@@ -1,0 +1,97 @@
+{% doc %}
+  Renders ProductGroup JSON-LD structured data with a guaranteed non-empty
+  description on both the parent ProductGroup and every Product variant in
+  hasVariant, preventing Google Search Console Merchant Listings "missing
+  description" warnings while preserving the #product @id for Judge.me merge.
+
+  @param {product} product - The Shopify product object to serialize
+  @example
+  {% render 'aotos-product-structured-data', product: product %}
+{% enddoc %}
+
+{%- if product != blank -%}
+  {%- liquid
+    assign ld_body_desc = product.description | strip_html | strip_newlines | strip
+    assign ld_meta_desc = page_description | default: '' | strip_html | strip_newlines | strip
+    if ld_body_desc.size >= 80
+      assign ld_description = ld_body_desc
+    elsif request.page_type == 'product' and ld_meta_desc != blank
+      assign ld_description = ld_meta_desc
+    elsif ld_body_desc != blank
+      assign ld_description = ld_body_desc
+    else
+      assign ld_description = product.title | append: ' by ' | append: product.vendor
+    endif
+
+    assign ld_brand = product.vendor | default: shop.name
+    assign ld_currency = cart.currency.iso_code | default: shop.currency
+    assign ld_product_url = request.origin | append: product.url
+    assign ld_product_id = product.url | append: '#product'
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@id": {{ ld_product_id | json }},
+      "@type": "ProductGroup",
+      "brand": {
+        "@type": "Brand",
+        "name": {{ ld_brand | json }}
+      },
+      {%- if product.type != blank -%}
+      "category": {{ product.type | json }},
+      {%- endif -%}
+      "description": {{ ld_description | json }},
+      "hasVariant": [
+        {%- for variant in product.variants -%}
+          {%- liquid
+            assign v_media = variant.featured_media | default: product.featured_media
+            if v_media != blank
+              assign v_image = v_media | image_url: width: 1920 | prepend: 'https:'
+            else
+              assign v_image = ''
+            endif
+
+            if variant.title != 'Default Title' and variant.title != blank
+              assign v_name = product.title | append: ' - ' | append: variant.title
+            else
+              assign v_name = product.title
+            endif
+
+            assign v_id = product.url | append: '?variant=' | append: variant.id | append: '#variant'
+            assign v_offer_id = product.url | append: '?variant=' | append: variant.id | append: '#offer'
+            assign v_url = request.origin | append: variant.url
+            assign v_price = variant.price | money_without_currency | remove: ',' | strip
+            if variant.available
+              assign v_avail = 'https://schema.org/InStock'
+            else
+              assign v_avail = 'https://schema.org/OutOfStock'
+            endif
+          -%}
+          {
+            "@id": {{ v_id | json }},
+            "@type": "Product",
+            "description": {{ ld_description | json }},
+            {%- if v_image != blank -%}
+            "image": {{ v_image | json }},
+            {%- endif -%}
+            "name": {{ v_name | json }},
+            {%- if variant.sku != blank -%}
+            "sku": {{ variant.sku | json }},
+            {%- endif -%}
+            "offers": {
+              "@id": {{ v_offer_id | json }},
+              "@type": "Offer",
+              "availability": {{ v_avail | json }},
+              "price": {{ v_price | json }},
+              "priceCurrency": {{ ld_currency | json }},
+              "url": {{ v_url | json }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "name": {{ product.title | json }},
+      "productGroupID": {{ product.id | append: '' | json }},
+      "url": {{ ld_product_url | json }}
+    }
+  </script>
+{%- endif -%}

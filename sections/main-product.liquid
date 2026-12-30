@@ -741,9 +741,7 @@
       endif
     -%}
 
-    <script type="application/ld+json">
-      {{ product | structured_data }}
-    </script>
+    {%- render 'aotos-product-structured-data', product: product -%}
   </div>
 </product-info>
 
